@@ -2,7 +2,7 @@
 
 # Raiders DS
 
-A dual-screen build of **[Alpine](https://github.com/AlpineBuilds/alpine-releases)** for Splatoon Raiders on the AYN Thor. It runs cooler and has an ink-covered second screen. This is an unofficial fork: please report problems here, not to Alpine.
+A dual-screen build of **[Alpine](https://github.com/AlpineBuilds/alpine-releases)** for Splatoon Raiders on the AYN Thor. It is made to run cooler and has an ink-covered second screen. This is an unofficial fork: please report problems here, not to Alpine.
 
 **Early: not tried on a device yet.** No game files are included. You need your own copy of the game, update 65536.
 
