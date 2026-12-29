@@ -381,7 +381,7 @@ final class AlpineBundle {
             if (am != null) am.getMemoryInfo(mi);
             out = pokopiaEnv(am == null ? 0 : memTotal(context, titleId, mi.totalMem));
         } else if (FORTUNES.equals(titleId)) out = new ArrayList<>(FORTUNES_DEFAULTS);
-        else if (RAIDERS.equals(titleId)) out = new ArrayList<>(RAIDERS_DEFAULTS);
+        else if (RAIDERS.equals(titleId)) { out = new ArrayList<>(RAIDERS_DEFAULTS); RaidersCool.start(context, out); }
         else if (ORBITALS.equals(titleId)) out = new ArrayList<>(ORBITALS_DEFAULTS);
         else if (YOSHI.equals(titleId)) out = new ArrayList<>(YOSHI_DEFAULTS);
         else if (ELDEN.equals(titleId)) {

@@ -65,7 +65,50 @@ static void aff_set(pid_t tid, unsigned mask) {
     cpu_set_t cs; CPU_ZERO(&cs); for (int c = 0; c < 32; c++) if (mask >> c & 1) CPU_SET(c, &cs);
     if (sched_setaffinity(tid, sizeof cs, &cs)) { static _Atomic int n; if (atomic_fetch_add(&n, 1) < 4) VRED("sched_setaffinity(%d, %#x): errno %d", (int)tid, mask, errno); }
 }
+// DM_VK_AFF_COOL=1 (live; default 0): no thread of the process on the fastest core, where one core alone is the fastest: it takes the most power for its work. DM_VK_AFF_ALL sets a mask once,
+// on the threads there at that moment; threads placed later (the command encoder, the pipeline compilers: "every core but the replay thread's") then took the one core that was left out, the
+// fastest. So a thread of its own looks every 2 s and takes that core from whoever may run there, also after Android gave it back (the app went to the background and returned). Off again: the
+// threads it changed may use every core. DM_VK_AFF_TOP and DM_VK_AFF_AB rest while it is on
+#include <pthread.h>
+#include <unistd.h>
+static _Atomic int g_cool_on;
+static unsigned cool_top(unsigned *all) {   // the one fastest core's bit, 0 where several are alike or nothing can be read
+    unsigned top = 0; long best = 0; *all = 0;
+    for (int c = 0; c < 32; c++) {
+        char p[80]; long v = 0; snprintf(p, sizeof p, "/sys/devices/system/cpu/cpu%d/cpu_capacity", c); FILE *f = fopen(p, "re"); if (!f) continue;
+        if (fscanf(f, "%ld", &v) != 1) v = 0;
+        fclose(f); *all |= 1u << c; if (v > best) { best = v; top = 1u << c; } else if (v == best) top |= 1u << c;
+    }
+    return best > 0 && !(top & (top - 1)) ? top : 0;
+}
+static int cool_pass(unsigned top, unsigned all, int on) {   // the threads changed
+    DIR *d = opendir("/proc/self/task"); struct dirent *e; int n = 0;
+    while (d && (e = readdir(d))) {
+        if (e->d_name[0] == '.') continue;
+        pid_t t = (pid_t)atoi(e->d_name); cpu_set_t is; unsigned m = 0; if (sched_getaffinity(t, sizeof is, &is)) continue;
+        for (int c = 0; c < 32; c++) if (CPU_ISSET(c, &is)) m |= 1u << c;
+        unsigned want = on ? (m & top ? (m & ~top ? m & ~top : all & ~top) : m) : m == (all & ~top) ? all : m;
+        if (want != m) { aff_set(t, want); n++; }
+    }
+    if (d) closedir(d);
+    return n;
+}
+static void *cool_thread(void *u) {
+    (void)u; pthread_setname_np(pthread_self(), "vka cool"); unsigned all, top = cool_top(&all); int was = 0;
+    if (!top || !(all & ~top)) { VLOG("DM_VK_AFF_COOL=1: no single fastest core among %#x: off", all); return NULL; }
+    for (;;) {
+        int on = atomic_load(&g_cool_on);
+        if (on || was) { int n = cool_pass(top, all, on); if (on != was) VLOG("DM_VK_AFF_COOL=%d: the fastest core %#x of %#x %s, %d threads changed", on, top, all, on ? "left alone" : "in use again", n); }
+        was = on; sleep(2);
+    }
+}
+static int cool_check(void) {   // the replay thread, at each job: 1 while it is on
+    static int started; int on = VKA_ENV("DM_VK_AFF_COOL", 0) != 0; atomic_store(&g_cool_on, on);
+    if (on && !started) { pthread_t t; started = 1; if (!pthread_create(&t, NULL, cool_thread, NULL)) pthread_detach(t); else VRED("DM_VK_AFF_COOL: no thread for it"); }
+    return on;
+}
 static void aff_check(void) {
+    if (cool_check()) return;
     static unsigned r_was, a_was;
     unsigned r = (unsigned)VKA_ENV("DM_VK_AFF_REPLAY", 0), a = (unsigned)VKA_ENV("DM_VK_AFF_ALL", 0);
     if (a != a_was) { a_was = a; if (a) { DIR *d = opendir("/proc/self/task"); struct dirent *e; int n = 0;

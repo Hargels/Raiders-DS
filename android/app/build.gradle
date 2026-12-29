@@ -39,7 +39,17 @@ if (nxLive && !(signStore && signAlias && signPass && new File(signStore).isFile
 def nxMinSdk = (providers.gradleProperty('nxMinSdk').getOrElse('33') as int)
 if (nxMinSdk < 31 || nxMinSdk > 33) throw new GradleException("nxMinSdk must be 31, 32 or 33, not $nxMinSdk")
 def nxLabel = providers.gradleProperty('nxLabel').getOrElse(nxApp ? "Banana Native $nxApp" : '')
-def nxAlpine = nxApp == 'thormesh' && nxLabel == 'Alpine'
+// -PnxApp=raidersds: Raiders DS, this fork's own app beside Alpine: Alpine's build with its own name, icon, notes and saves (src/variant-raiders over src/variant-alpine)
+def nxRaiders = nxApp == 'raidersds'
+def nxAlpine = nxRaiders || nxApp == 'thormesh' && nxLabel == 'Alpine'
+def alpineRes = 'src/variant-alpine/res'
+if (nxRaiders) {   // one folder of both: two in one source set may not name the same file
+    def to = layout.buildDirectory.dir('generated/raiders-res').get().asFile, a = file('src/variant-alpine/res'), b = file('src/variant-raiders/res'); to.deleteDir()
+    [a, b].each { from -> from.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+        def o = new File(to, from.toPath().relativize(f.toPath()).toString()); o.parentFile.mkdirs()
+        if (f.name == 'strings.xml') o.setText(f.getText('UTF-8').replace('Alpine night', 'Night').replace('Alpine', 'Raiders DS'), 'UTF-8') else o.bytes = f.bytes } }
+    alpineRes = to
+}
 // -PnxBundleDriver=<driver zip> (Alpine builds): the GPU driver zip goes into the APK's assets (drivers/<name>); the launcher installs it once and makes it the default
 // driver when none is picked (AlpineBundle.ensureDriver)
 def nxBundleDriver = providers.gradleProperty('nxBundleDriver').getOrElse('')
@@ -270,7 +280,7 @@ android {
 
     defaultConfig {
         applicationId nxLive ? 'dev.bananative.android' : nxPlay ? 'dev.nxnative.android.play' : nxApp ? "dev.nxnative.android.$nxApp" : 'dev.nxnative.android'
-        resValue 'string', 'app_name', nxAlpine ? "Alpine test $nxVersion" : nxPlay || nxLive ? 'Banana Native' : nxApp ? nxLabel : 'Banana Native test'
+        resValue 'string', 'app_name', nxRaiders ? 'Raiders DS' : nxAlpine ? "Alpine test $nxVersion" : nxPlay || nxLive ? 'Banana Native' : nxApp ? nxLabel : 'Banana Native test'
         minSdk nxMinSdk
         targetSdk 35
         versionCode nxVersionCode
@@ -291,7 +301,7 @@ android {
         buildConfigField 'boolean', 'NX_ALPINE', "$nxAlpine"
         // Where Alpine's problem reports go (ReportSend): the relay's address, one line in ci/alpine/report-relay/url.txt. No file: the page shares the log instead
         def reportUrl = new File(repo, 'ci/alpine/report-relay/url.txt')
-        buildConfigField 'String', 'NX_REPORT_URL', "\"${nxAlpine && reportUrl.isFile() ? reportUrl.text.trim() : ''}\""
+        buildConfigField 'String', 'NX_REPORT_URL', "\"${nxAlpine && !nxRaiders && reportUrl.isFile() ? reportUrl.text.trim() : ''}\""
         buildConfigField 'String', 'NX_BUNDLED_DRIVER', "\"${nxBundleDriver ? new File(nxBundleDriver).name : ''}\""
         // The public release (dev.bananative.android) alone checks GitHub for a newer release at start (Updater; a test app only through its update.txt)
         buildConfigField 'boolean', 'NX_LIVE', "$nxLive"
@@ -336,11 +346,11 @@ android {
         // The service and its permissions, merged over the main manifest (a build type's manifest is an overlay)
         release {
             manifest.srcFile 'src/ondevice/AndroidManifest.xml'
-            if (nxAlpine) res.srcDir 'src/variant-alpine/res'
+            if (nxAlpine) res.srcDir alpineRes
         }
         debug {
             manifest.srcFile 'src/ondevice/AndroidManifest.xml'
-            if (nxAlpine) res.srcDir 'src/variant-alpine/res'
+            if (nxAlpine) res.srcDir alpineRes
         }
     }
     signingConfigs {

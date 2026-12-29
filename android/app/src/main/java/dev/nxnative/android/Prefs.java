@@ -312,6 +312,7 @@ final class Prefs {
     static int paceCap(Context c, String titleId) {
         int pl = profileLimit(titleId);
         Integer r = recCap(c, titleId);   // the recommended limit comes before the profile's and the main screen's (Recommend.effective)
+        if (r == null && BuildConfig.NX_ALPINE && AlpineBundle.RAIDERS.equals(titleId)) r = RaidersCool.cap(RaidersCool.level(c));   // Raiders DS: the limit of its cooler running
         return paceOf(of(c).getInt(gameKey("fps_cap", titleId), r != null ? r : pl > 0 ? pl : of(c).getInt("fps_cap", -1)));
     }
     /** The recommended frame rate cap as the launcher stores it (Recommend.cap), null for none */

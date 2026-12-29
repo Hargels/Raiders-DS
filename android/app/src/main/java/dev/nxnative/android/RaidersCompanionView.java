@@ -7,13 +7,12 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
@@ -40,12 +39,16 @@ import java.util.concurrent.Executors;
 /**
  * The companion of Splatoon Raiders for the second screen. It answers what a player asks between and during raids: where to go next and what for, how to beat who waits there, what the ship and the
  * gadgets cost, where each material comes from, and where relics, scrolls and compasses turn up. All of it is read from the player's own copy while it runs (RaidersWords), and it is put together from
- * the pieces of the game's own menus (RaidersArt): no name or picture of the game is in the app, and nothing of the game or its save is changed. Where the player is, what they have done and what they
+ * the game's own pictures (RaidersArt) on paint of our own (InkLook): no name or picture of the game is in the app, and nothing of the game or its save is changed. Where the player is, what they have done and what they
  * carry comes from the running game (RaidersState), read and never written; what lies further on stays hidden until then. Only a version of the game it cannot read asks the player instead.
  */
 final class RaidersCompanionView extends LinearLayout {
-    // the colours of the game's menus, as they show on screen (its layouts keep them linear)
-    private static final int CREAM = 0xFFE4E4D7, SOFT = 0xFFB9C2B4, TEAL = 0xFF007360, DEEP = 0xF2063022, ROW = 0xEB0F1210, LIME = 0xFFA9BB00, SLATE = 0xFF56685F, PAPER = 0xFFD5D5BF, SHEET = 0xFFEAE8D7, ORANGE = 0xFFCB781D, RUST = 0xFF7A2E0C, CORAL = 0xFFE36841, BRIGHT = 0xFF2BD9AE, NIGHT = 0xFF0C2424;
+    // two inks on a dark ground (InkLook), the player's choice: LIME the first ink, HEAD the second, BRIGHT the first as words, TEAL a quiet button, the rest between them and the ground
+    private static int CREAM, SOFT, TEAL, DEEP, ROW, LIME, SLATE, PAPER, SHEET, ORANGE, RUST, CORAL, BRIGHT, NIGHT, HEAD, EDGE;
+    private static void inks(int i) {
+        int a = InkLook.ink(i, 0), b = InkLook.ink(i, 1), g = InkLook.ink(i, 2), w = 0xFFFFFFFF; CREAM = 0xFFFAF8FF; SOFT = InkLook.mix(g, w, .70f); TEAL = InkLook.mix(g, b, .42f); SLATE = InkLook.mix(g, w, .26f); DEEP = InkLook.mix(g, w, .085f) & 0xF4FFFFFF; ROW = InkLook.mix(g, w, .07f) & 0xEEFFFFFF;
+        LIME = ORANGE = a; HEAD = b; BRIGHT = InkLook.words(a); RUST = InkLook.mix(g, a, .5f); PAPER = InkLook.mix(b, w, .80f); SHEET = 0xFFF6F3FF; CORAL = 0xFFFF7A6B; NIGHT = InkLook.on(a); EDGE = InkLook.mix(b, w, .12f);
+    }
     private static final String[] TAB = {"Next", "Raids", "Salmonids", "Build", "Find", ""}, SIGN = {"ExplorationBot_10", "WorldMapIcon_00", "CampBtn_18", "WorldMapIcon_17", "Compass_00", "Screw_00"}; private static final int NEXT = 0, RAIDS = 1, FOES = 2, BUILD = 3, FIND = 4, OPTIONS = 5;
     private static final String[] KIND = {"Island raid", "Crystal mine", "Ruins", "Den", "Boss", "Challenge"}, PART = {"First islands", "Part 1", "Part 2", "Part 3", "Final raid", "After the story"};
 
@@ -55,21 +58,25 @@ final class RaidersCompanionView extends LinearLayout {
     /** How much help: nothing but what the player has and has done; a nudge, with the rest a tap away; or all of it at once. opened: what was tapped open since the app started */
     private static final int NONE = 0, LIGHT = 1, FULL = 2; private int guide; private final Set<String> opened = new HashSet<>();
     private int tab, reach, seek; private boolean all; private String pin; private final Set<String> done = new TreeSet<>(); private final ArrayDeque<String> pages = new ArrayDeque<>();   // pages: what was opened over the tab, "place/<id>", "foe/<id>", "build/<id>" or "drop/<material>", the last on top
-    private final Runnable tick = new Runnable() { @Override public void run() { boolean ok = Native.fps(rate); fps.setText(ok ? Math.round(rate[3] == 1 ? rate[1] : rate[0]) + "\nfps" : ""); if (words == null && !reading) read(); else if (words != null) ask(); postDelayed(this, words == null ? 3000 : 1000); } };
+    private int ink, warm = -1, beat; private Bitmap ground; private final RaidersCool.Heat heat = new RaidersCool.Heat(new File("/sys/class/thermal"));
+    /** The chip's temperature every third second, beside the frame rate */
+    private void warmth() { if (given || beat++ % 3 != 0) return; load.execute(() -> { int t = heat.read(); post(() -> warm = t); }); }
+    private String gauge(boolean ok) { String f = ok ? Math.round(rate[3] == 1 ? rate[1] : rate[0]) + " fps" : ""; return warm < 0 ? f : warm + "\u00B0C" + (f.isEmpty() ? "" : "\n" + f); }
+    private final Runnable tick = new Runnable() { @Override public void run() { boolean ok = Native.fps(rate); warmth(); String now = gauge(ok); if (!now.contentEquals(fps.getText())) fps.setText(now); if (words == null && !reading) read(); else if (words != null) ask(); postDelayed(this, words == null ? 3000 : 1000); } };
     /** The player's progress by the running game, null before the first; auto: the game says it, so nothing is ticked off by hand */
     private RaidersState live; private boolean auto, asking, touching, late; private int silent; private final ByteBuffer buf = ByteBuffer.allocateDirect(32768); private String said = "", went, raid = "";   // raid: the page that opened by itself when the player set out
 
     RaidersCompanionView(Context c, String titleId) { this(c, titleId, null); }
     /** pictures: where the game's come from; null for the running game */
     RaidersCompanionView(Context c, String titleId, RaidersArt.Pictures pictures) {
-        super(c); StarFoxCompanionView.fonts(c); this.titleId = titleId; given = pictures != null; auto = !given; prefs = Prefs.of(c); tab = Math.max(0, Math.min(FIND, prefs.getInt(key("page"), NEXT))); reach = Math.max(0, Math.min(RaidersWords.AFTER, prefs.getInt(key("reach"), 0))); all = prefs.getBoolean(key("all"), false); guide = Math.max(NONE, Math.min(FULL, prefs.getInt(key("guide"), FULL))); pin = prefs.getString(key("pin"), ""); done.addAll(prefs.getStringSet(key("done"), new HashSet<>()));
+        super(c); StarFoxCompanionView.fonts(c); this.titleId = titleId; given = pictures != null; auto = !given; prefs = Prefs.of(c); ink = Math.max(0, Math.min(InkLook.count() - 1, prefs.getInt(key("ink"), 0))); inks(ink); tab = Math.max(0, Math.min(FIND, prefs.getInt(key("page"), NEXT))); reach = Math.max(0, Math.min(RaidersWords.AFTER, prefs.getInt(key("reach"), 0))); all = prefs.getBoolean(key("all"), false); guide = Math.max(NONE, Math.min(FULL, prefs.getInt(key("guide"), FULL))); pin = prefs.getString(key("pin"), ""); done.addAll(prefs.getStringSet(key("done"), new HashSet<>()));
         Runnable came = () -> { if (!waiting) { waiting = true; postDelayed(() -> { waiting = false; redraw(this); }, 60); } }; art = given ? new RaidersArt(pictures, came) : RaidersArt.of(c, came);
-        setOrientation(VERTICAL); setBackground(new Workshop()); LinearLayout bar = row(); bar.setPadding(dp(5), dp(4), dp(4), dp(3));
+        setOrientation(VERTICAL); setBackground(new Workshop()); LinearLayout bar = row(); bar.setBackground(new Drips()); bar.setPadding(dp(5), dp(5), dp(4), dp(15));
         for (int i = 0; i < tabs.length; i++) {
             final int t = i; LinearLayout b = column(); b.setGravity(Gravity.CENTER); b.addView(piece(SIGN[i], i == OPTIONS ? 25 : 27)); names[i] = text(TAB[i], 14, CREAM, plain()); names[i].setMaxLines(1); names[i].setGravity(Gravity.CENTER); if (i != OPTIONS) b.addView(names[i]); b.setContentDescription(i == OPTIONS ? "Options" : TAB[i]);
             tap(b, v -> { pages.clear(); open(t); }); tabs[i] = b; LayoutParams p = new LayoutParams(0, dp(52), new float[] {.85f, .85f, 1.15f, .85f, .85f, .55f}[i]); if (i > 0) p.leftMargin = dp(3); bar.addView(b, p);
         }
-        fps = text("", 13, SOFT, plain()); fps.setGravity(Gravity.CENTER); bar.addView(fps, new LayoutParams(dp(34), LayoutParams.WRAP_CONTENT)); addView(bar, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
+        fps = text("", 13.5f, NIGHT, plain()); fps.setGravity(Gravity.CENTER); bar.addView(fps, new LayoutParams(dp(50), LayoutParams.WRAP_CONTENT)); addView(bar, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
         body = column(); body.setPadding(dp(8), dp(1), dp(8), 0); addView(body, new LayoutParams(LayoutParams.MATCH_PARENT, 0, 1)); show();
     }
     private String key(String k) { return "spl_" + k + "@" + titleId; }
@@ -140,7 +147,7 @@ final class RaidersCompanionView extends LinearLayout {
     // ---------- Screens ----------
     private void show() {
         String page = pages.peek(), s = tab + "/" + seek + "/" + page; int y = s.equals(shown) && scroller != null ? scroller.getScrollY() : 0; shown = s; body.removeAllViews(); scroller = null;
-        for (int i = 0; i < tabs.length; i++) { boolean on = i == tab; tabs[i].setBackground(new Piece("TabCmn_00", on ? LIME : SLATE, true)); tabs[i].setSelected(on); names[i].setTextColor(on ? NIGHT : CREAM); }
+        for (int i = 0; i < tabs.length; i++) { boolean on = i == tab; tabs[i].setBackground(on ? new Piece("TabCmn_00", HEAD, true) : null); tabs[i].setSelected(on); names[i].setTextColor(on ? InkLook.on(HEAD) : NIGHT); }
         LinearLayout l = column(); View side = null;
         if (tab == OPTIONS) options(l); else if (words == null) { waiting(); return; }
         else if (page != null) { String id = page.substring(page.indexOf('/') + 1); if (page.startsWith("foe/")) side = foe(l, words.foes.get(id)); else if (page.startsWith("place/")) place(l, words.places.get(id)); else if (page.startsWith("build/")) build(l, words.builds.get(id)); else drop(l, id); }
@@ -154,7 +161,13 @@ final class RaidersCompanionView extends LinearLayout {
     }
 
     // ---------- Next: where to go now, and what is still missing for the thing the player saves up for ----------
+    /** The player at a glance, on splats: level, shards and the ship */
+    private void hud(LinearLayout l) {
+        if (live == null || live.done.isEmpty() && live.shards == 0) return; LinearLayout h = row(); String[][] v = {{String.valueOf(live.level), "Level"}, {count(live.shards), "Shards"}, {String.valueOf(ship()), "Ship level"}}; int[] c = {HEAD, LIME, HEAD};
+        for (int i = 0; i < 3; i++) { LinearLayout b = column(); b.setGravity(Gravity.CENTER); b.setBackground(new Blob(c[i], 30 + i)); TextView n = line(v[i][0], 25, InkLook.on(c[i]), big(v[i][0])); n.setGravity(Gravity.CENTER); b.addView(n); TextView t = line(v[i][1], 14, InkLook.on(c[i]), plain()); t.setGravity(Gravity.CENTER); b.addView(t); b.setContentDescription(v[i][1] + " " + v[i][0]); LayoutParams p = new LayoutParams(0, dp(66), i == 1 ? 1.25f : 1); if (i > 0) p.leftMargin = dp(8); h.addView(b, p); } l.addView(h, top(2)); l.addView(new View(getContext()), new LayoutParams(1, dp(5)));
+    }
     private void next(LinearLayout l) {
+        hud(l);
         RaidersWords.Place p = null; for (RaidersWords.Place q : words.places.values()) if (p == null && open(q) && q.kind != RaidersWords.CHALLENGE && !done.contains(q.id) && (all || q.part == reach) && (live == null || live.ready.contains(q.id))) p = q; for (RaidersWords.Place q : words.places.values()) if (p == null && open(q) && q.kind != RaidersWords.CHALLENGE && !done.contains(q.id) && (all || q.part == reach)) p = q; for (RaidersWords.Place q : words.places.values()) if (p == null && open(q) && q.kind != RaidersWords.CHALLENGE && !done.contains(q.id)) p = q;
         if (p != null && guide == NONE) { l.addView(head("Open raids", ""), top(2)); int n = 0; for (RaidersWords.Place q : words.places.values()) if (n < 4 && open(q) && q.kind != RaidersWords.CHALLENGE && !done.contains(q.id) && q.part == p.part && (live == null || live.ready.isEmpty() || live.ready.contains(q.id) || q == p)) { l.addView(raid(q), top(4)); n++; } }
         else if (p != null) {   // the place, then who waits there: nothing to tap before setting out
@@ -212,7 +225,7 @@ final class RaidersCompanionView extends LinearLayout {
 
     /** A place as the game's map shows it: the picture on an orange card, its name on a plate screwed to it; full: with what the first clear gives */
     private View card(RaidersWords.Place p, boolean full) {
-        FrameLayout f = new FrameLayout(getContext()); f.setBackground(new MapCard(p.id)); LinearLayout h = row(); h.setBackground(new Piece("TabCmn_00", CORAL, true)); h.setPadding(dp(9), dp(1), dp(14), dp(2)); h.addView(piece("Screw_00", 13), gap(7)); TextView n = line(p.name, 21, 0xFFFFFFFF, big(p.name)); h.addView(n); h.setRotation(-1.2f); FrameLayout.LayoutParams q = new FrameLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START); q.leftMargin = dp(8); q.topMargin = dp(5); f.addView(h, q);
+        FrameLayout f = new FrameLayout(getContext()); f.setBackground(new MapCard(p.id)); LinearLayout h = row(); h.setBackground(new Piece("TabCmn_00", HEAD, true)); h.setPadding(dp(14), dp(1), dp(16), dp(2)); TextView n = line(p.name, 21, InkLook.on(HEAD), big(p.name)); h.addView(n); h.setRotation(-1.2f); FrameLayout.LayoutParams q = new FrameLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START); q.leftMargin = dp(8); q.topMargin = dp(5); f.addView(h, q);
         View lv = level(p.level[0]); FrameLayout.LayoutParams e = new FrameLayout.LayoutParams(dp(46), dp(52), Gravity.TOP | Gravity.END); e.topMargin = dp(10); e.rightMargin = dp(16); f.addView(lv, e);
         LinearLayout b = row(); b.setBackground(new Piece("WdmListBase_00", ROW, false)); b.setPadding(dp(10), dp(3), dp(10), dp(3)); if (guide != NONE) for (RaidersWords.Foe x : p.foes) b.addView(picture(RaidersArt.foe(x.id), 160, 38)); else b.addView(text(KIND[p.kind], 15.5f, CREAM, plain())); b.addView(new View(getContext()), new LayoutParams(0, 1, 1)); int k = 0; if (guide != NONE) for (RaidersWords.Reward x : p.rewards) if (x.how == 0 && RaidersArt.reward(x) != null && k++ < 4) b.addView(gift(x, 34), gap(4)); if (guide != NONE) for (String x : hidden(p)) if (!done.contains(x)) b.addView(piece(x.startsWith("map_") ? "Compass_00" : "Scrap_00", 32), gap(4));
         FrameLayout.LayoutParams g = new FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, dp(46), Gravity.BOTTOM); g.leftMargin = g.rightMargin = dp(12); g.bottomMargin = dp(12); f.addView(b, g); f.setMinimumHeight(dp(full ? 168 : 150)); f.setContentDescription(p.name + ", level " + p.level[0]); if (full) tap(f, v -> go("place/" + p.id)); return f;
@@ -244,7 +257,7 @@ final class RaidersCompanionView extends LinearLayout {
     private View foe(LinearLayout l, RaidersWords.Foe f) {
         LinearLayout s = column(); FrameLayout p = new FrameLayout(getContext()); p.setBackground(new Sheet("EnemyWindow_0", SHEET, 60)); View v = new View(getContext()); v.setBackground(new Pic(RaidersArt.sheet(f.id), 480, true)); FrameLayout.LayoutParams q = new FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT); q.setMargins(dp(10), dp(10), dp(10), dp(10)); p.addView(v, q); s.addView(p, new LayoutParams(LayoutParams.MATCH_PARENT, dp(190)));
         if (!f.dropName.isEmpty()) { LinearLayout d = strip(); d.setPadding(dp(8), dp(5), dp(8), dp(6)); d.addView(picture(RaidersArt.drop(f.drop), 160, 34), gap(7)); TextView t = text(f.dropName, 14.5f, CREAM, plain()); t.setMaxLines(2); d.addView(t, new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1)); d.setContentDescription("Drops " + f.dropName); tap(d, x -> go("drop/" + f.drop)); s.addView(d, top(6)); }
-        s.addView(button("\u2039 Back", TEAL, this::back), top(6)); TextView n = text(f.name, 23, CREAM, big(f.name)); l.addView(n); l.addView(line(words.ranks[f.rank], 14.5f, BRIGHT, plain())); if (guide == NONE) { l.addView(note("Hints are off. You can turn them on under the screw at the top."), top(10)); return s; } if (told("foe/" + f.id)) notes(l, words.notes[1], "How to beat it", f.beat); else if (!f.beat.isEmpty()) l.addView(more("foe/" + f.id, "How to beat it"), top(9)); notes(l, words.notes[0], "What it does", f.does); List<RaidersWords.Place> at = here(f.at); if (!at.isEmpty()) { l.addView(head("Where it waits", ""), top(10)); for (RaidersWords.Place x : at) l.addView(spot(x), top(4)); } notes(l, words.notes[2], "Fun facts", f.notes); return s;
+        s.addView(button("\u2039 Back", TEAL, this::back), top(6)); TextView n = text(f.name, 23, CREAM, big(f.name)); l.addView(n); l.addView(line(words.ranks[f.rank], 14.5f, BRIGHT, plain())); if (guide == NONE) { l.addView(note("Hints are off. You can turn them on under the last tab at the top."), top(10)); return s; } if (told("foe/" + f.id)) notes(l, words.notes[1], "How to beat it", f.beat); else if (!f.beat.isEmpty()) l.addView(more("foe/" + f.id, "How to beat it"), top(9)); notes(l, words.notes[0], "What it does", f.does); List<RaidersWords.Place> at = here(f.at); if (!at.isEmpty()) { l.addView(head("Where it waits", ""), top(10)); for (RaidersWords.Place x : at) l.addView(spot(x), top(4)); } notes(l, words.notes[2], "Fun facts", f.notes); return s;
     }
     private void notes(LinearLayout l, String name, String other, String s) { if (s.isEmpty()) return; l.addView(head(name.isEmpty() ? other : name, ""), top(9)); for (String t : s.split("\n")) { LinearLayout r = row(); r.setGravity(Gravity.TOP); r.addView(text("\u2022", 15.5f, BRIGHT, StarFoxCompanionView.BODY), new LayoutParams(dp(13), LayoutParams.WRAP_CONTENT)); r.addView(text(t, 15.5f, CREAM, plain()), new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1)); l.addView(r, top(4)); } }
     /** A place in a few words, for a narrow column */
@@ -298,7 +311,9 @@ final class RaidersCompanionView extends LinearLayout {
     private View look(String k, String where) { boolean ok = done.contains(k), map = k.startsWith("map_"); String name = map ? words.places.get(k.substring(4)).name : words.scrolls.get(k); LinearLayout r = strip(); r.addView(piece(map ? "Compass_00" : "Scrap_00", 38), gap(11)); LinearLayout c = column(); c.addView(text(name, 15.5f, ok ? SOFT : CREAM, plain())); c.addView(line(where.isEmpty() ? map ? "Compass to a challenge" : "Briny Scroll" : where, 14, where.isEmpty() ? SOFT : BRIGHT, plain())); r.addView(c, new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1)); if (ok || !auto) r.addView(box(ok)); r.setContentDescription(name + (ok ? ", found" : ", not found yet")); if (!auto) tap(r, v -> mark(k)); else { String to = map ? k.substring(4) : ""; if (map && (ok || where.isEmpty())) tap(r, v -> go("place/" + to)); else for (RaidersWords.Place p : words.places.values()) if (!where.isEmpty() && hidden(p).contains(k)) { tap(r, v -> go("place/" + p.id)); break; } } return r; }
 
     private void options(LinearLayout l) {
-        l.addView(head("How much help?", ""), top(2)); LinearLayout g = row(); String[] n3 = {"No hints", "Light hints", "Full guide"}; for (int i = 0; i < 3; i++) { final int k = i; LayoutParams p = new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1); if (i > 0) p.leftMargin = dp(5); g.addView(button(n3[i], guide == i ? LIME : TEAL, () -> { guide = k; opened.clear(); prefs.edit().putInt(key("guide"), k).apply(); show(); }), p); } l.addView(g, top(5));
+        int cool = RaidersCool.level(getContext()); l.addView(head("Run cooler", warm < 0 ? "" : warm + "\u00B0C now"), top(2)); LinearLayout o = row(); for (int i = 0; i < 3; i++) { final int k = i; LayoutParams p = new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1); if (i > 0) p.leftMargin = dp(5); o.addView(button(RaidersCool.NAME[i], cool == i ? LIME : TEAL, () -> { RaidersCool.set(getContext(), k); show(); }), p); } l.addView(o, top(5)); l.addView(note(RaidersCool.SAYS[cool]), top(4));
+        l.addView(head("Ink", ""), top(10)); for (int i = 0; i < InkLook.count(); i += 2) { LinearLayout r = row(); for (int k = i; k < Math.min(InkLook.count(), i + 2); k++) { final int n = k; LayoutParams p = new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1); if (k > i) p.leftMargin = dp(6); TextView b = button(InkLook.name(k) + (ink == k ? "  \u2713" : ""), InkLook.ink(k, 0), () -> { ink = n; prefs.edit().putInt(key("ink"), n).apply(); inks(n); ground = null; fps.setTextColor(NIGHT); show(); redraw(this); }); r.addView(b, p); } l.addView(r, top(5)); }
+        l.addView(head("How much help?", ""), top(12)); LinearLayout g = row(); String[] n3 = {"No hints", "Light hints", "Full guide"}; for (int i = 0; i < 3; i++) { final int k = i; LayoutParams p = new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1); if (i > 0) p.leftMargin = dp(5); g.addView(button(n3[i], guide == i ? LIME : TEAL, () -> { guide = k; opened.clear(); prefs.edit().putInt(key("guide"), k).apply(); show(); }), p); } l.addView(g, top(5));
         l.addView(note(new String[] {"Only your progress, what you carry and what things cost.", "A nudge in the right direction. Tap when you want to know more.", "Where to go, how to beat them and where everything is."}[guide]), top(4));
         if (auto) { l.addView(head("Your progress", live == null ? "" : PART[reach]), top(10)); LinearLayout c = panel(); c.addView(text(live == null ? "Fills in by itself once your save is loaded." : "Comes straight from your game, so there's nothing to tick off.", 15.5f, CREAM, plain())); l.addView(c, top(5)); l.addView(note("Anything later stays hidden, so there are no spoilers."), top(3)); }
         else { l.addView(head("How far are you?", ""), top(10)); for (int i = 0; i <= RaidersWords.AFTER; i += 2) { LinearLayout r = row(); for (int k = i; k < i + 2; k++) { final int n = k; TextView b = button(PART[k], reach == k ? LIME : TEAL, () -> reach(n)); LayoutParams p = new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1); if (k > i) p.leftMargin = dp(6); r.addView(b, p); } l.addView(r, top(5)); } l.addView(note("Anything later stays hidden, so there are no spoilers."), top(3)); }
@@ -323,9 +338,9 @@ final class RaidersCompanionView extends LinearLayout {
     private TextView line(String s, float sp, int color, Typeface f) { TextView t = text(s, sp, color, f); t.setMaxLines(1); t.setEllipsize(TextUtils.TruncateAt.END); return t; }
     private TextView note(String s) { TextView t = text(s, 15, SOFT, plain()); t.setGravity(Gravity.CENTER); t.setPadding(dp(16), dp(5), dp(16), dp(5)); return t; }
     /** A heading on the game's own torn strip */
-    private View head(String s, String n) { LinearLayout r = row(); r.setBackground(new Piece("CmnHeaderTab_00", TEAL, true)); r.setPadding(dp(12), 0, dp(14), 0); r.setMinimumHeight(dp(31)); r.addView(line(s, 17, CREAM, big(s)), new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1)); if (!n.isEmpty()) r.addView(text(n, 15, CREAM, plain())); return r; }
+    private View head(String s, String n) { LinearLayout r = row(); r.setBackground(new Piece("CmnHeaderTab_00", HEAD, false)); r.setPadding(dp(12), 0, dp(14), 0); r.setPadding(dp(16), 0, dp(36), 0); r.setMinimumHeight(dp(33)); r.addView(line(s, 18, InkLook.on(HEAD), big(s)), new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1)); if (!n.isEmpty()) r.addView(text(n, 15, InkLook.on(HEAD), plain())); return r; }
     private void tap(View v, OnClickListener l) { v.setOnClickListener(l); v.setStateListAnimator(null); v.setOnTouchListener((x, e) -> { int a = e.getActionMasked(); if (a == android.view.MotionEvent.ACTION_DOWN) x.setAlpha(.7f); else if (a == android.view.MotionEvent.ACTION_UP || a == android.view.MotionEvent.ACTION_CANCEL) x.setAlpha(1); return false; }); }
-    private TextView button(String s, int color, Runnable run) { TextView t = text(s, 16, color == LIME || color == BRIGHT || color == PAPER ? NIGHT : 0xFFFFFFFF, plain()); t.setGravity(Gravity.CENTER); t.setMinHeight(dp(44)); t.setPadding(dp(10), dp(4), dp(10), dp(5)); t.setBackground(new Piece("TabCmn_00", color, true)); tap(t, v -> run.run()); return t; }
+    private TextView button(String s, int color, Runnable run) { TextView t = text(s, 16, InkLook.on(color), plain()); t.setGravity(Gravity.CENTER); t.setMinHeight(dp(44)); t.setPadding(dp(10), dp(4), dp(10), dp(5)); t.setBackground(new Piece("TabCmn_00", color, true)); tap(t, v -> run.run()); return t; }
     /** Back, and what else can be done here */
     /** Says that something is done, where a button would be */
     private View done(String s) { TextView t = text(s, 16, BRIGHT, plain()); t.setGravity(Gravity.CENTER); t.setMinHeight(dp(44)); return t; }
@@ -341,49 +356,66 @@ final class RaidersCompanionView extends LinearLayout {
     private View box(boolean on) { return sized(new Tick(on), 30); }
     private View flip(String name, String says, boolean on, Runnable run) { LinearLayout r = strip(); LinearLayout c = column(); c.addView(text(name, 16.5f, CREAM, plain())); c.addView(text(says, 14.5f, SOFT, plain())); r.addView(c, new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1)); r.addView(box(on)); r.setContentDescription(name + ", " + (on ? "on" : "off")); tap(r, v -> { run.run(); show(); }); return r; }
 
-    private static final PorterDuffXfermode ONLY = new PorterDuffXfermode(PorterDuff.Mode.SRC_IN), OVER = new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP), INKED = new PorterDuffXfermode(PorterDuff.Mode.MULTIPLY);   // INKED: a drawing on white, printed on what is under it
+    private static final PorterDuffXfermode ONLY = new PorterDuffXfermode(PorterDuff.Mode.SRC_IN), INKED = new PorterDuffXfermode(PorterDuff.Mode.MULTIPLY);   // INKED: a drawing on white, printed on what is under it
     private Bitmap part(String n) { return art == null ? null : art.piece.get(n); }
-    private static ColorFilter tint(int c) { return new PorterDuffColorFilter(c | 0xFF000000, PorterDuff.Mode.SRC_IN); }
     private abstract static class Draw extends Drawable { final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG); @Override public void setAlpha(int a) { } @Override public void setColorFilter(ColorFilter f) { } @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; } }
-    /** A piece of the menus over its whole bounds, in a colour; shade: with its edge below, as the game's strips have. A plain one until it is there */
+    /** A strip of paint over its whole bounds: a brush stroke for a heading, a fat slab with its lip for what can be tapped, a dark row with an inked edge for a list */
     private final class Piece extends Draw {
-        private final String of; private final int color; private final boolean shade; Piece(String of, int color, boolean shade) { this.of = of; this.color = color; this.shade = shade; }
-        @Override public void draw(Canvas g) { r.set(getBounds()); Bitmap b = part(of); if (b == null) { p.setColor(color); g.drawRoundRect(r, dp(4), dp(4), p); return; } if (shade) { p.setColorFilter(tint(0xFF000000)); p.setAlpha(120); r.offset(dp(1), dp(1.5f)); g.drawBitmap(b, null, r, p); r.offset(-dp(1), -dp(1.5f)); } p.setColorFilter(tint(color)); p.setAlpha(color >>> 24); g.drawBitmap(b, null, r, p); }
-    }
-    /** A sheet with torn corners from four pieces, for any size; corner: how large they are */
-    private final class Sheet extends Draw {
-        private final String of; private final int color, corner; Sheet(String of, int color, int corner) { this.of = of; this.color = color; this.corner = corner; }
+        private final String of; private final int color; private final boolean shade; private Path shape; private int w, h; Piece(String of, int color, boolean shade) { this.of = of; this.color = color; this.shade = shade; }
         @Override public void draw(Canvas g) {
-            Rect q = getBounds(); if (part(of + 0) == null || part(of + 3) == null) { r.set(q); p.setColor(color); g.drawRoundRect(r, dp(5), dp(5), p); return; } float c = Math.min(dp(corner), Math.min(q.width(), q.height()) / 2f); int s = g.saveLayerAlpha(q.left, q.top, q.right, q.bottom, color >>> 24); p.setColorFilter(tint(color)); p.setAlpha(255);
-            for (int i = 0; i < 4; i++) { float x = (i & 1) == 0 ? q.left : q.right - c, y = i < 2 ? q.top : q.bottom - c; r.set(x, y, x + c, y + c); Bitmap b = part(of + i); if (b != null) g.drawBitmap(b, null, r, p); } p.setColorFilter(null); p.setColor(color | 0xFF000000); float e = c * .06f; g.drawRect(q.left + c - 1, q.top + e, q.right - c + 1, q.bottom - e, p); g.drawRect(q.left + e, q.top + c - 1, q.right - e, q.bottom - c + 1, p); g.restoreToCount(s);
+            Rect q = getBounds(); if (q.width() <= 0 || q.height() <= 0) return; int s = g.save(); g.translate(q.left, q.top); boolean row = of.equals("WdmListBase_00"), head = of.equals("CmnHeaderTab_00"); float lip = shade ? dp(3) : 0;
+            if (shape == null || w != q.width() || h != q.height()) { w = q.width(); h = q.height(); r.set(0, 0, w, h - lip); shape = head ? InkLook.stroke(w, h) : InkLook.slab(r, dp(row ? 12 : 15)); }
+            if (shade) { p.setColor(InkLook.mix(color, 0xFF000000, .42f)); g.translate(0, lip); g.drawPath(shape, p); g.translate(0, -lip); } p.setColor(color); g.drawPath(shape, p);
+            if (row) { g.clipPath(shape); p.setColor(EDGE); g.drawRect(0, 0, dp(4), h, p); g.drawCircle(dp(3), h * .30f, dp(4.5f), p); g.drawCircle(dp(2), h * .62f, dp(6), p); }
+            else if (shade) { p.setColor(0x38FFFFFF); r.set(dp(9), dp(4), Math.min(w - dp(9), dp(9) + w * .34f), dp(6.5f)); g.drawRoundRect(r, dp(2), dp(2), p); }
+            g.restoreToCount(s);
         }
     }
+    /** A sheet for more than a line: the same slab, with a splat over one corner */
+    private final class Sheet extends Draw {
+        private final int color; private Path shape; private int w, h; Sheet(String of, int color, int corner) { this.color = color; }
+        @Override public void draw(Canvas g) {
+            Rect q = getBounds(); if (q.width() <= 0 || q.height() <= 0) return; int s = g.save(); g.translate(q.left, q.top); if (shape == null || w != q.width() || h != q.height()) { w = q.width(); h = q.height(); r.set(0, 0, w, h); shape = InkLook.slab(r, dp(16)); }
+            p.setColor(color); g.drawPath(shape, p); g.clipPath(shape); boolean paper = color == SHEET; p.setColor(paper ? InkLook.mix(HEAD, 0xFFFFFFFF, .45f) : InkLook.mix(InkLook.ink(ink, 2), HEAD, .5f)); InkLook.splat(g, p, w - dp(8), h - dp(4), dp(paper ? 66 : 40), w % 7, false); g.restoreToCount(s);
+        }
+    }
+    /** The bar of the tabs: the first ink, running down */
+    private final class Drips extends Draw { @Override public void draw(Canvas g) { Rect q = getBounds(); if (q.height() <= dp(16)) return; float run = dp(13); Path d = InkLook.drips(q.width(), q.height() - run, run); g.save(); g.translate(0, dp(2)); p.setColor(0x66000000); g.drawPath(d, p); g.restore(); p.setColor(LIME); g.drawPath(d, p); } }
+    /** One of the player's own numbers on a puddle, with drops beside it */
+    private final class Blob extends Draw { private final int color, seed; Blob(int color, int seed) { this.color = color; this.seed = seed; } @Override public void draw(Canvas g) { Rect q = getBounds(); if (q.width() <= 0 || q.height() <= 0) return; float w = q.width() - dp(5), h = q.height() - dp(6); g.save(); g.translate(q.left, q.top + dp(3)); p.setColor(InkLook.mix(color, 0xFF000000, .42f)); g.translate(0, dp(2.5f)); g.drawPath(InkLook.puddle(w, h, seed), p); g.translate(0, -dp(2.5f)); p.setColor(color); g.drawPath(InkLook.puddle(w, h, seed), p); g.drawCircle(w + dp(1), h * .16f, dp(3.5f), p); g.drawCircle(w - dp(6), dp(1), dp(2), p); p.setColor(0x38FFFFFF); r.set(h * .32f, h * .13f, h * .32f + w * .22f, h * .13f + dp(2.5f)); g.drawRoundRect(r, dp(1.3f), dp(1.3f), p); g.restore(); } }
     private void whole(Canvas g, Bitmap b, Rect q, float in, Paint p) { float w = q.width() * (1 - 2 * in), h = q.height() * (1 - 2 * in), k = Math.min(w / b.getWidth(), h / b.getHeight()); w = b.getWidth() * k / 2; h = b.getHeight() * k / 2; r.set(q.exactCenterX() - w, q.exactCenterY() - h, q.exactCenterX() + w, q.exactCenterY() + h); g.drawBitmap(b, null, r, p); }
     /** A sign of the menus as it is */
-    private final class Sign extends Draw { private final String of; Sign(String of) { this.of = of; } @Override public void draw(Canvas g) { Bitmap b = part(of); if (b == null) return; whole(g, b, getBounds(), 0, p); if (of.equals("Compass_00") && (b = part("Compass_01")) != null) whole(g, b, getBounds(), 0, p); } }
+    private final class Sign extends Draw { private final String of; Sign(String of) { this.of = of; } @Override public void draw(Canvas g) { Bitmap b = part(of); if (b == null) { Rect q = getBounds(); p.setColor(of.equals("Coin_00") ? LIME : EDGE); InkLook.splat(g, p, q.exactCenterX(), q.exactCenterY(), q.width() * .46f, of.hashCode() & 7, false); return; } whole(g, b, getBounds(), 0, p); if (of.equals("Compass_00") && (b = part("Compass_01")) != null) whole(g, b, getBounds(), 0, p); } }
     /** A picture of the game's, whole, in the middle; nothing until it is there */
     private final class Pic extends Draw { private final String of; private final int wide; private final boolean inked; Pic(String of, int wide) { this(of, wide, false); } Pic(String of, int wide, boolean inked) { this.of = of; this.wide = wide; this.inked = inked; } @Override public void draw(Canvas g) { Bitmap b = art.pic(of, wide); if (b == null) return; if (inked) p.setXfermode(INKED); whole(g, b, getBounds(), 0, p); p.setXfermode(null); } }
-    private final class Tile extends Draw { private final String of; Tile(String of) { this.of = of; } @Override public void draw(Canvas g) { r.set(getBounds()); Bitmap b = part("CmnBtnBase_00"); if (b == null) { p.setColor(PAPER); g.drawRoundRect(r, dp(5), dp(5), p); } else { p.setColorFilter(tint(PAPER)); g.drawBitmap(b, null, r, p); p.setColorFilter(null); } if ((b = art.pic(of, 160)) == null) return; if (of.contains("Collection")) p.setXfermode(INKED); whole(g, b, getBounds(), .12f, p); p.setXfermode(null); } }
+    private final class Tile extends Draw { private final String of; Tile(String of) { this.of = of; } @Override public void draw(Canvas g) { r.set(getBounds()); p.setColor(PAPER); InkLook.splat(g, p, r.centerX(), r.centerY(), Math.min(r.width(), r.height()) / 2 * 1.04f, (of == null ? 0 : of.hashCode() & 7) + 20, true); Bitmap b = art.pic(of, 160); if (b == null) return; if (of.contains("Collection")) p.setXfermode(INKED); whole(g, b, getBounds(), .12f, p); p.setXfermode(null); } }
     /** A relic on its eight-sided plate, by the tank it is for */
     private final class Plate extends Draw { private final String of; Plate(String of) { this.of = of; } @Override public void draw(Canvas g) { String k = of.endsWith("Master") && !of.contains("Ink") ? "LastRelic" : of.startsWith("Agi") ? "AgilityRelic" : of.startsWith("Str") ? "StrengthRelic" : of.startsWith("Tec") ? "TechniqueRelic" : "CommonRelic"; Bitmap b = part("AffixRelicBase_" + k + "_00"); if (b != null) whole(g, b, getBounds(), 0, p); if ((b = art.pic(RaidersArt.relic(of), 160)) != null) whole(g, b, getBounds(), .17f, p); } }
-    private final class Tick extends Draw { private final boolean on; Tick(boolean on) { this.on = on; } @Override public void draw(Canvas g) { r.set(getBounds()); Bitmap b = part("CmnBtnBase_00"); if (b == null) { p.setColor(on ? BRIGHT : SLATE); g.drawRoundRect(r, dp(6), dp(6), p); } else { p.setColorFilter(tint(on ? PAPER : SLATE)); g.drawBitmap(b, null, r, p); if (!on) { r.inset(dp(2.5f), dp(2.5f)); p.setColorFilter(tint(DEEP)); g.drawBitmap(b, null, r, p); } } if (on && (b = part("Check_00")) != null) { p.setColorFilter(tint(TEAL)); whole(g, b, getBounds(), .02f, p); } p.setColorFilter(null); } }
+    /** Found or on: a splat with a tick; else an empty ring */
+    private final class Tick extends Draw {
+        private final boolean on; Tick(boolean on) { this.on = on; }
+        @Override public void draw(Canvas g) {
+            r.set(getBounds()); float x = r.centerX(), y = r.centerY(), k = r.width() / 2; if (on) { p.setColor(LIME); InkLook.splat(g, p, x, y, k * 1.12f, 4, false); } p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(k * (on ? .22f : .16f)); p.setStrokeCap(Paint.Cap.ROUND); p.setColor(on ? NIGHT : SLATE);
+            if (on) { g.drawLine(x - k * .32f, y + k * .02f, x - k * .06f, y + k * .28f, p); g.drawLine(x - k * .06f, y + k * .28f, x + k * .36f, y - k * .26f, p); } else g.drawCircle(x, y, k * .72f, p); p.setStyle(Paint.Style.FILL);
+        }
+    }
     /** A place's picture in the shape of a piece */
     private final class Photo extends Draw {
         private final String of, shape; Photo(String of, String shape) { this.of = of; this.shape = shape; }
         @Override public void draw(Canvas g) { Rect q = getBounds(); photo(g, q, of, shape, p); }
     }
     private void photo(Canvas g, Rect q, String of, String shape, Paint p) {
-        Bitmap m = part(shape), b = art.pic(RaidersArt.place(of), 640); r.set(q); int s = g.saveLayer(r, null); p.setColorFilter(tint(SLATE)); if (m != null) g.drawBitmap(m, null, r, p); else { p.setColorFilter(null); p.setColor(SLATE); g.drawRoundRect(r, dp(4), dp(4), p); } p.setColorFilter(null);
+        Bitmap b = art.pic(RaidersArt.place(of), 640); r.set(q); int s = g.saveLayer(r, null); p.setColor(TEAL); g.drawPath(InkLook.slab(r, dp(12)), p); if (b == null) { g.clipPath(InkLook.slab(r, dp(12))); p.setColor(HEAD); InkLook.splat(g, p, r.right - r.height() * .5f, r.centerY(), r.height() * .55f, of.hashCode() & 7, false); }
         if (b != null) { float k = Math.max(q.width() / (float) b.getWidth(), q.height() / (float) b.getHeight()); int w = Math.round(q.width() / k), h = Math.round(q.height() / k); cut.set((b.getWidth() - w) / 2, (b.getHeight() - h) / 2, (b.getWidth() + w) / 2, (b.getHeight() + h) / 2); p.setXfermode(ONLY); g.drawBitmap(b, cut, r, p); p.setXfermode(null); } g.restoreToCount(s);
     }
-    /** The card the game's map shows a place on: orange, with its collage of the sea, a tape and the picture */
+    /** Where to go: the picture in a frame of the first ink, with the second thrown over a corner */
     private final class MapCard extends Draw {
-        private final String of; private final Rect in = new Rect(); private final Paint t = new Paint(Paint.FILTER_BITMAP_FLAG); MapCard(String of) { this.of = of; }
+        private final String of; private final Rect in = new Rect(); MapCard(String of) { this.of = of; }
         @Override public void draw(Canvas g) {
-            Rect q = getBounds(); Bitmap b = part("MenuBase_00"), c = part("PatternCollage_01"); r.set(q); if (b == null) { p.setColor(ORANGE); g.drawRoundRect(r, dp(6), dp(6), p); } else { p.setColorFilter(tint(RUST)); r.offset(0, dp(2)); g.drawBitmap(b, null, r, p); r.offset(0, -dp(2)); r.bottom -= dp(2); int s = g.saveLayer(r, null); p.setColorFilter(tint(ORANGE)); g.drawBitmap(b, null, r, p); p.setColorFilter(null); if (c != null) { android.graphics.BitmapShader h = new android.graphics.BitmapShader(c, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT); t.setShader(h); t.setColorFilter(tint(RUST)); t.setAlpha(70); t.setXfermode(OVER); g.drawRect(r, t); } g.restoreToCount(s); }
-            in.set(q.left + dp(9), q.top + dp(9), q.right - dp(9), q.bottom - dp(10)); photo(g, in, of, "PicBase_01", p); b = part("NetTape_01"); if (b != null) { p.setColorFilter(tint(LIME)); p.setAlpha(230); g.save(); g.rotate(-14, q.right - dp(40), q.bottom - dp(66)); r.set(q.right - dp(92), q.bottom - dp(82), q.right + dp(2), q.bottom - dp(48)); g.drawBitmap(b, null, r, p); g.restore(); p.setColorFilter(null); p.setAlpha(255); }
+            Rect q = getBounds(); r.set(q.left, q.top + dp(3), q.right, q.bottom); p.setColor(RUST); g.drawPath(InkLook.slab(r, dp(20)), p); r.set(q.left, q.top, q.right, q.bottom - dp(3)); p.setColor(LIME); g.drawPath(InkLook.slab(r, dp(20)), p); in.set(q.left + dp(6), q.top + dp(6), q.right - dp(6), q.bottom - dp(9)); photo(g, in, of, "", p);
+            g.save(); g.clipRect(q); p.setColor(LIME); InkLook.splat(g, p, q.right - dp(38), q.top + dp(34), dp(50), 6, false); p.setColor(HEAD); InkLook.splat(g, p, q.right - dp(92), q.top + dp(72), dp(17), 2, false); p.setColor(LIME); InkLook.splat(g, p, q.left + dp(14), q.bottom - dp(62), dp(24), 9, false); g.restore();
         }
     }
-    /** The ground of it all: the ship's workshop, as behind the game's own collections */
-    private final class Workshop extends Draw { @Override public void draw(Canvas g) { Rect q = getBounds(); g.drawColor(0xFF10130F); Bitmap b = part("CampShipBG_02"); if (b == null) return; float k = Math.max(q.width() / (float) b.getWidth(), q.height() / (float) b.getHeight()); int w = Math.round(q.width() / k), h = Math.round(q.height() / k); cut.set((b.getWidth() - w) / 2, (b.getHeight() - h) / 2, (b.getWidth() + w) / 2, (b.getHeight() + h) / 2); r.set(q); g.drawBitmap(b, cut, r, p); } }
+    /** The ground of it all, made once */
+    private final class Workshop extends Draw { @Override public void draw(Canvas g) { Rect q = getBounds(); if (q.width() <= 0 || q.height() <= 0) return; if (ground == null || ground.getWidth() != q.width() || ground.getHeight() != q.height()) ground = InkLook.ground(q.width(), q.height(), ink, getResources().getDisplayMetrics().density); g.drawBitmap(ground, q.left, q.top, null); } }
 }

@@ -1,0 +1,5 @@
+## 0.1.0
+- First test build, made from Alpine 2.0.896 for Splatoon Raiders alone.
+- The second screen is covered in ink now, in four pairs of colors. Your level, shards and ship level are at the top of Next.
+- Run cooler, under the last tab: Off, Cool (40 fps at most) or Coolest (30 fps at most). It changes while you play.
+- The chip's temperature is next to the frame rate.
