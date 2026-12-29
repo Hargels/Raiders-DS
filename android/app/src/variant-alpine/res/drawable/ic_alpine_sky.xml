@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Alpine's icon background (build 527): bottle green, darker at the top, with the snow's light rising from the bottom (build 719) (the adaptive icon's background layer, Home's header badge behind ic_banana_happy) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M0,0 h108 v108 h-108 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="108">
+                <item android:offset="0" android:color="#FF04231A" />
+                <item android:offset="0.65" android:color="#FF0A4030" />
+                <item android:offset="1" android:color="#FF146049" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M0,0 h108 v108 h-108 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="54" android:centerY="106" android:gradientRadius="65">
+                <item android:offset="0" android:color="#66D8F1E8" />
+                <item android:offset="1" android:color="#00D8F1E8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

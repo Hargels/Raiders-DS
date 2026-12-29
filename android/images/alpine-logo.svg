@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="128" height="128" role="img" aria-label="Alpine logo">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#07101E" />
+      <stop offset="65%" stop-color="#0E2540" />
+      <stop offset="100%" stop-color="#153A55" />
+    </linearGradient>
+    <radialGradient id="aurora" cx="50%" cy="98%" r="60%">
+      <stop offset="0%" stop-color="#3FC7A8" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#3FC7A8" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="badge">
+      <rect width="108" height="108" rx="24" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#badge)">
+    <rect width="108" height="108" fill="url(#sky)" />
+    <rect width="108" height="108" fill="url(#aurora)" />
+    <path d="M67.00,31.00 L86.00,55.00 L50.00,55.00 Z" fill="#2C4D70" />
+    <path d="M67.00,31.00 L72.60,38.10 L70.00,36.80 L67.60,39.20 L65.00,36.60 L62.60,37.40 Z" fill="#C3D4E3" />
+    <path d="M50.00,22.00 L50.00,55.00 L27.00,55.00 Z" fill="#6F94B6" />
+    <path d="M50.00,22.00 L73.00,55.00 L50.00,55.00 Z" fill="#3F6488" />
+    <path d="M50.00,22.00 L50.00,35.50 L47.40,33.20 L45.20,35.80 L42.60,33.80 L41.10,34.90 Z" fill="#F6FAFD" />
+    <path d="M50.00,22.00 L59.40,35.50 L56.60,34.00 L53.90,36.60 L50.00,35.50 Z" fill="#CCDCE9" />
+    <path d="M25.00,55.90 L87.00,55.90" fill="none" stroke="#7FE0BE" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M31.15,73.0 L34.45,64.0 L37.75,73.0 M32.60,69.70 L36.30,69.70 M41.25,64.0 L41.25,73.0 L46.25,73.0 M49.75,73.0 L49.75,64.0 L52.75,64.0 C55.75,64.0 55.75,69.10 52.75,69.10 L49.75,69.10 M58.65,64.0 L58.65,73.0 M62.15,64.0 L62.15,73.0 M62.15,64.0 L68.35,73.0 L68.35,64.0 M76.85,64.0 L71.85,64.0 L71.85,73.0 L76.85,73.0 M71.85,68.50 L75.95,68.50" fill="none" stroke="#EAF2F9" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

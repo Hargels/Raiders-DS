@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 seedds (nxnative bab514f1, pso_manifest.tsv.gz; the compute keys as Banana Native lists them). The graphics recipes need the state of a draw, which a Mac's list does not have:
+# they come from runs on a phone (dm/tools/vk_prewarm.py recipes)
+# 31 records. Columns: compute: shader.
+build	v0	main=ae47a0f46afa8322153bc8541855a908	sdk=dac74593b6e47b63a30113fdb936cea9
+compute	3605ba50df3a0468
+compute	81f79ab7aca5694c
+compute	548011bad88d3641
+compute	2dd8dbf9049764ef
+compute	f98d49f44eac74c8
+compute	6d756872cd979f9c
+compute	562870b93e0d2c13
+compute	ef6a3406a208d6a1
+compute	7e91fd8b38929cfd
+compute	67955b2d9ce909f5
+compute	7ccf7c8ce8e34941
+compute	30c9e526f90cef2d
+compute	2ab74f99e1b55998
+compute	215da92698b1a5dc
+compute	51a67c67f88d8708
+compute	28850d1d7bcb2d9e
+compute	b64cc22c26e13c9b
+compute	5813729c311e435b
+compute	8089095ec25fc6f7
+compute	f07088155dbccc83
+compute	384bf4e706e1e792
+compute	604843fe22ee4aac
+compute	8a366e7ccb499ed4
+compute	c182233bbfd69180
+compute	0b5e13c1f0b2d3cc
+compute	3bf2fc9c468a6cb1
+compute	42f774db51787b69
+compute	f7687e902f2267ae
+compute	6ebdeb366b79472b
+compute	abd1b5999998709d
+compute	da50fac33d721217

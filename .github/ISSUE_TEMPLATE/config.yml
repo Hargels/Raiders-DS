@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Tester releases & install guide
+    url: https://github.com/AlpineBuilds/alpine-releases
+    about: Download the latest signed Alpine APK, bundled Turnip driver, and quick-start guide.
+  - name: Support Alpine on Ko-fi
+    url: https://ko-fi.com/alpineonandroid
+    about: Optional donations to support ongoing Alpine performance and Turnip driver work.

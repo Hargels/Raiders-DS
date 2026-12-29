@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_banana_native">Alpine</string>
+    <string name="settings_to_install_the_update_allow">要安装更新，请允许 Alpine 安装应用（“安装未知应用”），然后返回。</string>
+    <string name="settings_adb_control_warning">开启后，adb 以及这部手机上的任何其他应用都可以通过 Alpine 的启动器添加游戏、开始准备、安装或选择 GPU 驱动，而无需询问你。GPU 驱动是在游戏内部运行的代码。请仅在使用 adb 时开启，用完后再关闭。</string>
+    <string name="settings_banana_native_version">Alpine %1$s</string>
+    <string name="prepare_open_and_tap_play">打开 Alpine 并点按“开始游戏”。</string>
+    <string name="game_hold60_text">关：游戏无法维持 60 时降到 30 fps，与主机相同。开：游戏始终运行其 60 fps 模式，Alpine 不会停帧，因此不会降到 30；帧率不够均匀，且低于 60 时游戏会稍慢一些。仅在使用 60 fps 上限时</string>
+    <string name="settings_only_the_release_app_dev">只有正式版应用会检查更新。测试版应用在其 files 文件夹中的 update.txt 指定了 repo= 或 url= 时才会检查。</string>
+    <string-array name="arr_background">
+        <item>山脉</item>
+        <item>纯色</item>
+        <item>我的图片</item>
+        <item>陶笛</item>
+        <item>山脉</item>
+        <item>等高线</item>
+    </string-array>
+    <string-array name="arr_home_layout">
+        <item>大图显示所选游戏</item>
+        <item>带名称的网格</item>
+        <item>列表</item>
+    </string-array>
+</resources>

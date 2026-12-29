@@ -1,0 +1,8 @@
+# What this game needs of an Android phone, for the launcher's readiness check (android/README.md "Readiness check"; the format in dm/games/README.md "Readiness rows").
+# A status row also marks the game as supported on Android: gradle.properties' nxGames builds every such profile into the APK (dm/tools/tests/test_android_games.py).
+
+# Playable (the user's check, 2026-11-07/08: sky correct, Pokedex images, plays fine); Supported on the player pages. Open: the Qualcomm driver's stall before the first Poke Ball (the note, Android)
+status	playable
+
+# Memory (README.md, On the AYN Thor): 9.1 GB resident on a 16 GB phone, counting the files' page cache; a 12 GB AYN Thor loaded a save only with RAM saver on Strong (Banana Native, 2026-12-19)
+degraded	ram_gib	14	Memory: on a 12 GB AYN Thor, Android closed the game while it loaded a save until RAM saver was set to Strong

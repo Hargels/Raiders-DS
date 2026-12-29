@@ -1,0 +1,27 @@
+Vulkan pipeline recipes from Asterwake
+
+The vk_prewarm.tsv table in dm/games/0400486024DEC000 adapts an
+Asterwake capture contributed by Link-248 and the Asterwake
+contributors. The capture also derives from Banana Native by moceure
+and contributors, based on nxnative by seedds. Alpine took the adapted
+table from Banana Native revision b9960c3a. The original MIT notice is retained in LICENSE.
+
+Upstream revision b780cc944a6e59098524bf6292903933411bca85
+https://github.com/Link-248/asterwake/tree/b780cc944a6e59098524bf6292903933411bca85
+The table's header identifies its original file and SHA-256.
+
+On 2026-12-20 Banana Native converted the observations to editable shader
+IDs and Vulkan state, filtered unsupported and unresolvable records,
+removed duplicates and restricted the set to its recorded build.
+
+The adapted tables are distributed under the GNU General Public License,
+version 3 or (at your option) any later version, without any warranty,
+including merchantability or fitness for a particular purpose. See
+COPYING for the terms. The source tables and their build tools are in
+the corresponding Banana Native source revision for this build.
+https://git.eden-emu.dev/Wick3dPhant0m/BananaNative
+
+The vk_prewarm.tsv tables of the other games (Donkey Kong Bananza, Mario
+Kart World, Star Fox) and vk_starter.tsv are not from Asterwake: they list
+pipelines met in Alpine's own runs on an AYN Thor Max (shader IDs and
+Vulkan state, no shader code), under the same license.

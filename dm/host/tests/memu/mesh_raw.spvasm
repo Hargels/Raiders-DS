@@ -1,0 +1,103 @@
+; A mesh module in the translator's form (written by hand, no game code) that reads guest memory through a raw global-memory helper, as the translator writes it
+; (a function that makes a physical pointer with OpConvertUToPtr and writes a Private output): two calls issued early in the entry block, their results and the Private
+; output used only at its end, a uniform value between them; a second block holds the workgroup barrier and the index store. For the replay's helper rewrites
+; (vka_spv_sink_helpers, vka_spv_gmem_cache) run on a mesh module before its conversion to compute (vka_shader_memu_words), as on the library's other stages.
+; Vertex v: position (r1 + s1, r2 + s2, v, 1) as floats; primitive t: (t, t + 1, t + 2)
+               OpCapability Shader
+               OpCapability MeshShadingEXT
+               OpCapability Int64
+               OpCapability PhysicalStorageBufferAddresses
+               OpExtension "SPV_EXT_mesh_shader"
+               OpExtension "SPV_KHR_physical_storage_buffer"
+               OpMemoryModel PhysicalStorageBuffer64 GLSL450
+               OpEntryPoint MeshEXT %main "main" %lid %pos %idx %ubv %side
+               OpExecutionMode %main LocalSize 32 1 1
+               OpExecutionMode %main OutputVertices 32
+               OpExecutionMode %main OutputPrimitivesEXT 32
+               OpExecutionMode %main OutputTrianglesEXT
+               OpName %main "main"
+               OpName %pos "mesh_position"
+               OpDecorate %lid BuiltIn LocalInvocationIndex
+               OpDecorate %pv Block
+               OpMemberDecorate %pv 0 BuiltIn Position
+               OpDecorate %idx BuiltIn PrimitiveTriangleIndicesEXT
+               OpDecorate %ub Block
+               OpMemberDecorate %ub 0 Offset 0
+               OpDecorate %ubv DescriptorSet 0
+               OpDecorate %ubv Binding 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+      %ulong = OpTypeInt 64 0
+      %float = OpTypeFloat 32
+        %v2u = OpTypeVector %uint 2
+     %v3uint = OpTypeVector %uint 3
+    %v4float = OpTypeVector %float 4
+      %fhelp = OpTypeFunction %uint %uint
+     %uint_0 = OpConstant %uint 0
+     %uint_1 = OpConstant %uint 1
+     %uint_2 = OpConstant %uint 2
+    %uint_32 = OpConstant %uint 32
+    %uint_64 = OpConstant %uint 64
+   %uint_128 = OpConstant %uint 128
+   %uint_264 = OpConstant %uint 264
+    %float_1 = OpConstant %float 1
+         %pv = OpTypeStruct %v4float
+     %pv_arr = OpTypeArray %pv %uint_32
+    %idx_arr = OpTypeArray %v3uint %uint_32
+         %ub = OpTypeStruct %uint
+      %p_psb = OpTypePointer PhysicalStorageBuffer %uint
+     %p_priv = OpTypePointer Private %uint
+       %p_ub = OpTypePointer Uniform %ub
+      %p_ubu = OpTypePointer Uniform %uint
+   %p_in_u32 = OpTypePointer Input %uint
+   %p_out_pv = OpTypePointer Output %pv_arr
+   %p_out_idx = OpTypePointer Output %idx_arr
+   %p_out_v4 = OpTypePointer Output %v4float
+  %p_out_v3u = OpTypePointer Output %v3uint
+        %lid = OpVariable %p_in_u32 Input
+        %pos = OpVariable %p_out_pv Output
+        %idx = OpVariable %p_out_idx Output
+        %ubv = OpVariable %p_ub Uniform
+       %side = OpVariable %p_priv Private
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+               OpSetMeshOutputsEXT %uint_32 %uint_32
+          %l = OpLoad %uint %lid
+         %r1 = OpFunctionCall %uint %helper %uint_64
+         %s1 = OpLoad %uint %side
+         %r2 = OpFunctionCall %uint %helper %uint_128
+         %s2 = OpLoad %uint %side
+         %uc = OpAccessChain %p_ubu %ubv %uint_0
+         %uv = OpLoad %uint %uc
+         %k1 = OpIAdd %uint %uv %uint_1
+         %a1 = OpIAdd %uint %r1 %s1
+         %a2 = OpIAdd %uint %r2 %s2
+         %a3 = OpIAdd %uint %a2 %k1
+         %fx = OpConvertUToF %float %a1
+         %fy = OpConvertUToF %float %a3
+         %fz = OpConvertUToF %float %l
+          %v = OpCompositeConstruct %v4float %fx %fy %fz %float_1
+         %p0 = OpAccessChain %p_out_v4 %pos %l %uint_0
+               OpStore %p0 %v
+               OpBranch %prims
+      %prims = OpLabel
+               OpControlBarrier %uint_2 %uint_2 %uint_264
+         %b1 = OpIAdd %uint %l %uint_1
+         %b2 = OpIAdd %uint %l %uint_2
+          %t = OpCompositeConstruct %v3uint %l %b1 %b2
+         %p4 = OpAccessChain %p_out_v3u %idx %l
+               OpStore %p4 %t
+               OpReturn
+               OpFunctionEnd
+     %helper = OpFunction %uint None %fhelp
+       %addr = OpFunctionParameter %uint
+         %h0 = OpLabel
+         %w2 = OpCompositeConstruct %v2u %addr %uint_0
+        %a64 = OpBitcast %ulong %w2
+          %p = OpConvertUToPtr %p_psb %a64
+          %x = OpLoad %uint %p Aligned 4
+         %x1 = OpIAdd %uint %x %uint_1
+               OpStore %side %x1
+               OpReturnValue %x
+               OpFunctionEnd

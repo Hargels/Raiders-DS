@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The mark's silhouette for themed (monochrome) icons: only the alpha counts -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.45" android:pathData="M0,92 L24,58 L32,63 L42,52 L50,58 L58,49 L68,57 L78,47 L88,57 L108,92 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M24,84 L54,28 L68,52 L75,45 L94,84 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M33,64 L38.2,73.5 L35.6,73.5 L40.4,81 L25.6,81 L30.4,73.5 L27.8,73.5 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M42.5,70 L46.2,76.8 L44.4,76.8 L47.8,82 L37.2,82 L40.6,76.8 L38.8,76.8 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M60,68 L64.4,76 L62.2,76 L66.4,82.5 L53.6,82.5 L57.8,76 L55.6,76 Z" />
+</vector>

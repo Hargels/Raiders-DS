@@ -1,0 +1,1883 @@
+# Donkey Kong Bananza's collectibles for the companion (BananzaSave.java): the flags of its progress.sav, by the MurmurHash3 of their names. From Savetone by trulyomega
+# (https://github.com/trulyomega/savetone, faa0644, MIT: LICENSE-savetone.txt). Rows: L layer id, name (the order of the numbers below); B layer, floor, flag (x<n>: bit n of the
+# chip exchange), flag of its mark on the map (- none), name, how it is got (<room>:<kind>:<form its door wants>), its place, the room's stage, the place of its door; F fossil: layer, 0 common 1 rare 2 extra-rare, flag; C checkpoint, G getaway: layer, flag, name, place; M disc, by its bit
+# From how it is got on: made by dm/games/040074A01BF12000/companion_places.py (whole metres, x,y,z)
+L	Ground	Ingot Isle
+L	Under	Ingot Isle Cave-In
+L	Lake	Lagoon Layer
+L	Hill	Hilltop Layer
+L	Wild	Canyon Layer
+L	Branch	The Divide
+L	Ice	Freezer Layer
+L	Forest	Forest Layer
+L	Fort	The Junction
+L	Resort	Resort Layer
+L	Storm	Tempest Layer
+L	Arena	Landfill Layer
+L	Race	Racing Layer
+L	Desert	Radiance Layer
+L	Sound	Groove Layer
+L	Melt	Feast Layer
+L	KeepOut	Forbidden Layer
+L	Core	Planet Core
+B	0	1	fac5c46d	04b9745d	The First Banandium Gem	free	0,2,8
+B	0	1	19c0ca07	6e5d0297	Through the Banana-Mining Belt	free	31,-6,204
+B	0	1	f37d9b59	59b5669a	Digging Up a Snack	free	75,-58,381
+B	1	1	498df757	0ee078a2	Secret by the Start	free+told+late	-52,-68,-14
+B	1	1	958e2e70	3c15e660	Gold Rush!	story+late	-47,-106,-173
+B	1	1	05b9f1e2	1ca5be02	Shifty Smash: Rising Tower	smash+late	-17,-107,-242
+B	1	1	52a66556	738286e9	Shifty Smash: Break Up the Ring	smash+late	80,-98,-184
+B	1	1	70afedd6	28be99bd	Thwarting the Thorns	free+late	-117,0,-389
+B	1	1	76395425	93ce00ff	Ingot Isle Fragmentone Recovery	frag1+late	-212,-75,-404
+B	1	1	2c2301b2	97d9fabd	Ingot Isle Fragmentone Restoration	frag3+late	-225,-75,-404
+B	1	1	05ac59c1	d7662f1e	Shifty Smash: Checkerboard Crush	smash+late	352,-173,-520
+B	1	1	ffe8618d	744d0cc5	The Ingot Isle Growtone	grow1+late	188,17,-489
+B	1	1	55a086a5	ce4bf174	The Hungry Ingot Isle Growtone	grow2+late	193,17,-491
+B	1	1	be6985dd	41c2a228	The Sated Ingot Isle Growtone	grow3+late	196,17,-491
+B	1	1	e52999f5	69ee6ca4	Post-Sprint Treat	hangs+late	246,-7,-540
+B	1	1	cda547d9	9cbf4e67	Snack in a Sunken Slab	free+late	142,-92,-613
+B	1	1	a7fbb230	1d8b8d3a	Ingot Isle Hide-and-Seek	hide+late	133,0,-690
+B	1	1	af52ef59	cbb63848	Ingot Isle Smashin' Stats	stats+late	161,1,-707
+B	1	1	b529a99e	c73eb5ae	Ingot Isle Quiz Master	quiz+late	178,15,-682
+B	1	1	aa001ed6	abde3b21	Decked Out in Gold	outfit+late	138,38,-733
+B	1	1	68a648f7	356e4a75	Cranky's Ingot Isle Rant	cranky+late	179,88,-701
+B	1	1	78a44606	f5ba68e6	Finished Four Fights!	rush:boss+late	2000,1,-1480	RushVersusStage	108,-1,-653
+B	1	1	a810d86a	562a5c81	Beat Eight Bouts!	rush:boss+late	2000,1,20	RushVersusStage	108,-1,-653
+B	1	1	53232062	2084bb55	Won Thirteen Throwdowns!	rush:boss+late	1988,1,3020	RushVersusStage	108,-1,-653
+B	1	1	76bb47b7	aa18a2a5	Battle Rush Cleared!	rush:boss+late	2012,1,3020	RushVersusStage	108,-1,-653
+B	1	1	e9950ef5	fea9d2b9	Kong-quered Inflammonite!	rush:boss+late	1300,1,-2980	RushBossStage	108,-1,-653
+B	1	1	b35a23a5	93d23cd6	Kong-quered Abracajabya!	rush:boss+late	1300,1,-1480	RushBossStage	108,-1,-653
+B	1	1	bdaaa0b7	9b2e29f3	Kong-quered Sinister Blusterwing!	rush:boss+late	1300,1,20	RushBossStage	108,-1,-653
+B	1	1	ff48c65e	39baef52	Kong-quered Muckety-Muck!	rush:boss+late	1300,1,1520	RushBossStage	108,-1,-653
+B	1	1	280cea68	90ccfa06	Kong-quered Stompenclomper!	rush:boss+late	1288,1,3020	RushBossStage	108,-1,-653
+B	1	1	c5bbb818	81c01eca	Kong-quered the Boss Rush!	rush:boss+late	1312,1,3020	RushBossStage	108,-1,-653
+B	1	1	cc66b9a0	c4a4438d	Snack on the Outskirts of Town	free+late	-135,-75,-659
+B	1	1	b5c1779e	e9edd7ae	Shifty Smash: Quick & Nimble	smash+late	-90,21,-704
+B	1	1	41d04144	b66f7e2c	Claimed on the Crane	free+late	-95,128,-611
+B	1	1	2830df07	4712b074	The Best of the Bunch	buried+late	2,274,-619
+B	1	1	x1	-	Ingot Isle Chip Exchange	shop
+B	2	1	910b3850	39991b13	First Crockoid Cracked!	story	0,38,428
+B	2	1	8645eae5	3973e3bb	Cave by the Cape	buried	-11,-2,360
+B	2	1	16a3ae46	780e7396	Lagoon Smashin' Stats	stats+late	-14,76,298
+B	2	1	9a9b9b94	6d6a0ff5	Bathing Banana	free	114,-48,120
+B	2	1	c63bd533	cc94b5cd	Shifty Smash: Beyond the Wall	smash	163,-6,51
+B	2	1	88931fdc	38ed47f7	Battle: Stoney, Grassy Goons	battle:free	1000,1,0	VersusZainQStage	97,-41,-26
+B	2	1	2596f5a5	2a5120a7	A Nook behind Concrete	free	-39,-34,-64
+B	2	1	e2fd6f5f	7f67dcb9	Battle: Both Sides of the Bridge	battle:free	1000,1,0	VersusDebrischanCStage	-150,-23,-53
+B	2	1	270f50aa	97fcd319	Smash through the Floor	free	4,-16,-81
+B	2	1	814ee7e1	ed1af584	Cranky's Lagoon Rant	cranky	12,29,-151
+B	2	1	13bfa362	72e20f46	A Real Mouthful	buried	-7,-20,-34
+B	2	1	9f014434	5206cf92	Rest Stop on Roof Road	room:free	0,-2,218	HangCeilingLiftStage	-113,31,-124
+B	2	1	6dc9334e	15fb4edb	Hidden on Roof Road	room:free	95,-1,310	HangCeilingLiftStage	-113,31,-124
+B	2	1	b9b04e55	f4e98473	At the End of Roof Road	room:free	0,-1,392	HangCeilingLiftStage	-113,31,-124
+B	2	1	cf32f34b	dd159023	Lakeside Low Road	buried	-110,-30,-168
+B	2	1	e0862002	8ad80e64	Battle: Swarms among the Pillars	battle:free	1000,1,0	VersusMimichiAStage	-134,-24,-400
+B	2	1	1d47e0b7	bed1e084	Follow the Voided Terrain	void	28,-66,-216
+B	2	1	8511838b	075af4bc	Fishin' for Bananas	free+told	-50,-76,-370
+B	2	1	47820783	6f93fd62	Rise and Rinse	free	1,-48,-296
+B	2	1	822130c8	78549c31	Placed in a Pipe	free	60,13,-280
+B	2	1	0e498db1	4405481a	Shifty Smash: Atop the Pipes	smash	63,25,-300
+B	2	1	73a0a278	1af66ef1	Battle: Wings and the Wobbly Disc	battle:free	1000,1,0	VersusRockBeeBStage	-66,-39,-272
+B	2	1	1abe8f0b	fdae78ab	Beyond the Cloudy Platforms	buried	141,-40,-266
+B	2	1	ef6acb16	03a07e40	Blasting for the Banana	free+told	123,-43,-70
+B	2	1	x2	-	Lagoon Chip Exchange	shop
+B	2	2	b6b171fb	8662c82c	Landed in Salvager's Landing!	story	18,-227,-2
+B	2	2	57334388	b4375eab	Shifty Smash: A Wall Hanging in Air	smash	-1,-219,98
+B	2	2	bdccd8d1	39d01bf6	On the Ceiling of the Floor	hangs	18,-236,-76
+B	2	2	1edea430	e0091d87	Over the Thorny Path	room:free	-253,4,140	ConveyorThornCaveStage	-9,-230,-98
+B	2	2	dc73bb82	ff86d666	Into the Thorny Nook	room:free	-405,6,190	ConveyorThornCaveStage	-9,-230,-98
+B	2	2	756bf0fc	d9b2c362	Through the Thorny Walls	room:free	-500,9,140	ConveyorThornCaveStage	-9,-230,-98
+B	2	2	bc586554	cd820433	The Salvager's Stash	free+told	57,-272,-143
+B	2	2	3e9ac4f9	2f5bc84d	Battle: Concrete-Wall Clash	battle:free	1000,1,0	VersusZainBStage	-36,-232,-29
+B	2	2	904b9416	ec523170	Up, Over, and Across	free	-155,-203,62
+B	2	2	65d27671	663b998e	Within the Fast-Growing Grass	hangs	-144,-228,74
+B	2	2	6829b65b	960c1378	Hangin' on Orangu-Hang Highway!	story	-173,-171,-332
+B	2	2	3a9e23ce	8c43558f	Concrete Wall on the Moving Floor	hangs	-152,-138,-202
+B	2	2	46f1fb24	8c21bd4b	Outskirts of the Fishing Village	free	58,-176,80
+B	2	2	0e0ce014	6cef0bcc	Crossed to the Kong Elder's Court!	free	0,-235,-343
+B	2	2	6b31adac	ace50c6a	The Ship Stern's Snack	free	90,-239,-807
+B	2	2	4c5d3aea	8d0ffe4a	Past the First Scrappin' Ground	trial:free+late	0,86,2745	LakeTrialStage	-
+B	2	2	dc726458	e4755105	Lure and Destroy!	trial:free+late	-70,86,2745	LakeTrialStage	-
+B	2	2	4e6d4a93	8b8f7467	Past the Second Scrappin' Ground	trial:free+late	0,86,1765	LakeTrialStage	-
+B	2	2	8739a384	4d198518	Lift and Destroy!	trial:free+late	-70,86,1765	LakeTrialStage	-
+B	2	2	96fd80f9	8bc0ea4d	Past the Third Scrappin' Ground	trial:free+late	0,86,815	LakeTrialStage	-
+B	2	2	737fa2dc	064cb205	Wallop and Destroy!	trial:free+late	-70,86,815	LakeTrialStage	-
+B	2	2	4c262e8e	70122c75	Past the Fourth Scrappin' Ground	trial:free+late	0,86,-70	LakeTrialStage	-
+B	2	2	d819dfee	d03bceb8	Launch and Destroy!	trial:free+late	-70,86,-70	LakeTrialStage	-
+B	2	2	b17e7b32	84bfa5c7	Bounce and Destroy!	trial:free+late	-60,120,-950	LakeTrialStage	-
+B	2	2	2ee4b37d	a2213c8c	Past the Fifth Scrappin' Ground	trial:story+late	0,140,-1555	LakeTrialStage	-
+B	2	3	2f994be1	f5cbce7a	Dipped into Chimpy Channel!	story	0,-488,-522
+B	2	3	a3474564	9f6c943a	Pop and Destroy	room:balloons	0,1,-20	KongConcreteChipStage	40,-488,-431
+B	2	3	41b8de77	25740faf	Atop the Concrete Roof	room:free	0,44,-63	KongConcreteChipStage	40,-488,-431
+B	2	3	eaee60ee	9f9ff6fa	Hung from the Ceiling	room:hangs	64,38,-164	KongConcreteChipStage	40,-488,-431
+B	2	3	12bf8115	c89eec74	Shipwrecked Treasure	free	-67,-490,-436
+B	2	3	43781bc0	3cd3ceab	Lagoon Hide-and-Seek	hide+late	12,-503,22
+B	3	1	4abcde7a	81bfad17	Bruised Peekabruiser!	boss	296,116,568
+B	3	1	d8bf60fd	0f404ada	Cave-Dwelling Treasure	free	282,35,561
+B	3	1	78d6e6b8	d70c21f0	The Hilltop Growtone	grow1+late	63,81,522
+B	3	1	c767ec74	81287c92	The Hungry Hilltop Growtone	grow2+late	59,81,520
+B	3	1	7c511e6e	038a2682	The Sated Hilltop Growtone	grow3+late	56,81,518
+B	3	1	a5c6715f	5aa300a4	Battle: Dig, Dig, Dig on Down	battle:free	1000,1,0	VersusZainM_2DStage	161,67,398
+B	3	1	b8de2efb	e9294f96	The Shifty Path under the Village	free	34,34,440
+B	3	1	cb647cf0	f617a627	A Shifty Path Forward	room:free	15,28,122	RidingCopyFootingStage	-34,66,472
+B	3	1	84b9d85b	0c0fe7b3	An Out-of-the-Way Room	room:free	-2,-4,144	RidingCopyFootingStage	-34,66,472
+B	3	1	a9340a7a	c1c09e4c	Make-Your-Own Platforms	room:free	-114,29,258	RidingCopyFootingStage	-34,66,472
+B	3	1	0ab87e80	80d443ec	Hilltop Fragmentone Recovery	frag1	99,18,398
+B	3	1	ffc32d3b	d671d602	Hilltop Fragmentone Restoration	frag3	111,18,402
+B	3	1	56461b50	f5598528	Battle: Spike-Spout Scrap	battle:free	1000,1,0	VersusZainLStage	114,12,203
+B	3	1	32fc1131	b1ace9a9	Hilltop Hide-and-Seek	hide	-178,18,295
+B	3	1	99d94a9f	96376c5b	Hilltop Smashin' Stats	stats	7,65,-59
+B	3	1	5554652b	abe0e56f	Bloomed in the Hilltop Layer	light	-71,15,-122
+B	3	1	23511561	0daa5957	Thorny-Hill Finish Line	room:goal	0,-118,-950	ThornSliderStage	60,21,-34
+B	3	1	6f30e162	513c9924	Thorny-Hill Buzzer Beater	room:goalfast	30,-118,-950	ThornSliderStage	60,21,-34
+B	3	1	9668d77d	e0c6b665	Thorny-Hill Hideaway	room:free	15,-124,-1012	ThornSliderStage	60,21,-34
+B	3	1	7bac4c30	f66af8fa	Shifty Smash: Break the Canopy	smash	417,28,-292
+B	3	1	43fd8906	a7cbb7c7	Battle: Three-Tiered Tussle	battle:free	1000,1,15	VersusZainFStage	392,77,-273
+B	3	1	c63580ec	a774b716	Peeled from Peel Peak	void	363,110,-241
+B	3	1	5ebec611	698d056b	The Skies over Peel Peak	free	372,208,-251
+B	3	1	112da8de	af1629d5	Bananas All the Way Down	free	305,22,-86
+B	3	1	ad1d2935	f379040a	Shifty Smash: The Rotating Ring	smash	416,7,14
+B	3	1	6d8cffb4	afa2d837	Against the Oncoming Tide	room:free	0,38,196	TumbleBallHillStage	206,28,-130
+B	3	1	095c56ad	863c4466	Against the Winding Tide	room:free	0,81,482	TumbleBallHillStage	206,28,-130
+B	3	1	1707aaaf	49b7ae88	Amidst the Hidden Tide	room:free	0,24,527	TumbleBallHillStage	206,28,-130
+B	3	1	f842faf3	989d7170	The Flying Banana	hangs	182,38,110
+B	3	1	475c3595	d0537012	Gold-Dipped Banana	free	284,-40,245
+B	3	1	3665b9f3	1c3095d3	Hilltop Quiz Master	quiz	456,44,242
+B	3	1	7ccea647	52474634	Cranky's Hilltop Rant	cranky	554,69,174
+B	3	1	0daeab22	ea67b1bb	Shifty Smash: Downhill Run	smash	440,-6,153
+B	3	1	8a5589ae	f12d9be2	Tunneling through the Pit	free	-30,-95,-13
+B	3	1	0ccc989c	d1535848	Treasured Memories	room:hangs	-24,49,0	StandardAthletic_2DStage	-11,-147,-61
+B	3	1	ca2baa5f	e5981112	Over the Valley	room:free	348,13,0	StandardAthletic_2DStage	-11,-147,-61
+B	3	1	b0187c71	275a0c75	Hijinxs in the Jungle	room:free	645,45,0	StandardAthletic_2DStage	-11,-147,-61
+B	3	1	x3	-	Hilltop Chip Exchange	shop
+B	4	1	2f37eb2c	f3ae9515	Tumbled into the Canyon Layer!	story	-270,108,799
+B	4	1	395481c3	f601ce58	Behind Tallfall Cliffs	free	-335,78,862
+B	4	1	fe4c97e8	007c5867	Hanging in the Cliffs	hangs	-218,93,749
+B	4	1	815d9e4e	e32ca6be	Scenic Smokestack View	free	-254,355,785
+B	4	1	3328e4b2	8068f0b6	Shifty Smash: Cliff Valley	smash	-196,142,638
+B	4	1	fbde505e	fe93faa9	Growing from the Stone Wall	buried	-159,144,527
+B	4	1	c5cae72a	ad77ae57	Buried in Tallfall Cliffs	free	-169,49,574
+B	4	1	29e1bd27	076b0981	Unpilfered Potassium	free+told	31,-26,219
+B	4	1	0c996766	14df6627	Stuck in a Side Cave	buried	68,-21,32
+B	4	1	a9582969	890f1b81	Pay Dirt under the Plateau	free	15,-25,18
+B	4	1	b780963b	888ec90d	Battle: Exploding Pork Platoon	battle:free	1000,1,0	VersusDangoroAStage	59,4,-106
+B	4	1	eafe4c0d	d0c7a3dd	Spinning in the Stone Pillar	free	-30,35,-72
+B	4	1	9ac0e674	0f5376c9	Moseyed into the Village!	free	20,28,-124
+B	4	1	1b2921bc	3e52f5f8	High Shelf Down Below	free+told	60,-1,-198
+B	4	1	5791a785	07b2d936	Sunken and Soaking	buried	57,-38,-176
+B	4	1	f5b5a8e8	f4fc0c60	Mine Your Step	room:free	0,14,41	LandmineCaveStage	115,-35,-86
+B	4	1	1fef9b9c	bfcfede2	Kaboom the Hidden Room	room:free	0,-32,-98	LandmineCaveStage	115,-35,-86
+B	4	1	7470dbea	328be834	Mine the Gaps	room:free	0,1,-230	LandmineCaveStage	115,-35,-86
+B	4	1	032753d3	ff922713	An Underground Guide	buried	-20,-36,-160
+B	4	1	d97b780a	16997831	Canyon Fragmentone Recovery	frag1	-7,-24,-198
+B	4	1	b501087c	e3f33bd7	Canyon Fragmentone Restoration	frag3	4,-24,-204
+B	4	1	4166dd46	9a6c7485	Traversing the Cliff	free	-81,-37,-155
+B	4	1	0f3aea5d	c377cda7	Unplundered Produce	free	129,-30,-204
+B	4	1	f16a8604	20d9177e	Wrecked by Kong Bananza	room:wreck	15,1,17	KongDestructionBuildingStage	35,33,-253
+B	4	1	1e30b947	db49b606	Quickly with Kong Bananza	room:wreckfast	-15,1,17	KongDestructionBuildingStage	35,33,-253
+B	4	1	abadc0c6	ce550884	Beneath the Central Pillar	room:free	0,-4,100	KongDestructionBuildingStage	35,33,-253
+B	4	1	837948dc	81d2aa06	Sparkling in the Secret Storeroom	free	-71,-20,-278
+B	4	1	b5341546	71aad66b	Banandium Gem in the House	void	-55,49,-254
+B	4	1	172a1c0a	2b9b0e19	Unstuck the Mine Cart	void	-86,62,-208
+B	4	1	c6f99bb6	596f5fbb	Big-Wheel Balloons	room:balloons	0,1,30	WheelChipStage	-526,132,-250
+B	4	1	acb482a2	a1f49359	Big-Wheel Basement	room:free	0,-20,120	WheelChipStage	-526,132,-250
+B	4	1	81764d50	1dcf3238	Big-Wheel Back Room	room:free	-7,25,150	WheelChipStage	-526,132,-250
+B	4	1	219d5784	4c034ade	Shifty Smash: Cliff's Edge	smash	-538,68,-99
+B	4	1	03f21322	4f5d50ed	Sleeping by the Smokestack	free	-450,161,-194
+B	4	1	98e3ab01	cd426085	Canyon Smashin' Stats	stats	-476,195,-159
+B	4	1	51627603	f11da177	An Edible Earring	buried	-378,196,-138
+B	4	1	aae54c5f	ecba6ce1	Banana up the Nose	buried	-415,212,-278
+B	4	1	2d614a43	3e05a59c	Hidden beneath Scoundrels	free	-395,131,-195
+B	4	1	2abfef27	04ad32c1	Circling in the Concrete Pillar	free	-426,254,-227
+B	4	1	5b056b65	1dacd535	Battle: Sturdy Pork Platoon	battle:free	1000,1,0	VersusDangoroEStage	-371,250,-239
+B	4	1	f959eda0	167cae37	Finally within Reach	cart	-189,143,-153
+B	4	1	0d1cf363	2bee8e78	Battle: Explosive Laps	battle:free	1000,1,0	VersusHopperCStage	-147,118,-346
+B	4	1	81f57409	d0f550df	The Canyon Growtone	grow1	-218,141,-411
+B	4	1	e5652334	94a88fa7	The Hungry Canyon Growtone	grow2	-218,141,-416
+B	4	1	3a8fc854	61afc4cb	The Sated Canyon Growtone	grow3	-218,141,-419
+B	4	1	cf8e101f	d9924b0b	The Lift's Secret Stop	room:free	0,24,-134	HopperLiftStage	-212,131,-454
+B	4	1	231e9d56	ced681a8	Going Up!	room:free	-17,64,-181	HopperLiftStage	-212,131,-454
+B	4	1	104b1ff0	6daa41a3	Going Way, Way Up!	room:free	-148,148,-312	HopperLiftStage	-212,131,-454
+B	4	1	e5a09969	3c519afd	Cranky's Canyon Rant	cranky	-151,131,-460
+B	4	1	db4b4a42	51fb4e4b	Canyon Hide-and-Seek	hide	-162,113,-421
+B	4	1	9dc3491c	b8227483	Proximity Punching	hangs	-221,103,-473
+B	4	1	bd7abcd1	39d01222	Bust through the Giraffe's Spot	free	-104,60,-646
+B	4	1	ca0879b0	16ca26cc	Behind the Moving Walls	free	-112,178,-648
+B	4	1	c0a1f02e	02fdf7c8	Above the Moving Walls	free	-112,206,-670
+B	4	1	434f9916	b299378b	Slip into the Secret Room	free	-118,200,-590
+B	4	1	7d7f1453	5f27e82b	Hanging from the Crane	free	-228,200,-551
+B	4	1	69d20879	8db71569	The Crane's Precious Cargo	free	-135,241,-707
+B	4	1	8b99327c	9a570897	Battle: Knotted-Thorn Knockout	battle:free	1000,1,0	VersusHopperBStage	-72,258,-587
+B	4	1	35279d19	f2f8195b	Foreman's Secret Stash	free	-329,-25,66
+B	4	1	x4	-	Canyon Chip Exchange	shop
+B	4	2	07efbf94	15fe9147	Beat Grumpy Kong!	story	-266,-203,-171
+B	4	2	6196c5e4	9dbf498f	Battle: Laser-Wall Brawl	battle:free	1000,1,0	VersusZainAStage	-330,-178,135
+B	4	2	e511e16f	3a5bc9f2	The Refinery's Hidden Hallway	free	-382,-189,138
+B	4	2	9c6a5e6b	b5bbb921	Peak's Peek at the Refinery	free	-512,-113,-193
+B	4	2	46146d69	d06c3742	Asleep in a Dormitory	free	112,-193,-189
+B	4	2	06d2e64b	92837e40	Surveying the Staff Dorms	free	73,-106,-198
+B	4	2	660d88cc	ad45d076	Tucked Away in a Dormitory	free	-13,-109,49
+B	4	2	86f8f8f6	e66c758d	Battle: Leaps over the Laser	battle:free	1000,1,0	VersusHopperAStage	112,-109,-3
+B	4	2	681f8e99	bd0ad348	Laser-Zone Crossing	room:free	50,4,233	RotateLaserAthleticStage	74,-109,49
+B	4	2	3780871d	8cc505c3	Laying Low in the Laser Zone	room:free	22,-8,191	RotateLaserAthleticStage	74,-109,49
+B	4	2	7f4d0256	99241187	Laser-Zone End Point	room:free	50,13,60	RotateLaserAthleticStage	74,-109,49
+B	4	2	6f8acef9	2d547068	De-Voiding the Dorms	void	23,-108,-56
+B	4	2	045eee64	f9653d8e	Beat the Mad Mixer!	story	-172,-161,2
+B	4	2	19a51f97	f2908850	Mad Mixer's Parting Gift	free	-179,-222,-76
+B	4	2	3cb235e4	6481b6ea	Dropped into the Refinery Depths!	story	-99,-155,-612
+B	4	2	0a789010	d02ea6c5	Shifty Smash: Moving Targets	smash	39,-126,365
+B	4	2	2d8c5e44	f92f19f6	Treasure by the Triceratops	free	131,-127,376
+B	4	2	58dc9b2b	a72782fb	Under Twin-Horn Smokestacks	free	318,-220,-399
+B	4	2	f8df06f4	48e3b1c1	Hanging Hallway over the Refinery	free	-172,-86,-17
+B	4	3	5de4b824	4aff8fd7	Decked Out in Helmets	outfit+late	-134,-473,-482
+B	5	1	43e902b3	28a7d5b9	Stomped Stompenclomper!	boss	0,46,263
+B	5	1	82e9f538	f687a304	A Switcheroo Boost	room:free	-55,20,95	RecycleMazeStage	0,26,-34
+B	5	1	be409d13	95c0eb65	A Switcheroo Breakthrough	room:free	-42,35,0	RecycleMazeStage	0,26,-34
+B	5	1	29b4e694	776990ed	A Masterful Switcheroo Maneuver	room:hangs	-8,29,48	RecycleMazeStage	0,26,-34
+B	5	1	6c0dcdbf	5db17a82	Divide Quiz Master	quiz	-35,75,-52
+B	5	1	bd4c9d23	3d0a6f7e	Switcheroo through the Wall	hangs	8,42,-82
+B	5	1	970bfdfa	b62dd5fe	Safe-Landing Switcheroo	hangs	33,-10,-130
+B	5	1	b8aa2a86	dc20dbea	Battle: Uproot to the Brute	battle:free	1000,1,0	VersusZainCStage	0,10,-146
+B	5	1	725ee14b	0d969d5d	Cranky's Divide Rant	cranky	0,110,-110
+B	5	1	387300a6	ebb5bb1c	Decked Out in Animal Print	outfit+late	34,139,-260
+B	6	1	43a3f488	5db980de	Chillin' in the Freezer Layer!	story	-244,421,461
+B	6	1	5b4b70a9	11d2ef2a	A View of Crumbly Bridge	free	-140,336,369
+B	6	1	73868f9b	3b5fa4f8	A Snowy-Cliffside Secret	free	-214,363,402
+B	6	1	23fecc98	5ef92c70	Turned Up under Turnips	free+told	-144,272,502
+B	6	1	19a1f175	d3fec5b2	Slumbering in the Snow	free	-100,261,459
+B	6	1	baa8eaa3	30f22527	Under the Cliff-Edge Scoop Hut	free	-35,284,583
+B	6	1	f573762e	6229d227	Enshrined atop the Pillar	free	73,312,527
+B	6	1	9badfdce	e4b418ea	Battle: Snowball Rollin'	battle:free	1000,1,0	VersusGororoAStage	80,272,375
+B	6	1	7a246216	9dae7a6f	Over the Freezing River	buried	89,205,163
+B	6	1	cb73bb56	0373d73e	Hidden behind the Waterfall	free	-130,193,171
+B	6	1	71f78922	3d1045e4	Across Crumbly Bridge	free	40,281,113
+B	6	1	3b97c263	3893f578	Clearing a Red-Hot Path	room:free	-35,32,146	RotateLavaGororoStage	72,261,128
+B	6	1	56cd237f	49fae53d	Behind the Red-Hot Paths	room:free	67,31,236	RotateLavaGororoStage	72,261,128
+B	6	1	2c6da028	3cf2448e	Climbing a Red-Hot Path	room:free	40,77,210	RotateLavaGororoStage	72,261,128
+B	6	1	d224a96f	12088dc8	Battle: Quick Quake Quarrel	battle:free	1000,1,0	VersusZainDStage	6,266,-143
+B	6	1	57d6b74e	1a737c45	Un-Voiding the Scoop Hut	void	121,264,-114
+B	6	1	4bd83edf	b095529e	The Freezer Growtone	grow1	165,289,108
+B	6	1	7141f811	44b4618f	The Hungry Freezer Growtone	grow2	161,289,108
+B	6	1	e6075f65	db46a270	The Sated Freezer Growtone	grow3	157,289,109
+B	6	1	ff92952c	f240d026	Freezer Hide-and-Seek	hide	187,244,7
+B	6	1	7d034b5f	ee5ebea8	Heavily Protected Produce	buried	229,225,-51
+B	6	1	4089da8d	ff2a0ee8	Scoop Hut in the Sky	free	186,438,-57
+B	6	1	e607096f	37f85584	Cracking Open Coolstripe Cavern	void	47,248,-151
+B	6	1	72b9a503	a5d884b0	Edge of a Cool Pool	free	157,264,-391
+B	6	1	40a1c855	a7954a2e	Beware Falling Icicles	free	-11,279,-352
+B	6	1	60511e99	a606d530	Battle: Barely Skating By	battle:free	1000,1,0	VersusDebrischanAStage	-11,272,-263
+B	6	1	311434fa	059e4fbb	Deep in the Cavern	free	64,295,-262
+B	6	1	8aa01331	b1f3af6b	Sitting on the Snow	buried	158,320,-191
+B	6	1	fb48451c	8c239598	Gazing at the Cooling Tower	free	-66,313,-185
+B	6	1	3f940cea	61872b12	Kept in a Coolstripe Cubby	free	-113,290,-286
+B	6	1	ad474cd4	277113f2	Shifty Smash: Above the Caverns	smash	-28,365,-397
+B	6	1	25d23274	31fd520a	Coolstripe Cavern's Lost Treasure	free+told	-24,274,-440
+B	6	1	1972cbff	3d186d82	Shifty Smash: Ice-Cold Lakeside	smash	-327,242,24
+B	6	1	dd997aab	5b18d45c	U-Turn on a Crumbly Road	room:hangs:MuscleZebra	0,12,-171	ZebraCollapseChipStage	-346,304,-67
+B	6	1	43b315f2	1253aae9	Crumbly-Road Run	room:balloons:MuscleZebra	0,27,-149	ZebraCollapseChipStage	-346,304,-67
+B	6	1	5c1e140a	8aa3d031	A Crusty Trust Fall	room:free:MuscleZebra	0,-20,-114	ZebraCollapseChipStage	-346,304,-67
+B	6	1	32ea42fd	1f81fe05	Behind the Cooling Tower's Eyes	free	-240,430,-57
+B	6	1	96e2830a	5268183f	Cranky's Freezer Rant	cranky	-261,544,-53
+B	6	1	x6	-	Freezer Chip Exchange	shop
+B	6	2	1613154b	ba91a594	Through Coolstripe Cavern	story	-82,-84,-362
+B	6	2	a9cc8b4f	8d532703	Molten-Hot Choco Banana	buried	-91,-88,-437
+B	6	2	9f248363	576e7931	Battle: Broiling Bowling Brawl	battle:free	1000,1,-5	VersusGororoB_2DStage	-199,-89,-391
+B	6	2	0ea63dc3	6c64f25c	Coolin' Down in Canter Creamery!	free	-50,-54,-187
+B	6	2	733ca2d0	1e65c9e8	Battle: Magma Mayhem	battle:free	1000,1,0	VersusDebrischanDStage	8,-56,-188
+B	6	2	686c917a	653bcfb8	Traversing the Massive Iceberg	room:free	-128,30,67	PunchingBallFloatStage	-122,-66,-118
+B	6	2	aac7e338	b5fccb8f	Edge of the Massive Iceberg	room:free	-278,-30,65	PunchingBallFloatStage	-122,-66,-118
+B	6	2	d32a3dda	b30f521b	Mastering the Massive Iceberg	room:free	-251,61,-110	PunchingBallFloatStage	-122,-66,-118
+B	6	2	9bb5a3c5	8c0f6986	Smothered in Chocolava	buried	-170,-97,-103
+B	6	2	7a7d653a	ee722a85	Shifty Smash: Over Ice and Lava	smash	-130,12,-265
+B	6	2	69ca51e7	c46bcdc8	Freezer Smashin' Stats	stats	-11,-19,-248
+B	6	2	846c5739	39f13c54	Found above the Fan	free	20,45,-230
+B	6	2	85d829c7	4afd0817	Kept Warm in the Field	free	107,-42,69
+B	6	2	0c81b681	6e2b1044	Trembling Steps through Powder	room:free	0,4,166	ShovelSnowStage	53,-42,145
+B	6	2	a4a37dc1	9b4481fa	Treacherous Steps through Powder	room:free	0,5,451	ShovelSnowStage	53,-42,145
+B	6	2	33fadd3a	5f3202d2	Extra Steps through Powder	room:free	0,0,636	ShovelSnowStage	53,-42,145
+B	6	2	f7c28db8	65bb3bce	Through a Too-Hot Tunnel	free	98,-89,76
+B	6	2	ca98305b	23258ae4	A View of Canter Creamery	free+told	-17,83,8
+B	6	2	1570e14b	7ea878bb	Beneath the Zig-Zag Bridges	free	-5,-70,146
+B	6	2	f37390a6	3ee7453b	Stake-Hidden Snack	free	-168,61,414
+B	6	2	462dc283	2de9bf66	Buried in the Cooling Tower	buried	-240,-4,-20
+B	6	2	28bc0db4	9cd0145d	Behind the Cooling Tower	free	-324,-28,-57
+B	6	2	e34f9865	c7bfb858	Amuse-Boost Finish Line	trial:goal+late	-2490,216,-2350	IceTrialStage	-
+B	6	2	643a91ce	b409abfc	Amuse-Boost Fast Finish	trial:goalfast+late	-2510,216,-2350	IceTrialStage	-
+B	6	2	8234896a	450ac961	Shifty Smash: Trot up the Tower	trial:smash+late	-2576,212,-2352	IceTrialStage	-
+B	6	2	1424693c	e9975195	Hurl d'Oeuvres Finish Line	trial:goal+late	-1209,502,-512	IceTrialStage	-
+B	6	2	82705424	ac5bbfd6	Hurl d'Oeuvres Fast Finish	trial:goalfast+late	-1223,502,-498	IceTrialStage	-
+B	6	2	f9d055fb	86d53ed0	Shifty Smash: Damp Dodge 'n' Dash	trial:smash+late	-1259,498,-466	IceTrialStage	-
+B	6	2	e8d4dc53	ef1d5711	Shocking Cioppino Finish Line	trial:goal+late	670,666,-306	IceTrialStage	-
+B	6	2	2b8ebc84	5843b243	Shocking Cioppino Fast Finish	trial:goalfast+late	670,666,-286	IceTrialStage	-
+B	6	2	d3bc3563	700a3cf1	Shifty Smash: Splashy Ascent	trial:smash+late	668,662,-219	IceTrialStage	-
+B	6	2	628af70b	e3facb4d	Switcheroo Entrée Finish Line	trial:goal+late	2277,1266,-1591	IceTrialStage	-
+B	6	2	97af8047	8179c65b	Switcheroo Entrée Fast Finish	trial:goalfast+late	2291,1266,-1577	IceTrialStage	-
+B	6	2	95deccef	75338d48	Shifty Smash: Swift Switcheroo	trial:smash+late	2323,1262,-1541	IceTrialStage	-
+B	6	2	b911ef09	d054452f	Dangerous Dessert Finish Line	trial:goal+late	2890,1417,-5516	IceTrialStage	-
+B	6	2	d1778c0d	5adae40c	Dangerous Dessert Fast Finish	trial:goalfast+late	2910,1417,-5516	IceTrialStage	-
+B	6	3	b9952a33	26a753ad	Hoofin' it to Hot-Hoof Heater!	story	-233,-310,-70
+B	6	3	3cc56a82	6e6963cd	Hidden in Chocolava Cave	free+told	-187,-378,41
+B	6	3	2564e038	a3ba92a4	Battle: Fighting on the Run	battle:free:MuscleZebra	1000,1,0	VersusDangoroCStage	-221,-308,55
+B	6	3	49074808	2abab215	Scraping the Slope	room:free	16,21,-14	IceLeadingStage	-123,-347,-117
+B	6	3	e51fc41f	3b9b79f2	A Sneaky Second Serving	room:free	-16,21,-14	IceLeadingStage	-123,-347,-117
+B	6	3	b1e5d739	303f9149	Over the Slope	room:free	0,132,172	IceLeadingStage	-123,-347,-117
+B	6	3	47274477	c2fd5b9b	Treat on a Tiny Island	free	-102,-328,-42
+B	6	3	cd298745	270abca3	Freezer Fragmentone Recovery	frag1	-177,-346,-227
+B	6	3	b4de2ef3	b6ab5b79	Freezer Fragmentone Restoration	frag3	-177,-346,-214
+B	6	3	82f0af48	c8c38616	Tricky Trot to the Ice Maker	free	-28,-299,-159
+B	6	3	91b5e207	371753e0	Looking over Chocolava	free	-26,-199,-163
+B	6	4	9b660206	8c6bad74	Stuck among the Pipes	free+late	412,-739,-124
+B	7	1	5d884c66	357b58f5	Branched into the Forest Layer!	story	-20,88,502
+B	7	1	4fe29faf	9eb164e5	Battle: Thorn-Forest Throwdown	battle:free	1000,1,0	VersusDangoroDStage	50,88,500
+B	7	1	c268d0ef	24e00b6e	View from Featherfall Isle	free	82,176,412
+B	7	1	ac6ae8ad	30063317	Perched Where Branches Cross	buried	-70,156,471
+B	7	1	6a80ff05	465fc631	Shifting above the Forest	hangs	50,240,412
+B	7	1	b57b52a6	dafc5a1b	Under Featherfall Isle	free	-72,78,362
+B	7	1	aa821686	d937a385	Battle: Seed to Succeed	battle:free	1000,1,0	VersusRockBeeAStage	-15,40,110
+B	7	1	02409dc6	911d8894	The Ostrich's Back Snack	free	-160,40,212
+B	7	1	6a4ee401	20139a61	Branching over the Plains	buried+told	114,80,190
+B	7	1	c6b00860	9539863f	Hopped into Bellhop Burb!	free	205,40,152
+B	7	1	3c99ba92	9fadfdc4	Blasting through Brambles	room:free	215,133,0	CannonBarrelThorn_2DStage	229,14,71
+B	7	1	cfe7de18	1cf00498	Back of the Brambles	room:free	35,140,-60	CannonBarrelThorn_2DStage	229,14,71
+B	7	1	78b3d9f4	70b59cdc	Beat the Brambles	room:free	-118,285,0	CannonBarrelThorn_2DStage	229,14,71
+B	7	1	8e6d1e73	4ceeadd4	Bird's-Eye View on Bellhop Burb	free	240,22,250
+B	7	1	46e5eac1	675a8d46	Forest Smashin' Stats	stats	282,26,132
+B	7	1	239cc9f5	e8fed610	Found in the Ostrich Flock	buried	330,68,142
+B	7	1	fb2dbb14	f8eb4ae9	Beneath Bellhop Burb	free	280,11,30
+B	7	1	4a95fb99	86ed4142	Battle: Yucky Yard	battle:free	1000,1,0	VersusDebrischanBStage	335,12,-60
+B	7	1	812c2b5d	339f9c97	Mired in Mud	free	310,9,-125
+B	7	1	ff452d69	2b2b70f1	Tiny Isle in the Wetlands	buried	160,15,-155
+B	7	1	bba4bf7a	aacc051d	Shifty Smash: Crossing the Branch	smash	355,91,-30
+B	7	1	4ea07110	422da8ac	Cranky's Forest Rant	cranky	248,117,-82
+B	7	1	31d928c2	dddc96e1	Behind the Big Tree	free	-85,50,-70
+B	7	1	f5a68fb6	9a461306	Sleeping in the Big Tree	free	-90,98,-45
+B	7	1	88a9f538	a335f8ff	Glimmering Overhead	free	-114,213,-45
+B	7	1	31b5f99c	0c9d9c2c	Checked in at the Eggshell Hotel	free	15,180,-210
+B	7	1	e9aa190c	327fe1ba	Atop the Eggshell Hotel	buried	0,216,-208
+B	7	1	02d11fd3	456bf304	Lounge Loft and Found	free	40,149,-218
+B	7	1	61c86aba	a3f24c6e	Hangin' in the Lounge	hangs	0,172,-170
+B	7	1	9bc076cf	03d116d4	Present by the Pool	free	-125,119,-204
+B	7	1	48f5ba05	0b22e683	Secret Room Service	room:free	18,-2,122	BlockingChaserStage	0,58,-346
+B	7	1	d720db10	e402dc52	Scarfing the Scenery	room:free	-15,4,211	BlockingChaserStage	0,58,-346
+B	7	1	61ea63af	412bacae	Wall You Can Eat	room:free	-15,107,298	BlockingChaserStage	0,58,-346
+B	7	1	cf3e9bc7	140d657e	Egg-Bottom Basement	free	-23,12,-248
+B	7	1	cc747f44	2f5c11c1	Egg-Bottom Break-In	free	50,14,-222
+B	7	1	ec5c08b8	455da7d7	A Pain in the Neck	void	-162,22,80
+B	7	1	062a7308	0cbf3495	Tucked in Thorn Hollow	buried	-162,-52,74
+B	7	1	2a5bcbaf	adc3660a	Sealed in Thorn Hollow	free	-81,-48,43
+B	7	1	e08c0ca4	919d3ade	Off to a Flying Start!	trial:free+late	0,1000,0	ForestTrialStage	-
+B	7	1	bc73e596	08897fed	Pretty Thing Preening in a Birdcage	trial:free+late	-225,1174,114	ForestTrialStage	-
+B	7	1	7cac208d	f88e7190	Survived Sizzle-Wing Circus!	trial:free+late	-517,1148,546	ForestTrialStage	-
+B	7	1	793908e5	a8b636e5	Faced the Fire and Lasers	trial:free+late	-369,1339,1166	ForestTrialStage	-
+B	7	1	c52219f5	82f31114	Taking the Low Road	trial:hangs+late	277,1006,-131	ForestTrialStage	-
+B	7	1	f2a510dc	1922e88d	Bounded by Bouncy-Bounce Park!	trial:free+late	548,1530,280	ForestTrialStage	-
+B	7	1	f3f52ca1	bd5e2bfd	A Peek at the Peak	trial:free+late	407,1647,889	ForestTrialStage	-
+B	7	1	03def29c	bd5d166f	Simmering in the Lava Pond	trial:free+late	138,1238,240	ForestTrialStage	-
+B	7	1	1928eb5d	3a3cc8b9	Topped the Tower of Turbulence!	trial:story+late	0,1101,-1514	ForestTrialStage	-
+B	7	1	x7	-	Forest Chip Exchange	shop
+B	7	2	c61c79c9	23bf72b7	Stuck in the Stump	free	220,-128,-268
+B	7	2	51d8c05a	2088ea57	Plummeted to Mossplume Marsh!	story	300,-138,-262
+B	7	2	56b05f39	48c7505b	Secret in the Marsh	free+told	245,-172,-222
+B	7	2	89305bfa	91f7d253	Shifty Smash: Thwart the Thorns	smash	638,-141,-320
+B	7	2	a43c566c	f0ab219a	Beneath the Moving Platform	hangs	718,-150,-282
+B	7	2	757b7f91	12c1c2ee	Flying through the Sky	room:free:MuscleOstrich	0,2,275	OstrichBasicStage	602,-160,-275
+B	7	2	0f8833d2	a8dee437	Soaring through Space	room:free:MuscleOstrich	0,150,552	OstrichBasicStage	602,-160,-275
+B	7	2	5a7b6b33	a03b8fa4	Gliding through the Heavens	room:free:MuscleOstrich	0,94,585	OstrichBasicStage	602,-160,-275
+B	7	2	33525b6d	0239b489	Bounced into Rubbery Roost!	free	650,-157,-155
+B	7	2	660963ee	bedee4f1	Battle: Bouncing Bites	battle:free	1000,1,0	VersusChaserAStage	560,-182,-85
+B	7	2	dddb4ffb	78ce8bc7	Beneath the Bounce	buried+told	675,-204,-78
+B	7	2	6528be59	6a094ee1	Bouncing to the Top	free	722,-115,-12
+B	7	2	592b3259	1dca3654	Forest Hide-and-Seek	hide	632,-203,65
+B	7	2	6b555697	33ccb9d5	Shifty Smash: Rubbery Roost	smash	598,-163,215
+B	7	2	4325afc5	5f51d5b3	A View of Mossplume Marsh	free	421,-104,30
+B	7	2	4f8d2a5f	fd213e7d	Hangin' in the Annex	hangs	335,-111,140
+B	7	2	d5c90169	897ce3f9	Bouncy Ballet	room:free	55,76,191	RubberAthleticStage	375,-165,160
+B	7	2	55f57013	f47cc6b1	Bouncy Bravado	room:free	55,116,175	RubberAthleticStage	375,-165,160
+B	7	2	a74c3142	495b2b69	Bouncy Barriers	room:free	198,127,-180	RubberAthleticStage	375,-165,160
+B	7	2	17332afb	b9f4a9e6	Under the Rubber Pillar	hangs	272,-198,140
+B	7	2	a3057c4f	7edbbf69	Beyond Rubbery Roost	free	90,-205,140
+B	7	2	ddf4116c	5eedb1de	Battle: Three across the Chasm	battle:free	1000,1,0	VersusZainGStage	30,-142,160
+B	7	2	0aa31f05	8b22f2a7	Forest Fragmentone Recovery	frag1	437,-257,-89
+B	7	2	9b06ba52	cb640622	Forest Fragmentone Restoration	frag3	437,-257,-76
+B	7	3	8e34a151	66b547be	Waded into Bramblenest Bog!	story	300,-481,-82
+B	7	3	b1de22a8	140b559e	Top-Shelf Treasure	room:free	0,29,-120	BioSeedChipStage	272,-505,-58
+B	7	3	05b89623	76601424	Tree-Pit Banana Balloons	room:balloons	0,-4,-92	BioSeedChipStage	272,-505,-58
+B	7	3	ea26d870	a44218cf	Tucked behind the Tree	room:hangs	0,-13,33	BioSeedChipStage	272,-505,-58
+B	7	3	27ee242e	2d91ed0f	The Forest Growtone	grow1	261,-464,4
+B	7	3	7c4af45b	030453b6	The Hungry Forest Growtone	grow2	261,-464,0
+B	7	3	b9e4eba1	84df7863	The Sated Forest Growtone	grow3	261,-464,-4
+B	7	3	fcd4dc74	1575a01c	Dazzling Ostrich Headwear	free	160,-467,95
+B	7	3	81cba161	a5d34a8d	Battle: Updraft Uproar	battle:free:MuscleOstrich	1000,1,0	VersusChaserBStage	315,-501,172
+B	7	3	97c1a2d5	591746d3	Nested inside the Roots	free	490,-423,255
+B	7	3	b38495af	96d2af11	Roosted in a Thorny Nest	free	680,-525,-138
+B	8	1	b0774047	849c1778	Freezer Path's Special Scoop	void	-348,165,1080
+B	8	1	788e3da2	5731b860	Cooled Off Inflammonite!	boss	-220,142,1090
+B	8	1	c27a2c9d	9699dd99	Freezer Path's Hidden Snack	void	-129,85,1090
+B	8	1	8dbd8f09	e1d8d49c	Shifty Smash: Freezer Path	smash+late	-314,56,1090
+B	8	1	c8a3ebf2	7d15f2d6	Forest Path's Birdbrain	buried	334,172,1065
+B	8	1	f3d46a40	332f7960	Uprooted Abracajabya!	boss	220,142,1090
+B	8	1	930b21c8	21d13fe5	Forest Path's Hidden Snack	void	120,85,1090
+B	8	1	af08a590	44154b3b	Shifty Smash: Forest Path	smash+late	316,79,1090
+B	8	1	3f5c95c5	7e90aac8	Cleared the Way to Clash Point!	void	-15,84,870
+B	8	1	e730f636	31b9f1a9	Clash Point's Hidden Snack	void	18,64,874
+B	8	1	dbf20b61	3ab1e27c	Battle: A Fiery Fracas	battle:free	1000,1,0	VersusZainEStage	-34,49,850
+B	8	1	9af6ead3	4bb3fdf8	Target on the Run	room:free	-226,6,180	LiftMarksmanStage	25,49,850
+B	8	1	5303733e	efc099d1	Out-of-Range Perch	room:free	-248,40,313	LiftMarksmanStage	25,49,850
+B	8	1	7276e143	a1b019b7	Target Escaped	room:free	-248,9,482	LiftMarksmanStage	25,49,850
+B	8	1	57d474c1	b5a04e4b	Cranky's Junction Rant	cranky	0,133,770
+B	9	1	301b7d38	f4362f75	Drove Off Void Kong!	boss	2,4,-280
+B	9	1	dc2a96df	45b321ac	Buried in the Beach	free	45,2,-231
+B	9	1	f6533f5b	635b06b5	Strawberry and Banana	free	-295,38,-93
+B	9	1	cc2d72db	4961a18f	Checking into the Tropical Retreat	free	-183,10,170
+B	9	1	4f927a8f	1756f750	Resort Quiz Master	quiz	-70,8,164
+B	9	1	ab656977	eec7b7b3	Underground Runaround	free	-443,-122,180
+B	9	1	8768a177	daef2485	Up Means Down	free	-332,-122,30
+B	9	1	d1f5b3f8	fa44e8d1	Secret Beachside Grotto	free	-348,21,206
+B	9	1	afaad6ca	98d25d27	A Daring Drop	room:free	625,60,0	MinecartCoaster_2DStage	-304,33,275
+B	9	1	fd677cf2	72416013	Rail-Ride Rest Stop	room:free	800,50,1	MinecartCoaster_2DStage	-304,33,275
+B	9	1	fdfc6619	a53065dd	End of the Line	room:free	1830,-4,0	MinecartCoaster_2DStage	-304,33,275
+B	9	1	d41e0181	29901d85	Battle: Pulverizer's Path	battle:free	1000,1,0	VersusTogemoleAStage	-371,35,393
+B	9	1	d4ed901d	89302372	The Resort Growtone	grow1	-223,145,376
+B	9	1	ed04dc51	f94e704d	The Hungry Resort Growtone	grow2	-226,145,379
+B	9	1	dd3c6a38	4278e1cf	The Sated Resort Growtone	grow3	-228,145,382
+B	9	1	a0429690	29aaa794	Resort Fragmentone Recovery	frag1	-320,66,304
+B	9	1	ade5497c	0b7d4d24	Resort Fragmentone Restoration	frag3	-320,66,316
+B	9	1	f659bcaa	0aa48791	Resort Smashin' Stats	stats	-161,19,316
+B	9	1	37323d5d	7c294f23	Shifty Smash: Liftoff to the Sky	smash	-70,6,410
+B	9	1	02e50a5c	9fea3228	Cranky's Resort Rant	cranky	-344,6,320
+B	9	1	faca8cfa	1df3caaf	At the Cannon Crossroads	buried	120,58,140
+B	9	1	85235346	d931a2e4	Battle: Baited to a Bruising	battle:free	1000,1,0	VersusGushAStage	250,24,145
+B	9	1	9bba7c93	bb91e7e7	Shifty Smash: Seaside Smashing	smash	348,2,-82
+B	9	1	f20f1d4c	f1e737d4	Bloomed in the Resort Layer	light	549,4,-385
+B	9	1	4a39c135	894936b5	Resort Hide-and-Seek	hide	472,9,169
+B	9	1	9a022691	32a913f8	Shaved-Ice Trainee	room:free	45,1,0	RecycleIceMakerStage	486,2,420
+B	9	1	22892309	883c84d4	Shaved-Ice Artisan	room:free	115,1,0	RecycleIceMakerStage	486,2,420
+B	9	1	6e5534d0	c905f154	Shaved-Ice Master	room:free	255,5,0	RecycleIceMakerStage	486,2,420
+B	9	1	e0bcfd1c	75de6443	Rising Seafloor Ruins	free	470,-20,533
+B	9	1	92a025e5	e7c5b82e	Changing Lanes	room:free	-158,20,239	DeformTransferStage	150,7,352
+B	9	1	d9b30467	50314ebe	Clearing the Lanes	room:free	-214,41,557	DeformTransferStage	150,7,352
+B	9	1	9a16699d	43d26910	Pause for the Underpass	room:free	-215,0,585	DeformTransferStage	150,7,352
+B	9	1	457d9ce6	0009b773	Adrift at Sea	free+told	657,4,623
+B	9	1	5a1c794f	4299d392	Floating Freebie	free+told	-230,110,560
+B	9	1	3d2f2603	9f6878e3	Quick Snack on Skydive Isle	free	217,327,526
+B	9	1	9778d3b6	a30fb533	Skydive Isle's Side Pocket	buried	296,336,601
+B	9	1	5485a48b	80dff5cd	Shifty Smash: Floating Rotation	smash	293,358,594
+B	9	1	5eca9a78	afabaf7d	Battle: Aerial Aiming	battle:free	1000,1,0	VersusRockBeeCStage	323,324,542
+B	9	1	55e763d6	76916ef1	Down from Skydive Isle	buried	293,130,473
+B	9	1	1627c74f	0637f010	Above the Big Watermelon	free	166,552,326
+B	9	1	84ce984e	07a14060	Decked Out in Dampness	outfit+late	168,170,328
+B	9	1	x9	-	Resort Chip Exchange	shop
+B	10	1	2428ac2d	24863a52	Stormed into the Tempest!	story	176,931,166
+B	10	1	71647045	c721f185	Lifted to the Skies	free	22,1110,238
+B	10	1	6df44586	805cdfa6	Tucked by the Tornado	free	-68,949,147
+B	10	1	b947379e	1ff33469	Hiding Up High	free	-52,977,-54
+B	10	1	6cee8a6c	62443b05	Rocketing over Lava	room:free	190,136,5	RisingRocket_2DStage	-362,933,-24
+B	10	1	f73d64d1	b911ee26	Lurking beyond Lava	room:free	415,148,5	RisingRocket_2DStage	-362,933,-24
+B	10	1	0b6841e4	bf3c18d5	Rocketing through Lava	room:free	400,373,5	RisingRocket_2DStage	-362,933,-24
+B	10	1	3318389d	78be60ae	Elephant Elder's Secret Snack	free	-468,973,50
+B	10	1	1b631f3a	bfb29fa8	The Tempest Growtone	grow1	-169,1013,58
+B	10	1	9b38c26e	8777970c	The Hungry Tempest Growtone	grow2	-169,1013,53
+B	10	1	8196658a	ce159eab	The Sated Tempest Growtone	grow3	-169,1013,50
+B	10	1	6efdaec2	3406096e	Rain-Soaked Roughhousing	fights	-223,1010,51
+B	10	1	50362610	774516a0	Cavernous Corridors	free	-164,813,99
+B	10	1	a77f600f	431a1ed4	Tour through the Tunnels	hangs	-69,833,201
+B	10	1	76c494f1	63a52dd1	The Secret Lava Pocket	free	135,814,45
+B	10	1	c7779fc0	821f5ed6	Salty Forecast Cleared	trial:free+late	0,156,2430	StormTrialStage	-
+B	10	1	86e691ab	ccdeeb2d	Smart Suction to Skip the Slip	trial:free+late	230,170,2430	StormTrialStage	-
+B	10	1	5c64442c	f0a976db	Glowing Forecast Cleared	trial:free+late	0,262,830	StormTrialStage	-
+B	10	1	8eaa2955	475eb48d	Smart Suction to Light the Way	trial:free+late	220,298,830	StormTrialStage	-
+B	10	1	4a1b92c0	c85c0234	Golden Forecast Cleared	trial:free+late	0,324,-1095	StormTrialStage	-
+B	10	1	8997de3d	9ac73384	Smart Suction to Build a Bridge	trial:free+late	188,373,-1094	StormTrialStage	-
+B	10	1	727544bb	f540a404	Smart Suction to Guide the Ice	trial:free+late	85,554,-2760	StormTrialStage	-
+B	10	1	ae082e1a	7af64afa	Elephant Elder's Forecast Cleared	trial:story+late	0,566,-2770	StormTrialStage	-
+B	10	1	x10	-	Tempest Chip Exchange	shop
+B	10	2	345a1560	97e50ec3	Beat Sinister Blusterwing!	story	-6,694,50
+B	10	2	eace85e3	16c91ba3	Battle: Revolving-Ring Rumble	battle:free	1000,1,0	VersusPettanAStage	-143,661,-43
+B	10	2	22f046bd	b9ed4c2d	Unbothered by Burrowers	void	143,623,54
+B	10	2	abe64f87	12cd669d	Battle: Iron-Inferno Imbroglio	battle:free	1000,1,0	VersusDangoroBStage	151,704,20
+B	10	2	4075e867	6a15a5b6	Safe from Scalding Showers	hangs	73,752,183
+B	10	2	67284662	12762ee1	Lava Bath in the Hot Shower	buried	-124,656,164
+B	10	2	309952be	788cbf3e	Piping-Hot Platforms	room:free:MuscleElephant	104,4,231	ElephantLavaAthleticStage	162,589,121
+B	10	2	4c7831a6	29a4ae95	A Scalding Secret	room:free:MuscleElephant	201,16,344	ElephantLavaAthleticStage	162,589,121
+B	10	2	fad08ad0	e63cb487	Roasting while Rotating	room:free:MuscleElephant	104,33,454	ElephantLavaAthleticStage	162,589,121
+B	10	3	49525697	de23b365	Beat Sinister Blusterwing! Again!	story	16,92,32
+B	10	3	59e17451	b9333b8e	Taunting behind the Tap	hangs	82,92,108
+B	10	3	ae8eb837	31116b09	A View of Zip-Line Valley	room:free	-45,-75,-330	GreatZiplineStage	8,76,18
+B	10	3	c69fe0a7	1b1f33c8	Zipping through the Valley	room:free	-30,-250,474	GreatZiplineStage	8,76,18
+B	10	3	58105684	ea4a85bc	Zips, Hops, and Swaps	room:free	-30,-453,1740	GreatZiplineStage	8,76,18
+B	10	3	0bd392a0	54d63d15	Tempest Smashin' Stats	stats	-54,91,-51
+B	10	3	649e0e4e	3cd68d3d	Sitting above the Sauna	free	-57,122,-59
+B	10	3	90cc54b7	569361ad	Tempest Hide-and-Seek	hide	-59,82,-111
+B	10	3	9ff8e994	d67eed84	Cranky's Tempest Rant	cranky	-108,83,5
+B	10	3	08f5627d	ba45b605	Shifty Smash: Scorching Sauna	smash	54,179,-34
+B	10	3	bc249480	cc17819a	Taking in the Stormy Scenery	free	17,220,-173
+B	10	3	cd1ab0db	d57dbf38	Battle: Elevator Encounter	battle:free	1000,1,0	VersusDebrischanFStage	29,74,-275
+B	10	3	f2acf9b2	7b081ca3	Stuck in the Elephant Snout	buried	26,117,-330
+B	10	3	f5878b25	417f75de	Inhaling Hot Lava	free	128,56,-496
+B	10	3	20220e7c	af1174fb	Shifty Smash: Stairs in the Storm	smash	204,59,-575
+B	10	3	d2f69747	ae7ee002	Crossing the Lava Road	room:free	0,0,-10	AppearLavaStage	-138,62,-573
+B	10	3	e53301ff	42aa03f0	Atop the Lava Road	room:free	-82,8,-10	AppearLavaStage	-138,62,-573
+B	10	3	4f8c09dc	6d59318a	End of the Lava Road	room:free	-50,13,75	AppearLavaStage	-138,62,-573
+B	10	3	c3679277	6b6887a3	Scorching, Shocking Scaffolds	buried	-171,32,-688
+B	10	3	6eb22e21	4745e13e	Safe under Shelter	free	-101,44,-782
+B	10	3	621ae2e3	81a88f74	Banana in the Mud Bath	free	-46,25,-842
+B	10	3	754ab945	c040707f	Among the Rocky Elephants	free+told	-81,99,-762
+B	10	3	9d20259d	76f4951a	Battle: Ground-Gulping Glory	battle:free:MuscleElephant	1000,1,0	VersusZainIStage	-2,48,-855
+B	10	3	ca605b02	d505e894	Tempest Fragmentone Recovery	frag1	-88,-14,-874
+B	10	3	a4942c30	0d164caf	Tempest Fragmentone Restoration	frag3	-88,-14,-862
+B	10	3	0cb83edc	d9365f47	Secret by the Shelter	free	96,42,-762
+B	10	3	fb576059	d680ca7c	Battle: Strike like Lightning	battle:free	1000,1,0	VersusGororoCStage	144,35,-762
+B	10	3	2e298255	145ab97d	Halfway to the Station	free	158,142,-842
+B	10	3	c1f1ea0c	54455f86	Battle: Zip-Line Zones	battle:free	1000,1,0	VersusZainNStage	256,116,-1057
+B	10	3	69357463	97b5b938	Concealed in the Sky	buried	40,94,-977
+B	10	3	92ee0254	c94498c5	Slip by the Snipers	room:free	65,20,-12	WallMarksmanStage	56,36,-1209
+B	10	3	7985947b	b139e425	Sniper-Free Safe Spot	room:free	242,27,-242	WallMarksmanStage	56,36,-1209
+B	10	3	50572f9b	5e0dccb9	Scramble through the Snipers	room:free	92,48,-416	WallMarksmanStage	56,36,-1209
+B	10	3	3a37cbcc	1e25daf4	Sunk in the Pool	buried	12,30,-1232
+B	10	3	add49c42	c33f5505	Shifty Smash: Stormy Skies	smash	135,30,-1386
+B	10	3	e3f3cf53	564aea7b	In a Floating Puddle	free	5,-8,-1920
+B	10	3	48563512	a22bd18d	Atop Stormy Station	free	55,198,-2095
+B	11	1	64eed34c	dbee8a56	Top of the Heap	free	132,131,-52
+B	11	1	051969eb	5a4e4eb2	Freed the Blusterwing!	boss	128,-4,4
+B	11	1	2a5d0552	4d7cc721	Bloomed in the Landfill Layer	light+late	123,-86,-6
+B	11	1	dd3eacc1	8f5df8c2	Mazy-Cave Balloons	room:balloons	0,2,76	UndergroundMazeChipStage	-33,-239,-123
+B	11	1	fa04fb3b	53ea2418	Mazy-Cave Hidden Room	room:free	0,3,-75	UndergroundMazeChipStage	-33,-239,-123
+B	11	1	69250152	86a57432	Mazy-Cave Buried Banana	room:buried	35,-11,18	UndergroundMazeChipStage	-33,-239,-123
+B	11	1	717b3358	99006f4c	Buried in Rubble	free	-24,-340,-80
+B	11	1	ccb0b68e	1aef68a8	Up and Down, Underground	hangs	-87,-337,-20
+B	11	1	f646672a	efe07cf7	Shifty Smash: Dig Deep	smash	-92,-364,-92
+B	11	1	123602cd	4f816f25	Sniffing out a Secret	room:free:MuscleElephant	66,20,-10	ElephantDestructionBuildingStage	-52,-364,-79
+B	11	1	5e03c932	7db6267b	Wrecked by Elephant Bananza	room:wreck:MuscleElephant	15,1,17	ElephantDestructionBuildingStage	-52,-364,-79
+B	11	1	3c81c3bb	3c161748	Quickly with Elephant Bananza	room:wreckfast:MuscleElephant	-15,1,17	ElephantDestructionBuildingStage	-52,-364,-79
+B	11	1	2679fa4d	39b2b76d	Battle: Search and Destroy	battle:free	1000,1,0	VersusZainJStage	0,-401,70
+B	11	1	336e1885	13578858	Caged by a Hungry Guard	buried	24,-425,-82
+B	11	1	970cc692	ebc412d1	Landfill Fragmentone Recovery	frag1	63,-430,-110
+B	11	1	f6ce7e08	f2db5a17	Landfill Fragmentone Restoration	frag3	73,-430,-110
+B	11	1	287d80c9	f6f70bb3	Nestled within the Debris	free	24,-488,4
+B	11	1	b969d00c	b9993d9f	Cranky's Landfill Rant	cranky	37,-511,109
+B	11	1	dca1f81e	e64134e5	Landfill Smashin' Stats	stats	2,-516,4
+B	11	1	2936d28e	0578980e	A Rare Treasure	free	142,-527,124
+B	11	1	c05683c7	d74b15e9	Battle: Hundred-Harasser Horde	battle:free	1000,1,0	VersusMimichiBStage	-55,-530,-35
+B	11	1	f7e75eb4	74e5891c	Delivery Complete	room:deliver	15,20,-25	IceDigLeadingStage	5,-540,95
+B	11	1	61de6cfa	ed332404	Speedy Delivery	room:deliverfast	-15,20,-25	IceDigLeadingStage	5,-540,95
+B	11	1	4762d27b	4faef7a5	Beneath the Bowl	room:free	20,-229,142	IceDigLeadingStage	5,-540,95
+B	11	1	2be2e201	7c04ddd9	Battle: Explosive Excavation	battle:free	1000,1,-4	VersusZainO_2DStage	104,-544,-167
+B	11	1	46b95956	9f56b85f	Follow the Crystal Vein	free+told	-16,-558,-1
+B	11	1	x11	-	Landfill Chip Exchange	shop
+B	12	1	3663a726	d1d59ad8	Bruised Peekabruiser! Again!	boss	401,72,55
+B	12	1	b1727c90	f6d47598	Battle: Jumping Jukes	battle:free	1000,1,0	VersusHopperDStage	381,34,44
+B	12	1	7cbbb325	4c6bdb7e	Battle: Turf Surf Trampling	battle:free	2000,1,0	VersusDebrischanG_2DStage	297,24,5
+B	12	1	9a2d1883	bcc91c41	Rumbling with Rambi	race+late	248,47,0
+B	12	1	592b051d	77758afc	Racing Quiz Master	quiz	236,30,0
+B	12	1	2e44dee5	2e99b4b2	Cranky's Racing Rant	cranky	224,46,18
+B	12	1	148f2499	0fe71d9f	Liftoff-Lope Finish Line	room:goal:MuscleZebra	15,185,1232	ZebraRocketTimeAttackStage	222,24,55
+B	12	1	59bb3b96	ca28ea69	Liftoff-Lope Buzzer Beater	room:goalfast:MuscleZebra	-15,185,1232	ZebraRocketTimeAttackStage	222,24,55
+B	12	1	be863e27	a3ef4520	Tower at the Finish Line	room:free:MuscleZebra	-82,276,1159	ZebraRocketTimeAttackStage	222,24,55
+B	12	1	f75b7a14	35862e43	Viewing the Track from the Back	free	293,95,328
+B	13	1	bd5733be	37cfd7f3	Beneath the White-Sand Landing	free	-132,466,56
+B	13	1	cfb984dd	5073efaa	Alighted in the Radiance Layer!	story	-132,480,29
+B	13	1	9c522204	8ba70b8f	Deep Down in Shedlight Cave	free	-37,452,-253
+B	13	2	c1810723	e09eb6a1	Ssslithered Past Shedlight Cave!	story	-48,251,-123
+B	13	2	779cc39c	fd99bc78	Shifty Smash: A Thorny Situation	smash	-64,189,-117
+B	13	2	930c68dd	348a2034	A Light Snack	free	3,216,-57
+B	13	2	09e89cbd	cbfb5b3b	Revealed by the Light	free	45,236,-90
+B	13	2	413b941e	2acd6735	Glowing Fruit in the Darkness	room:free	0,17,54	LightCandleLiftStage	83,197,-158
+B	13	2	a9dfbae9	ca14783e	Sharp Eye for a Banana	room:buried	-48,-16,-32	LightCandleLiftStage	83,197,-158
+B	13	2	6536f979	1a715af6	Guided by Glowing Fruit	room:free	0,21,-175	LightCandleLiftStage	83,197,-158
+B	13	2	dd38190c	c71a90ac	Adrift in Glowboa Grotto	buried	245,207,-148
+B	13	2	51423c02	b5ad55ba	Battle: Some Light Smashing	battle:free	1000,1,0	VersusDebrischanEStage	175,211,-398
+B	13	2	3f4d3568	748ca615	Sitting on a Snake's Head	free	262,263,-448
+B	13	2	f2e245c5	170c3c33	Over the Elder's Head	buried	363,313,-508
+B	13	2	a6387aa7	eab26b77	Bathing in the Essence of the Sun	free	390,202,-599
+B	13	2	8d494e07	29303545	Atop an Unlit Landing	free	515,264,-916
+B	13	2	acd52d2d	f6f210d4	Sneaky Room under Sand	room:free:Snake	180,76,0	SnakeElectricTower_2DStage	138,296,-428
+B	13	2	16714289	622475ae	Springing off Sandy Steps	room:free:Snake	210,168,0	SnakeElectricTower_2DStage	138,296,-428
+B	13	2	1ecb101f	7fb582e8	Swift and Shocking Ascent	room:free:Snake	275,347,0	SnakeElectricTower_2DStage	138,296,-428
+B	13	2	5e97f87b	c2505016	The View beyond Glowboa Grotto	free	41,231,-508
+B	13	2	5fde5526	0a1a0b3f	Ran the First Scale!	trial:free+late	0,-1906,-515	DesertTrialStage	-
+B	13	2	d68700bf	bad1e700	Summited the Snaking Path	trial:hangs+late	-350,-1781,-540	DesertTrialStage	-
+B	13	2	5709a4f4	7da75064	Ran the Second Scale!	trial:free+late	0,-1100,-1261	DesertTrialStage	-
+B	13	2	d698cb12	b9760214	Floated Aloft with Laser Precision	trial:hangs+late	-421,-988,-1296	DesertTrialStage	-
+B	13	2	962f6daf	20d0c223	Ran the Third Scale!	trial:free+late	0,-20,-1645	DesertTrialStage	-
+B	13	2	202da690	2f1081bc	Snaked by without Going Boom	trial:hangs+late	-385,86,-1680	DesertTrialStage	-
+B	13	2	a5ac9130	a751d3ea	Ran the Fourth Scale!	trial:free+late	0,1240,-2085	DesertTrialStage	-
+B	13	2	73ece94e	0f1bf59f	Sink like a Crock	trial:free+late	-293,1220,-2120	DesertTrialStage	-
+B	13	2	f236052a	3c40d3dc	Ran the Final Scale!	trial:story+late	0,2761,-2930	DesertTrialStage	-
+B	13	2	x13	-	Radiance Chip Exchange	shop
+B	13	3	3355b27d	78c8bf4d	Unveiled in the Sculptors' Studio!	story	-5,-119,-275
+B	13	3	e96c9e36	ae79eca8	Battle: Shining Through	battle:free	1000,-3,0	VersusKageskiBStage	70,-134,-322
+B	13	3	691544b1	15d214d4	Ceiling Swingin' Snack	free	33,-177,-317
+B	13	3	922f977e	d6bddfcb	Staying Fresh in the Storeroom	free	20,-137,-362
+B	13	3	f4a4b03e	aa7700a3	Battle: Dive-Bombing Run	battle:free	1000,1,0	VersusUeyowaidaAStage	15,-87,-373
+B	13	3	e12093c1	fd953028	Perfectly Preserved in Crystal	free	-40,-114,-358
+B	13	3	f90b2974	2f894b1b	Shifty Smash: A Dark Climb	smash	0,-324,-322
+B	13	3	782d7a7e	3856e570	Soaking in the Essence of the Sun	buried	35,-323,44
+B	13	3	cf1f9492	5a45af88	Warmed by Flaming Barrels	hangs	-36,-254,54
+B	13	3	6d274ba8	818a4e23	Safe in the Barrel-Free Zone	free	-1,-250,-48
+B	13	3	78960cc6	92fa6812	Summited the Solar Control Tower!	void	15,-101,-54
+B	13	3	87f07232	c5823630	Hidden in the Girders	room:free	147,83,0	DamageBallSlope_2DStage	41,-102,-58
+B	13	3	166f43f3	d669543f	Jumpin' like Jumpman	room:free	15,57,0	DamageBallSlope_2DStage	41,-102,-58
+B	13	3	bd209b8f	124e4058	Climbing to a High Score	room:free	295,133,0	DamageBallSlope_2DStage	41,-102,-58
+B	13	3	2493afd9	03be803e	Wishing on a Synthetic Sun	free	0,-40,84
+B	13	4	57172296	ef075d4a	Settled upon Serpent Sands!	story	132,-694,-70
+B	13	4	602c7c2a	b56f6c43	Balloons under the Dunes	balloons	157,-875,-89
+B	13	4	7ebfe31f	5ab37239	Obssscured in a Dune Cave Nook	free+told	157,-802,-16
+B	13	4	de124b27	cf1ea1a6	Deep in a Dune Cave Hallway	free	222,-852,-89
+B	13	4	5217f5ba	aeb804a8	Bloomed in the Radiance Layer	light	-18,-736,-154
+B	13	4	beafa03f	9e88d930	Battle: Shadow and Sunlight	battle:free	1000,1,0	VersusKageskiAStage	-102,-742,-121
+B	13	4	264207b3	018207f7	Shifty Smash: Timing Is Everything	smash	-165,-742,-232
+B	13	4	a90afea9	7e7de82b	Radiance Fragmentone Recovery	frag1	292,-786,82
+B	13	4	de4a0a95	f3581546	Radiance Fragmentone Restoration	frag3	289,-786,69
+B	13	4	842126cd	bc0c11b2	Battle: Vaulting Virtuoso	battle:free:Snake	1000,1,0	VersusGushBStage	228,-748,267
+B	13	4	540fc835	d9a0aa75	Radiance Smashin' Stats	stats	-46,-727,69
+B	13	4	329f05f4	4fc48424	Lit-Path Switchback	room:free	154,26,288	ShadowSliderStage	-59,-692,79
+B	13	4	4c18f8af	8a8c435b	Shadow-Path Rest Stop	room:free	0,28,340	ShadowSliderStage	-59,-692,79
+B	13	4	552c4e8e	e6c5dd1b	Shadow-Path Finish Line	room:free	-857,-55,310	ShadowSliderStage	-59,-692,79
+B	13	4	60a45c6f	020e3d4d	Tip o' the Stone Snake's Tongue	void	-28,-664,132
+B	13	4	b00a7652	a0c79ac0	Hanging Out beneath the Oasis	hangs	-103,-704,169
+B	13	4	a874349a	c2ab87ac	The Radiance Growtone	grow1	-98,-679,250
+B	13	4	ea8ff8e0	111c5cba	The Hungry Radiance Growtone	grow2	-103,-679,250
+B	13	4	45a5b6fe	14250f0a	The Sated Radiance Growtone	grow3	-106,-679,250
+B	13	4	994fc47f	00fdd779	Grown beneath the Growtone	free	-102,-708,246
+B	13	4	d5eaf86c	1ddf8640	Cranky's Radiance Rant	cranky	-148,-633,179
+B	13	4	857b950d	0f152ac9	Under the Viper's Chinny-Chin-Chin	hangs	-460,-630,170
+B	13	4	39c9b85d	665409fb	Battle: Open the Window	battle:free	1000,1,0	VersusZainPStage	-664,-622,282
+B	13	4	352c352b	da41cbb1	Head in the Shade Clouds	free	-528,-714,482
+B	13	4	94af0f5f	6c974a40	Pillaged from a Shade-Cloud Pillar	free	-552,-775,578
+B	13	4	39a66a67	ffda5379	Walkin' on Shade Clouds	hangs	-372,-735,674
+B	13	5	f6caa6b2	9c445813	Crashed the Crystal-Cobra Den!	story	-456,-956,531
+B	13	5	c256512e	1294b2f7	Hidden in the Moving Wall	room:free	30,64,60	KageskiMapPartsMoveWallStage	-516,-956,523
+B	13	5	5f75da6b	e385257e	Sticking to the Shadows	room:free	18,70,-24	KageskiMapPartsMoveWallStage	-516,-956,523
+B	13	5	74fcc50e	3484a261	Through Shadows and Thorns	room:free	-186,119,-24	KageskiMapPartsMoveWallStage	-516,-956,523
+B	13	5	01400513	2776ac92	Swallowed by the Snake	buried	-402,-937,464
+B	14	1	b6d0daa6	14f1df16	The Secret in Solitary	free	0,28,-599
+B	14	1	2db05361	d6551784	Deep under Detention	free	-1,-78,-289
+B	14	1	eee841a9	515fd6a9	Banana behind Bars	free	-50,34,-410
+B	14	1	1a4d1bcd	5d1d9315	A Square-Shaped Secret	free	-88,34,-448
+B	14	1	49d169d6	f4eb9470	Smash and Receive	free	88,34,-448
+B	14	1	f5f6038b	5a349064	Gettin' Down in the Groove Layer!	free	0,24,-190
+B	14	1	c9bec8bf	437d472c	Over the Disco	buried	2,50,-121
+B	14	1	06255eb4	4074e85b	Bouncy Brainteaser	hangs	118,85,-190
+B	14	1	00ae5fcd	a055ee19	A Complete Fossil Collection	fossils+late	-130,32,-195
+B	14	1	5fd96bb4	5bee64fd	Destined for the Top	room:free	0,182,-105	SwitchMaterialPuzzleStage	-56,16,-120
+B	14	1	1747aeea	f5b96cda	Liftoff to the Top	room:free	0,445,-420	SwitchMaterialPuzzleStage	-56,16,-120
+B	14	1	567ef847	5c0e8939	A Groovy Disco-very	room:free	0,528,-485	SwitchMaterialPuzzleStage	-56,16,-120
+B	14	1	c5ee14d1	17618ee3	Cranky's Groove Rant	cranky	-76,36,-76
+B	14	1	fdad9697	f307bffe	Banana Chandelier	hangs	-76,65,-76
+B	14	1	3217c227	4f7eaca8	Groove Smashin' Stats	stats	35,37,-88
+B	14	1	bfe3b559	2327eb26	Groovin' Once Again	music+late	-8,17,-88
+B	14	1	fbe8a58f	29aea499	Disco-Ball Destruction	free	0,72,0
+B	14	1	930f4e43	1bb327c1	Behind the Disco's Wall	free	152,-12,0
+B	14	1	bd2756a3	a5476806	The Funky Beat Is Back	music	53,5,53
+B	14	1	cabf7505	ee8300d9	Rising Bass Line	hangs	0,61,335
+B	14	1	29d36b4f	57036792	Beat the Concrete	free	8,4,200
+B	14	1	7e88314a	fdc3bd46	The Groovy Bass Is Back	music	0,5,75
+B	14	1	b169c6ea	fbc16b2f	Lofty Melody	hangs	-317,65,228
+B	14	1	8abcd16d	f1932803	A Gift from a Fan	buried	-258,-3,258
+B	14	1	a7a5b77e	e8f20753	The Catchy Melody Is Back	music	-53,5,53
+B	14	1	e95df18a	4aa87db3	Battle: Opposite Obliteration	battle:free	1000,1,0	VersusZainHStage	45,-48,-26
+B	14	1	e7cd0372	f790a3b0	Battle: Cliff-Wall Ambush	battle:free	1000,1,0	VersusBattanWallCStage	-45,-48,-26
+B	14	1	b2baa19e	21ecbd8e	A Gift from Poppy	gift+late	65,-46,7
+B	14	1	c4c7baa2	0f2f4dad	Dig the Groovy Nightlife	hide+late	-30,-50,-7
+B	14	1	x14	-	Groove Chip Exchange	shop
+B	15	1	2f4bed39	0415be57	Free Fallin' to the Feast Layer!	story+late	251,61,340
+B	15	1	87d6c7bc	27a078e1	A Slime-Slathered Treat	free	86,32,98
+B	15	1	44e653de	916ecbbc	Wrecked by Freestyle Bananzas	room:wreck	15,1,16	FreeStyleDestructionBuildingStage	-75,20,85
+B	15	1	26a559e3	018eeec6	Fast-Paced Freestyle Bananzas	room:wreckfast	-15,1,17	FreeStyleDestructionBuildingStage	-75,20,85
+B	15	1	ad182b89	17d7154f	Lost and Found under the Building	room:free	-24,-20,155	FreeStyleDestructionBuildingStage	-75,20,85
+B	15	1	e7ca6206	01fa21f1	Battle: Bouncy Beatings	battle:free	1000,1,0	VersusDebrischanH_2DStage	42,-9,120
+B	15	1	f2726848	31fcdc4d	Snacking from the Stockroom	free	39,-6,55
+B	15	1	b41eb04a	c873614f	A Banana among Friends	free	100,-6,-5
+B	15	1	0f51bb75	d5077bbb	Battle: Wallopoid Warfare	battle:free	1000,1,0	VersusBattanWallBStage	-77,3,-95
+B	15	1	34065351	6a3fe701	A Soda-Infused Banana	buried	45,30,-95
+B	15	1	87d844ab	96042870	The Feast Growtone	grow1	99,8,-96
+B	15	1	cc33bb9f	69840868	The Hungry Feast Growtone	grow2	95,8,-96
+B	15	1	4bb506e7	74677ca0	The Sated Feast Growtone	grow3	91,8,-96
+B	15	1	4f88fb48	b212c25e	A Secret Salty Snack	room:free	9,46,-2	SaltConveyorStage	107,0,-180
+B	15	1	cdb350d2	c3fc0698	Slinging the Salt	room:free	0,71,0	SaltConveyorStage	107,0,-180
+B	15	1	ca1e20d3	28e65216	Melting the Muck	room:free	105,92,-133	SaltConveyorStage	107,0,-180
+B	15	1	d5c1a325	d0989632	Steamed-and-Salted Banana	buried	-142,10,-154
+B	15	1	6cf4c075	88fe1d33	At a Grate Height	free	-274,141,-361
+B	15	1	256eed2d	47424436	'Round the Grater-Go-Round!	story	-253,25,-382
+B	15	1	b18a892e	aa7c01af	Through the Mauling Walls	room:free	25,56,-170	BattanWallTowerStage	-261,0,-535
+B	15	1	6968c5ef	28032011	A Wall All Alone	room:free	20,48,-264	BattanWallTowerStage	-261,0,-535
+B	15	1	ec2f4d13	78a18bd2	Falling Mauling Walls	room:free	20,139,-240	BattanWallTowerStage	-261,0,-535
+B	15	1	19cd5003	41b8e3aa	Up High in a Sky Container	free	-315,174,-890
+B	15	1	ceac62bf	405f3857	Swingin' through Kingly Swings!	story	-240,172,-745
+B	15	1	3a2b2eaf	7fc34e2d	Soda-Spout Clean Out	free	-175,21,-745
+B	15	1	42ba345b	9681129e	Battle: Muck on Parade	battle:free	1000,1,0	VersusMiniShioAStage	-235,2,-675
+B	15	1	b9973462	5542d9bc	Shifty Smash: Over the Oil Lake	smash	-130,6,-535
+B	15	1	8607abae	b50749dd	Feast Smashin' Stats	stats	-110,6,-575
+B	15	1	d1942327	9d156209	Feast Quiz Master	quiz	-100,6,-600
+B	15	1	45bbcd7a	bf29e3cf	Feast Fragmentone Recovery	frag1	6,6,-555
+B	15	1	3c418cfd	18391661	Feast Fragmentone Restoration	frag3	-7,6,-555
+B	15	1	07f9e895	d4cfa370	Banana by a Greasy River	free	0,45,-770
+B	15	1	c02c5e1f	a33e65e9	Center of the Oil Stream	void	0,47,-715
+B	15	1	019d4a9c	98f139e1	Battle: Mine-Cart Muck	battle:free	1000,1,0	VersusMiniShioCStage	-67,69,-693
+B	15	1	61f33fa8	e54a3eb4	Fryin' at Ferocious Fryhouse!	story	304,39,-809
+B	15	1	c85858ae	a9b580eb	Feast Hide-and-Seek	hide	222,31,-610
+B	15	1	5c44f4d6	981560cd	Roarcoaster Rest Stop	room:free	25,-112,670	SwitchMinecartJunctionStage	216,60,-594
+B	15	1	79360140	de99dfee	Behind a Roaring Waterfall	room:free	-152,-340,2277	SwitchMinecartJunctionStage	216,60,-594
+B	15	1	b13de6dc	db9e188b	A Roaring Finish	room:free	155,-542,3505	SwitchMinecartJunctionStage	216,60,-594
+B	15	1	8de8726e	c0966171	Unmucking the Works	free	270,-76,-550
+B	15	1	83af218b	11302be0	Fries on the Side	free	-325,-90,-275
+B	15	1	d11396d3	6582fc5c	The Duct Inspector's Reward	free	-164,-50,-365
+B	15	1	ec3e541c	852eb111	Floating on a Royal Oil Cruise!	story	50,-50,-275
+B	15	1	aa7c251f	1abf050e	The Salt's Last Stop	free	80,-90,-350
+B	15	1	5161568b	ee83c54a	Eating the Lion's Share	free	320,-26,-408
+B	15	1	23264d9d	9f56e373	Shifty Smash: Huge Monument	smash	310,-91,-355
+B	15	1	d4565195	5069df15	Danger Doubling Back	void	205,-75,-315
+B	15	1	c56d1752	e1445b23	Battle: Labyrinth Lurkers	battle:free	1000,1,0	VersusBattanWallAStage	225,-20,-190
+B	15	1	ef1404ef	ca623ba2	Triple-Gated Banana	free	-356,89,-65
+B	15	1	d0a713d7	319d3f9a	Shifty Smash: Out of the Box	smash	-40,116,-890
+B	15	1	56f5b3f8	a1b94afe	Up through the Layer of Muck	free	225,95,-50
+B	15	1	3b416427	b6473102	Folded into the Patty	free	0,20,-370
+B	15	1	f280f1de	7eed8f84	Order Up at the Banana Burger!	free	17,179,-331
+B	15	1	73ebd017	e5e68843	Under the Lion's Mane	free	0,139,-480
+B	15	1	09569b8f	4dd50fcc	A Snack with a View	void	69,281,-476
+B	15	1	53c0e29d	5cda58ac	Crowning the Monarch	free	0,261,-510
+B	15	1	x15	-	Feast Chip Exchange	shop
+B	15	2	af9f8d2f	9af14093	Muckin' Up Cat-Scratch Kitchen!	story	0,-260,-330
+B	15	2	ec90ab20	9b24416d	Battle: Ducking the Muck Wall	battle:free	1000,1,0	VersusMiniShioBStage	55,-260,-345
+B	15	2	712197c5	9babffdf	Stuck in the Gutter	free	36,-274,-247
+B	15	2	f1152596	1c7982a8	Cranky's Feast Rant	cranky	27,-268,-125
+B	15	2	d0dd0f89	21ca363c	As Seen through the Grate	free	95,-254,-95
+B	15	2	98991837	98136886	The Muck's Private Stash	free	35,-258,2
+B	15	2	23817b03	8a13ec24	Resist the Tide of Walls	room:free:Snake	0,20,-502	SnakeBigWallStage	115,-255,69
+B	15	2	a6147e57	1d0453b6	Bouncing Tall off a Wall	room:hangs:Snake	41,119,-1166	SnakeBigWallStage	115,-255,69
+B	15	2	e329049a	8c5e4bad	Strike Back against the Walls	room:free:Snake	41,55,-1222	SnakeBigWallStage	115,-255,69
+B	15	2	470da3d1	7c5fa8f0	Melt through the Metal Bridge	free	15,-255,220
+B	15	2	3ffff9bb	70767da5	Stuck in the Muck	buried	15,-218,230
+B	15	2	fe2dcd62	db8d7c99	Decked Out in Matching Clothes	outfit+late	45,-491,482
+B	16	1	638c8415	821168ab	Scrubbed Muckety-Muck!	boss	-214,242,764
+B	16	1	9b1615c9	704b259d	Secret in the Shaft	hangs	-123,210,569
+B	16	1	d7e28d77	7dfc34f0	Soggy First Steps	room:free	-5,80,345	ExpertChikachikaStage	2,84,421
+B	16	1	09376973	f98aa3a8	Swift Sideways Shuffle	room:free	-345,80,315	ExpertChikachikaStage	2,84,421
+B	16	1	14b49a7d	652fee16	No Swimming, No Slipping	room:free	-155,109,440	ExpertChikachikaStage	2,84,421
+B	16	1	a6c8a2ff	2e9777a6	Battle: Nighty Night, Nemesis	battle:free	1000,1,0	VersusHikariskiAStage	122,196,364
+B	16	1	14ce8356	4b46bd30	Pitching for Passage	free	89,268,224
+B	16	1	795eed96	d775e8c3	Past the Shuffling Ceiling	free	109,228,98
+B	16	1	24d30344	24a16562	Under, Up, and Inside	buried	109,144,-22
+B	16	1	a4c62646	f8565731	Battle: Forged Path Upward	battle:free	1000,1,0	VersusRockBeeDStage	219,170,-110
+B	16	1	49c1fff1	8c94a780	Passage to the Lonely Island	free	-297,90,-243
+B	16	1	7eff86c6	fbccf1a1	Perilous Passage	free	0,108,-472
+B	16	1	db2ee6f7	3777d947	Cranky's Forbidden Rant	cranky	0,222,-450
+B	16	1	c3b4aabd	94bce96e	Halfway Shuffled	room:free	-495,-40,0	ChikaChikaBomb_2DStage	-120,106,-522
+B	16	1	62007885	e6f64e72	Balloons in the Shuffle	room:balloons	450,-92,0	ChikaChikaBomb_2DStage	-120,106,-522
+B	16	1	bcdac991	9f833105	Survived the Shuffle	room:free	616,-103,0	ChikaChikaBomb_2DStage	-120,106,-522
+B	16	1	899c2653	90f2c971	Unwelcome at Go-No-Further Gate!	free	2,136,-620
+B	16	1	b0e8357e	e5cecaad	Battle: Shuffling Walls	battle:free	1000,1,0	VersusZainKStage	-46,135,-675
+B	16	1	f816de7c	e5072b01	Forbidden Smashin' Stats	stats	24,146,-726
+B	16	1	c21ecfb6	b11533cb	Passage through Lava	free	-42,100,-732
+B	16	1	1c515c9b	2cb3a4c0	Shuffling Ascent	room:free:MuscleOstrich	0,109,-170	OstrichClimbStage	50,135,-798
+B	16	1	65a74c55	d64251cf	Behind the Shuffle	room:free:MuscleOstrich	-15,175,-122	OstrichClimbStage	50,135,-798
+B	16	1	440019b3	8b4b1df6	Atop the Shuffle	room:free:MuscleOstrich	0,347,-59	OstrichClimbStage	50,135,-798
+B	16	1	d4f1025d	80e98509	A Gift from Grumpy	gift+late	0,188,-2144
+B	16	1	x16	-	Forbidden Chip Exchange	shop
+B	17	1	d749832e	96f6e2d0	Victory over Void Kong!	boss	90,4583,2128
+B	17	1	cc0975ab	a02a429b	A View of the King	free	103,4628,2381
+B	17	1	874b6d15	d6335ef3	In the Belly of K. Rool	free	90,4668,1797
+B	17	2	bc32c993	e4513468	Floating over Fractone Fort	free	66,3974,1228
+B	17	2	13bc9f87	7d7afc96	Shifty Smash: Inhale and Destroy	smash	25,3872,1201
+B	17	2	88a88266	05bbde53	Planet Core Smashin' Stats	stats	48,3833,1214
+B	17	2	x17	-	Planet Core Chip Exchange	shop
+B	17	3	cb48f552	fa478bbb	Survived the Gravel Gauntlet	free	692,2020,129
+B	17	4	e8634b7b	ef463f9c	Klaptrapped behind the Goo	free	917,1311,-632
+B	17	4	c06b186f	1434c11a	The Switcheroo Chase	free	917,1387,-724
+B	17	5	25e68e64	83a47f43	Korner of the Krevasse	free	457,433,-1526
+B	17	5	9fe651fa	bd437870	Cracking Open the Way	free	432,370,-1619
+B	17	6	54a6e551	7b98bead	The Kremling Krew's Last Stand	fights+late	-976,-272,-1794
+B	17	6	52dd3d24	1dfe48af	Stomped Stompenclomper! Again!	free	-1133,-273,-1794
+B	17	7	a9c386fb	e757cbce	Planet Core Quiz Master	quiz	-1491,-989,-1664
+B	17	7	0fa94329	bea5e8d9	Shifty Smash: Skyward Smashing	smash	-1639,-929,-1633
+B	17	7	ccc469ed	9817a491	Fractone Cradle Climb	free	-1598,-827,-1548
+B	17	8	c5f36004	ec00f63d	Turf Surf Pit Stop	free	-1278,-2115,136
+B	17	8	4823c5bc	b3dbb895	Turf Surf Finish Line	free	-847,-2198,630
+B	17	9	f32e93f8	d552d4f5	Cranky's Planet Core Rant	cranky	40,-3149,-293
+B	17	9	6a524ec6	ca38537e	Rocked King K. Rool!	boss	202,-3230,-847
+B	17	9	e2e95c0d	7f88fb62	Halfway through the Harmoneel	trial:story+late	0,320,20	CoreTrialStage	-
+B	17	9	0ccc6a5c	dbf1a0ab	End of the Harmoneel	trial:boss+late	1116,-872,-1202	CoreTrialStage	-
+F	2	0	09e97056
+F	2	0	09bc6b14
+F	2	0	7dd15d0d
+F	2	0	5bb35ecf
+F	2	0	8b2ba84d
+F	2	0	dace99c7
+F	2	0	5ed0c6b6
+F	2	0	a6ca9df0
+F	2	0	4fb1ada0
+F	2	0	b03aecdf
+F	2	0	9827766e
+F	2	0	11492633
+F	2	0	c7f7ea47
+F	2	0	9a5b9484
+F	2	0	c13eae8a
+F	2	0	99379729
+F	2	0	2d74a947
+F	2	0	e67ae5ba
+F	2	0	193cfdcb
+F	2	0	06f84f10
+F	2	0	014deac4
+F	2	0	f8b085d1
+F	2	0	92e9c446
+F	2	0	e605565d
+F	2	0	fe110f4c
+F	2	0	cd3ebf0d
+F	2	0	32bc5ca3
+F	2	0	a3609141
+F	2	0	0bd496b0
+F	2	0	6c19b393
+F	2	0	1c0be913
+F	2	0	0956d319
+F	2	0	f81b456e
+F	2	0	e45dde58
+F	2	0	f1777575
+F	2	0	8e272d1a
+F	2	0	9dbfb64d
+F	2	0	5cfde0ec
+F	2	0	95099ad8
+F	2	0	58a3c42a
+F	2	0	9d039a42
+F	2	0	e992f529
+F	2	0	8d7d527b
+F	2	0	ccfdc058
+F	2	0	f3946607
+F	2	0	a2cf3109
+F	2	0	036cf45d
+F	2	0	1e185ee6
+F	2	0	2ac98826
+F	2	0	8eff37ff
+F	2	0	0376a1f1
+F	2	0	1580689f
+F	2	0	8dfaed33
+F	2	0	d7561434
+F	2	0	b55842fc
+F	2	0	bec088ee
+F	2	0	93994ad1
+F	2	0	781bd02d
+F	2	0	43e3c6a0
+F	2	0	9c7ea7d7
+F	2	0	5d72681f
+F	2	1	b351ed9e
+F	2	1	9f34ed39
+F	2	1	59ec5765
+F	2	1	da6bc4ac
+F	2	1	54043357
+F	2	1	3bbe510f
+F	2	1	7cc9f66a
+F	2	1	ade76de4
+F	2	1	0f878b28
+F	2	1	ff4c1421
+F	2	2	37f7daaa
+F	3	0	1de71a43
+F	3	0	d6e938da
+F	3	0	c55aff06
+F	3	0	eb24390a
+F	3	0	e101a3bf
+F	3	0	5ac51918
+F	3	0	6a35b19c
+F	3	0	f37fddac
+F	3	0	6ba9d4c0
+F	3	0	6bcbdc3b
+F	3	0	56b5beb0
+F	3	0	04d3ed23
+F	3	0	0675771a
+F	3	0	69a8f366
+F	3	0	2c91145c
+F	3	0	158ea215
+F	3	0	0d290061
+F	3	0	c8805788
+F	3	0	bc1f0dc4
+F	3	0	d36a98f5
+F	3	0	a649b917
+F	3	0	e7067688
+F	3	0	441bcbac
+F	3	0	f0172945
+F	3	0	a64d54c7
+F	3	0	a681024a
+F	3	0	ae6ea78d
+F	3	0	3ae49f16
+F	3	0	5c006cb3
+F	3	0	b1d92783
+F	4	0	00ff0ed4
+F	4	0	98439c8b
+F	4	0	545f3fb4
+F	4	0	0b76084a
+F	4	0	ea82782b
+F	4	0	43702cfe
+F	4	0	552713d4
+F	4	0	b11cc7d0
+F	4	0	bcb86512
+F	4	0	cfa6fb2f
+F	4	0	f5facc74
+F	4	0	9626a5c1
+F	4	0	1a06ff62
+F	4	0	9bc8b564
+F	4	0	c7e59840
+F	4	0	9b39a669
+F	4	0	a8a23bac
+F	4	0	0620cdc8
+F	4	0	e1bb03ce
+F	4	0	54a7e45e
+F	4	0	bdd68757
+F	4	0	badf1621
+F	4	0	4522257c
+F	4	0	f61f78cf
+F	4	0	e3f7e10c
+F	4	0	40025c03
+F	4	0	66a4c527
+F	4	0	1675371d
+F	4	0	3b86504a
+F	4	0	55dc9fdf
+F	4	0	57800d60
+F	4	0	db2edde1
+F	4	0	af06cb15
+F	4	0	ee5670e8
+F	4	0	207f4bbf
+F	4	0	15f20131
+F	4	0	10cd74ad
+F	4	0	a8270cb9
+F	4	0	0b77431e
+F	4	0	d9a93d7c
+F	4	0	f9a2d37b
+F	4	0	c61b7e99
+F	4	0	b7fb4ad3
+F	4	0	51f05017
+F	4	0	06ffa486
+F	4	0	8d06e140
+F	4	0	6aa71e69
+F	4	0	5cfeb732
+F	4	0	96584a6b
+F	4	0	465c58ca
+F	4	0	321a0084
+F	4	0	8ca4d561
+F	4	0	53a11eaf
+F	4	0	412de985
+F	4	0	123e3797
+F	4	0	31d2515e
+F	4	0	a5526c95
+F	4	0	3c58101a
+F	4	0	b4678d02
+F	4	0	0eedc386
+F	4	0	b1e31ec8
+F	4	1	2ddad70a
+F	4	1	388e2aaf
+F	4	1	c0a33955
+F	4	1	03473006
+F	4	1	1855b014
+F	4	1	4e6e69a3
+F	4	1	1a13776c
+F	4	1	504241f9
+F	4	1	7cfa8815
+F	4	1	24043646
+F	4	2	d5207eeb
+F	6	0	4d851219
+F	6	0	77afcb0e
+F	6	0	a5ccca32
+F	6	0	16dba5b2
+F	6	0	c99bf21b
+F	6	0	f8ef53ab
+F	6	0	8597f20d
+F	6	0	362c2866
+F	6	0	730fc54f
+F	6	0	44967d78
+F	6	0	f0c5f35e
+F	6	0	b8d67bab
+F	6	0	c64475db
+F	6	0	97998b1f
+F	6	0	4f4e26f9
+F	6	0	b56e6570
+F	6	0	d8367609
+F	6	0	53b9454b
+F	6	0	bd12f5fb
+F	6	0	4b701bbc
+F	6	0	b67d10dd
+F	6	0	1405e9df
+F	6	0	7387efd7
+F	6	0	ff75b2f4
+F	6	0	e9b75808
+F	6	0	aff44d82
+F	6	0	ebf4f570
+F	6	0	e3240bf1
+F	6	0	3944e3be
+F	6	0	fa544558
+F	6	0	0ddbdb95
+F	6	0	dd42224e
+F	6	0	021d4ba7
+F	6	0	356f3ede
+F	6	0	09fad3b9
+F	6	0	11f3c9f2
+F	6	0	6027eb9c
+F	6	0	a77ccf19
+F	6	0	7d3978aa
+F	6	0	9e86f8e5
+F	6	0	2223f722
+F	6	0	228f34f4
+F	6	0	ed1ddef9
+F	6	0	c152a844
+F	6	0	806aa2e7
+F	6	0	ebf71a43
+F	6	0	f068a257
+F	6	0	0a57f4fc
+F	6	0	e44b142a
+F	6	0	c0ff2b09
+F	6	0	2403020f
+F	6	0	eb86dba3
+F	6	0	e97ccd49
+F	6	0	d0e12433
+F	6	0	7e17ba67
+F	6	0	63cbe6c4
+F	6	0	f3d1e7fe
+F	6	0	c315d633
+F	6	0	3081a546
+F	6	0	f460532d
+F	6	0	bb54c3d3
+F	6	1	1177e549
+F	6	1	1b2ace2d
+F	6	1	71da0c11
+F	6	1	b916c07f
+F	6	1	9d2f5fea
+F	6	1	3fa78c93
+F	6	1	9d2b259e
+F	6	1	17646c44
+F	6	1	4dac4d7b
+F	6	1	72b6db1e
+F	6	2	4f043085
+F	7	0	7afec47a
+F	7	0	965a3615
+F	7	0	256aca14
+F	7	0	14c267e2
+F	7	0	86e6c297
+F	7	0	e99a261b
+F	7	0	168dce1f
+F	7	0	c66f2bae
+F	7	0	79adfc84
+F	7	0	0a9f3589
+F	7	0	e949139c
+F	7	0	8ddfad97
+F	7	0	0cec78a5
+F	7	0	0539306f
+F	7	0	a61bfda8
+F	7	0	4050d9c9
+F	7	0	c55f4655
+F	7	0	15fecfbf
+F	7	0	34c497e3
+F	7	0	b8288541
+F	7	0	6b92c44e
+F	7	0	8f1f4a49
+F	7	0	b962a8e9
+F	7	0	177965c9
+F	7	0	486ba7ed
+F	7	0	96f9bac1
+F	7	0	87f329df
+F	7	0	df19a6f3
+F	7	0	d665fb98
+F	7	0	196d7c1a
+F	7	0	968fa79f
+F	7	0	695fefe1
+F	7	0	4c3c806a
+F	7	0	c14527dc
+F	7	0	38526282
+F	7	0	366316da
+F	7	0	3677585c
+F	7	0	0b7dd62e
+F	7	0	7e41f6dd
+F	7	0	2f9bd01b
+F	7	0	12d2ade5
+F	7	0	627ffac5
+F	7	0	f718ad83
+F	7	0	fc59673b
+F	7	0	a235e128
+F	7	0	4b3e7cc8
+F	7	0	49b88009
+F	7	0	78584550
+F	7	0	d9904d91
+F	7	0	92be946d
+F	7	0	7585d3d7
+F	7	0	3e3f3954
+F	7	0	b6160934
+F	7	0	8668de5a
+F	7	0	342a19aa
+F	7	0	ef7b8969
+F	7	0	217026d3
+F	7	0	9926bdfd
+F	7	0	90b55f62
+F	7	0	5b6a0b2c
+F	7	0	d3072a9f
+F	7	1	7fd4f52e
+F	7	1	da3de3cf
+F	7	1	46445894
+F	7	1	73c7d750
+F	7	1	893ed2ed
+F	7	1	0d042928
+F	7	1	da57d739
+F	7	1	7db928a8
+F	7	1	d3915593
+F	7	1	045180cc
+F	7	2	7300f3bf
+F	9	0	7c9e3e56
+F	9	0	93635f41
+F	9	0	bc1be0e5
+F	9	0	03106d48
+F	9	0	0c460352
+F	9	0	e0e83103
+F	9	0	9c45433b
+F	9	0	aa288772
+F	9	0	7a2e053e
+F	9	0	bee54379
+F	9	0	4313c842
+F	9	0	570a6167
+F	9	0	3a4e76cb
+F	9	0	09c2c240
+F	9	0	2b615450
+F	9	0	90bd5926
+F	9	0	8bf236a4
+F	9	0	7c5c7734
+F	9	0	9d3d60f2
+F	9	0	35d25740
+F	9	0	27a84dce
+F	9	0	375282f4
+F	9	0	91d4a871
+F	9	0	499c685b
+F	9	0	557e57a3
+F	9	0	c300aa72
+F	9	0	a035d853
+F	9	0	411567b5
+F	9	0	b8a28647
+F	9	0	f0ad6ff7
+F	10	0	d175cb81
+F	10	0	4c596573
+F	10	0	212448ac
+F	10	0	d034919b
+F	10	0	ee527694
+F	10	0	1bfb88e1
+F	10	0	436aaffd
+F	10	0	5b01f1dc
+F	10	0	3203e40a
+F	10	0	d06f436f
+F	10	0	bc2a2ea7
+F	10	0	f4b28cd4
+F	10	0	f7dd726f
+F	10	0	69bcd808
+F	10	0	37251b4d
+F	10	0	68404c83
+F	10	0	54b8f2ac
+F	10	0	cf240732
+F	10	0	2fa8dd4e
+F	10	0	09a90251
+F	10	0	5efa7a75
+F	10	0	7c184a19
+F	10	0	9692314c
+F	10	0	fea04187
+F	10	0	26145855
+F	10	0	a4c2b277
+F	10	0	d86051d7
+F	10	0	2fbee31e
+F	10	0	fc7ae0ca
+F	10	0	b6c9ee89
+F	10	0	50aac380
+F	10	0	517a0781
+F	10	0	4945f8c4
+F	10	0	855c2d68
+F	10	0	02321818
+F	10	0	4d2d3399
+F	10	0	99d4f816
+F	10	0	0a13f035
+F	10	0	fcd81b08
+F	10	0	620754b8
+F	10	0	45774b36
+F	10	0	ad32e29c
+F	10	0	146a2085
+F	10	0	ecc792ff
+F	10	0	392226d1
+F	10	0	89942a7c
+F	10	0	d709c64f
+F	10	0	28391079
+F	10	0	466b4d22
+F	10	0	14604562
+F	10	0	d72ac7d5
+F	10	0	8d96b0a0
+F	10	0	1faa50a3
+F	10	0	70226891
+F	10	0	ce49ac6e
+F	10	0	bca1188d
+F	10	0	a0c0df0f
+F	10	0	fb577cd5
+F	10	0	1e5866dd
+F	10	0	372a8ee2
+F	10	0	f505b90e
+F	10	1	1debc2fc
+F	10	1	3928c361
+F	10	1	d1ca2a07
+F	10	1	5ad0b688
+F	10	1	31613db4
+F	10	1	2a6580d9
+F	10	1	f2d32a34
+F	10	1	80f0bd1f
+F	10	1	08c5df28
+F	10	1	392b8df8
+F	10	2	9226a473
+F	11	0	fce736a1
+F	11	0	ebcb67e7
+F	11	0	543106c9
+F	11	0	ff036286
+F	11	0	93f3b5cb
+F	11	0	77ec0db8
+F	11	0	bad17916
+F	11	0	07dab340
+F	11	0	ae6d56de
+F	11	0	6bf0a903
+F	11	0	f3d02d8f
+F	11	0	5f84c549
+F	11	0	bb003452
+F	11	0	4df3d8b2
+F	11	0	82323009
+F	11	0	3f892f81
+F	11	0	48ce75c5
+F	11	0	596b5c7c
+F	11	0	a42f850e
+F	11	0	2a735b6c
+F	11	0	a746fc3f
+F	11	0	b7f685ea
+F	11	0	21bcb065
+F	11	0	59d4c349
+F	11	0	bcaee6c7
+F	11	0	826e6e42
+F	11	0	ce7a7c45
+F	11	0	37535426
+F	11	0	3eed010a
+F	11	0	cba19026
+F	13	0	0fba1b39
+F	13	0	18e92a26
+F	13	0	0f884db2
+F	13	0	179b35f8
+F	13	0	de3dd204
+F	13	0	51f37643
+F	13	0	609bb15c
+F	13	0	4bf1288c
+F	13	0	f53de866
+F	13	0	63eb1be3
+F	13	0	11cda865
+F	13	0	5e6e60be
+F	13	0	e0e3421e
+F	13	0	c2b55183
+F	13	0	594ecae9
+F	13	0	53be8e97
+F	13	0	1eb63743
+F	13	0	1c389b44
+F	13	0	c15e01b1
+F	13	0	d047c161
+F	13	0	aefa173d
+F	13	0	89d451d0
+F	13	0	9c74a2bb
+F	13	0	e5ac5532
+F	13	0	e803b97a
+F	13	0	162e5254
+F	13	0	045b7d72
+F	13	0	4af5589e
+F	13	0	0f0f91fe
+F	13	0	49c0a268
+F	13	0	983e17bd
+F	13	0	19681244
+F	13	0	35f1e822
+F	13	0	3c80a65e
+F	13	0	097afe32
+F	13	0	abf216c9
+F	13	0	f1ac8cb7
+F	13	0	4e56363e
+F	13	0	033c9f3d
+F	13	0	341f5e5b
+F	13	0	079cbfb0
+F	13	0	cbd70422
+F	13	0	a00243ba
+F	13	0	38a8ce01
+F	13	0	5a240d0b
+F	13	0	06fee3f1
+F	13	0	31cbd87d
+F	13	0	e4acaf0a
+F	13	0	f0764808
+F	13	0	30d6970f
+F	13	0	a1ed5dea
+F	13	0	1b66bdef
+F	13	0	9c218afa
+F	13	0	2260eb1d
+F	13	0	91b3c8ae
+F	13	0	b41bef45
+F	13	0	e46ffc4c
+F	13	0	79b9eda9
+F	13	0	eca765a2
+F	13	0	aa3b0d5f
+F	13	0	653c6b0c
+F	13	1	16b13414
+F	13	1	9b35e4ab
+F	13	1	dce0f3b4
+F	13	1	dd64c8cc
+F	13	1	d5f97aa0
+F	13	1	ec0b809c
+F	13	1	cf43f76e
+F	13	1	0c0f11dd
+F	13	1	a4a4810b
+F	13	1	80820edb
+F	13	2	1035e1fe
+F	14	0	01c73278
+F	14	0	407a5086
+F	14	0	8b278913
+F	14	0	ba4deec3
+F	14	0	44ef0dca
+F	14	0	5ae666dc
+F	14	0	7831b983
+F	14	0	f41c4aa9
+F	14	0	5d75bae7
+F	14	0	79c8b0dc
+F	14	0	87637708
+F	14	0	3c798a9e
+F	14	0	6fcc23dd
+F	14	0	07e71f2e
+F	14	0	8aad79b6
+F	14	0	dbadbecb
+F	14	0	0018fafa
+F	14	0	c7dc48f3
+F	14	0	f996cf8e
+F	14	0	b35c4ea8
+F	14	0	236cc3fa
+F	14	0	373d7ba5
+F	14	0	9a71300e
+F	14	0	45c923be
+F	14	0	a4cd49c0
+F	14	0	ded90b9a
+F	14	0	c3593e0c
+F	14	0	15be9561
+F	14	0	0bf0ac8e
+F	14	0	f604759b
+F	15	0	4a3db51b
+F	15	0	2a8d45a9
+F	15	0	921a145e
+F	15	0	65f2f07a
+F	15	0	23cc606d
+F	15	0	b6d54ab8
+F	15	0	db429f40
+F	15	0	e90ca1f1
+F	15	0	a80146bd
+F	15	0	331c20d7
+F	15	0	1f96b23f
+F	15	0	3dd04cff
+F	15	0	a1d44967
+F	15	0	eaff8877
+F	15	0	60d822a9
+F	15	0	359eafff
+F	15	0	b073af18
+F	15	0	4af20baa
+F	15	0	8da5fc90
+F	15	0	3808b5ee
+F	15	0	a23d8bc7
+F	15	0	fc611083
+F	15	0	de37c5c6
+F	15	0	aa1794ee
+F	15	0	a93bd4f0
+F	15	0	a5d97d6a
+F	15	0	c3bd4081
+F	15	0	34a4f632
+F	15	0	f1237894
+F	15	0	93f64755
+F	15	0	b113cefe
+F	15	0	f9810169
+F	15	0	24ff914e
+F	15	0	01bf50dd
+F	15	0	61d97165
+F	15	0	ae908ade
+F	15	0	11933aa9
+F	15	0	74f0376c
+F	15	0	b3b28f38
+F	15	0	722f4ca8
+F	15	0	529efd2f
+F	15	0	648605be
+F	15	0	1de182a8
+F	15	0	0ba3966b
+F	15	0	3f35c9c3
+F	15	0	82d12503
+F	15	0	51ee60b5
+F	15	0	f48e95dc
+F	15	0	29540f31
+F	15	0	58ad51be
+F	15	0	ab1fb7b2
+F	15	0	ea7cc3c6
+F	15	0	dcd4223d
+F	15	0	fe4205b5
+F	15	0	808b3dd5
+F	15	0	e6350fcc
+F	15	0	73747f35
+F	15	0	378ab1ed
+F	15	0	75f6e4bf
+F	15	0	830f35ee
+F	15	0	5ef0625d
+F	15	1	1bdc6611
+F	15	1	563880c6
+F	15	1	22553217
+F	15	1	c3eab637
+F	15	1	d73991c6
+F	15	1	4fb684b0
+F	15	1	f6785ef5
+F	15	1	0404179b
+F	15	1	90ac4091
+F	15	1	a7536ec0
+F	15	2	416299ed
+F	16	0	64251b11
+F	16	0	67e74d59
+F	16	0	46cdb175
+F	16	0	2d45c87f
+F	16	0	30558645
+F	16	0	1f18ffba
+F	16	0	7fa55940
+F	16	0	0afcd1ba
+F	16	0	8ac78462
+F	16	0	2762c7d6
+F	16	0	b24f2b53
+F	16	0	a2108136
+F	16	0	78ff5136
+F	16	0	8c74ead8
+F	16	0	90a5dac0
+F	16	0	7e18b2ce
+F	16	0	cb33045d
+F	16	0	f25c20d4
+F	16	0	2968ab08
+F	16	0	41f4048b
+F	16	0	90fa94eb
+F	16	0	355dab52
+F	16	0	5033758f
+F	16	0	9ac66b52
+F	16	0	988d8d82
+F	16	0	cd91e166
+F	16	0	c30fec31
+F	16	0	b7cf2ef2
+F	16	0	9926d5c8
+F	16	0	0dc96506
+F	17	0	124b69df
+F	17	0	497a0963
+F	17	0	103e45b6
+F	17	0	87a2c007
+F	17	0	1b3ef179
+F	17	0	15427c87
+F	17	0	aaaa00db
+F	17	0	2e9b0783
+F	17	0	2f9aed63
+F	17	0	2f3039fc
+F	17	0	fad47049
+F	17	0	ab86e15f
+F	17	0	22f1a216
+F	17	0	3c01da56
+F	17	0	689784c9
+F	17	0	18819d95
+F	17	0	fe8e0701
+F	17	0	10f1e850
+F	17	0	d790381d
+F	17	0	387b6d8b
+F	17	0	bb479d9b
+F	17	0	0b341ce2
+F	17	0	e1db7d71
+F	17	0	ae55d3f7
+F	17	0	ed486017
+F	17	0	a2d9c32c
+F	17	0	9ae71b5e
+F	17	0	f4dfd48b
+F	17	0	f1b595d8
+F	17	0	b462957c
+F	17	0	8ccf25b1
+F	17	1	52836e17
+F	17	1	34654e26
+F	17	1	710b784a
+F	17	1	e6a9a226
+F	17	1	7559e91b
+F	17	1	d349e9ac
+F	17	1	105d2e76
+F	17	1	4725cba1
+F	17	1	405c1e0a
+F	17	1	c367f05d
+F	17	2	24fb5c68
+C	14	b118a519	Melody Tunnel	-358,4,358
+C	2	167017f3	Orangu-Hang Highway	-183,-169,-332
+C	7	8757f3e4	Mossplume Marsh	280,-250,-58
+C	15	3e6bfcde	Grater-Go-Round	-325,15,-310
+C	15	e7b5ba5c	Grater-Go-Round Station	-346,30,-471
+C	2	bbb62cc3	Reservoir Bank	0,-31,172
+C	11	e87d5e72	Trashtopia	25,-543,-10
+C	6	62bc1db5	Zig-Zag Bridges	-63,-42,176
+C	4	0ba80cd9	Banandium Refinery Mixer	-156,-172,88
+C	4	28044d4f	Longneck Plateau Village	36,30,-131
+C	14	d8db9dbb	Disco Hall	0,4,90
+C	4	0830ff82	Banandium Refinery Gravel Storage	-87,-197,-256
+C	4	0cb76212	Big-Stretch Peak	-320,71,-192
+C	2	434ba71c	Reservoir	0,-72,42
+C	10	ba30d0ed	Stormy Station Stoop	55,-82,-1848
+C	15	76908eee	Ferocious Fryhouse	164,65,-669
+C	10	94681d3c	Clifftop Shelter	54,94,-1216
+C	11	894af135	Upper Pit	94,-172,-1
+C	6	fdd576df	Cooling Tower Top Floor	-115,392,-57
+C	6	13456400	Chocolava Lake	-77,-83,-367
+C	1	12f033b4	Cave-In Site	-57,-105,-158
+C	14	ed3f6a40	Disco Hall	70,4,70
+C	6	83fafae6	Snowy Crossroads	40,265,-13
+C	7	5a1a1e01	Eggshell Hotel Annex	385,-135,85
+C	15	b9e616dd	Cat-Scratch Kitchen	0,-260,-340
+C	5	8f78747c	Freezer Path	-48,117,-183
+C	14	e4e45f2c	Jail Hall	-22,9,-343
+C	7	a51a9ee0	Eggshell Hotel	0,177,-194
+C	13	7d764d73	Crystal-Cobra Den	-456,-955,544
+C	0	cada24b6	Banana-Mining Site	0,0,60
+C	14	7741f236	Disco Hall	0,24,-179
+C	2	57815132	Salvager's Landing	18,-226,12
+C	17	2a4f143a	Fractone Fort	90,3846,1348
+C	4	8104b192	Banandium Refinery Mixer	-156,-172,88
+C	13	0ff4488c	Glow Stone Warehouse	128,-307,-104
+C	15	4ab54d54	Fried Pride Plaza	0,4,-167
+C	10	d5745be7	Trunk-Dunk Hot Springs	16,91,41
+C	16	e2a31b1a	Do-Not-Enter Depths	-116,110,554
+C	2	4e3b6b25	Chimpy Channel Exit	12,-504,-28
+C	13	6f90bc38	Shedlight Cave	-58,460,-109
+C	13	cb4ed064	Oasis Observation Deck	-76,-681,132
+C	10	f32b5963	Big-Roof Shelter	-58,35,-762
+C	7	7a54dc2f	Sinkhole	648,-488,-46
+C	3	93684686	Surf Hills	-33,61,-30
+C	15	db6af2ea	Sinkhole	23,-491,428
+C	6	19e9050c	Hot-Hoof Heater	-241,-309,-62
+C	16	aa6a58fb	Do-Not-Enter Depths	0,155,-772
+C	13	3a539047	Serpent Sands	149,-702,-82
+C	17	4cb35162	Kremling Kuagmire	-1959,-2109,-481
+C	16	a892b606	Shuffling Shaft	-217,244,772
+C	13	d5cb0ba4	Solar Control Tower	0,-101,-69
+C	1	198e808d	Banana Mine Climb	-69,20,-702
+C	14	e494621b	Jail Hall	0,14,-332
+C	17	b67ef833	Fractone Cradle	-1504,-897,-1657
+C	6	514ffbc8	Cooling Tower Interior	-276,34,-46
+C	0	fa585e83	Ancient Cave	32,-71,205
+C	4	9e22ae34	Banandium Refinery Staff Dorms	25,-139,-234
+C	9	ef61c8b1	Tropical Retreat Outskirts	-192,8,742
+C	17	974b7983	Climactic Cliff	90,-3166,-154
+C	7	37bbde3b	Rubbery Roost	650,-159,-188
+C	4	a68e304c	Tallfall Cliffs	-158,101,600
+C	2	0e1562b4	Reservoir Hills	-126,-31,-21
+C	7	d69514ef	Eggshell Hotel Garden	-50,56,-248
+C	14	f17ad02c	Melody Source	-382,24,382
+C	16	8958e1c1	Go-No-Further Gate	0,135,-672
+C	16	0ae38aa8	Third Concrete Tower	0,116,-272
+C	13	9ab8881e	Shedlight Cave	-132,493,56
+C	15	32a29107	Kingly Swings	-215,0,-555
+C	11	c05eb78f	Sinkhole	17,-934,-118
+C	17	4c885517	Necky Skyway	313,2082,590
+C	6	e5371412	Coolstripe Cavern Exit	-91,319,-250
+C	5	2723a939	Forest Path	48,117,-183
+C	4	d936835c	Click-Clack Smokestack Depths	-99,-155,-622
+C	14	b7d48831	Jail Hall	0,10,-360
+C	4	baf03b5b	Banandium Refinery Offices	-346,-159,106
+C	2	564c4f4e	Sinkhole	4,-514,48
+C	8	0129ca86	Pay-Dirt Piledriver Parking Spot	0,59,393
+C	6	2271679c	Sinkhole	335,-834,-166
+C	8	1d162495	Freezer Bridge	-120,122,1090
+C	13	ae7d53f6	Glow Stone Vein	41,235,-128
+C	10	ff764ba6	Ancient Record Crossroads	85,627,-69
+C	13	b6b6c394	Sculptors' Studio	0,-114,-257
+C	5	bee9f75f	Center of the Divide	0,58,50
+C	8	48ac7cea	Freezer Path	-315,162,1090
+C	9	66a67892	Tropical Retreat	-169,11,151
+C	4	f7d62f91	Mechaneck Isle	-170,122,-340
+C	10	3ff4aad2	Sinkhole	47,-396,-2118
+C	1	a2ea4fa5	Baboomtown Square	123,0,-692
+C	6	b0a62eaf	Crumbly Bridge	40,281,281
+C	12	d9ef6a7e	Stampedeway Entrance	423,76,67
+C	14	c28ff9a2	Disco Hall	-70,4,70
+C	7	64c5edbd	Beaky Thicket	280,20,-238
+C	17	0dd585ef	Kremling Koliseum	-193,-2684,541
+C	2	62bbd6f0	Water Tank Hill	-207,33,-318
+C	6	d00e5dc3	Cooling Tower	-228,304,-57
+C	15	eb223bf6	Mane Gate Market	0,21,95
+C	3	8998316e	Fractone Village	100,71,415
+C	4	61b1e39f	Mechaneck Isle	-97,115,-414
+C	7	12fd4d95	Mossplume Marsh	290,-136,-262
+C	10	4902e1a7	Forecaster Refuge	-140,925,50
+C	14	c23bc49e	Beat Source	278,24,278
+C	8	3475d4f3	Forest Bridge	120,122,1090
+C	6	0442870a	Compressor	270,-421,-158
+C	4	ec99ef00	Longneck Plateau	-82,65,-193
+C	4	04bfc684	Longneck Plateau	42,57,-292
+C	13	464efbed	Shade Clouds	-456,-775,434
+C	0	e6cce832	Checkpoint	47,-60,354
+C	7	5eeb6ee1	Broodbud Isle	580,-495,-72
+C	4	267d6ef4	Big-Stretch Peak	-560,135,-265
+C	7	3564457f	Beaky Thicket	0,92,505
+C	9	a2a631df	Big Watermelon Memorial	150,170,324
+C	17	fdacfdf0	Heart of Gold	229,-3230,-892
+C	13	83d73213	Glowboa Grotto	16,288,-306
+C	7	64efe39e	Beak-Leap Point	32,118,292
+C	6	72aac5ee	Cooling Tower Entry	0,269,-13
+C	4	c7f0e2d1	Tallfall Cliffs	-282,109,812
+C	3	e2a45430	Surf Hills	297,132,651
+C	14	63951db6	Bass Tunnel	0,4,382
+C	11	60f204c0	Middle Pit	-6,-299,10
+C	2	da25877f	Village Outskirts	180,-180,-2
+C	3	d0e0aa59	Undertone Canal	4,-147,-40
+C	2	d777c2cf	Elder Court	0,-235,-364
+C	14	4652480a	Disco Hall	0,25,-172
+C	15	d5809ecb	Loading Bay	15,-225,395
+C	17	ba38a8f0	Kremling Kamp	-334,-174,-1792
+C	16	89bea8b3	First Concrete Tower	0,191,396
+C	4	0d53c237	Neckreach Smokestack Exit	-172,105,-261
+C	2	f2c2e4ba	Chimpy Channel	0,-487,-555
+C	10	7d671694	Hot-Shower Cave	2,694,50
+C	8	e18de4aa	Forest Path	315,164,1090
+C	4	85cc2560	Banandium Refinery Staff Dorms	25,-139,-238
+C	15	81b3b075	Royal Oil Cruise	45,-90,-435
+C	1	c2fae703	Renovated Crater	206,-169,-436
+C	14	fb3c38ca	Melody Source Track	-122,19,122
+C	11	4874c956	Lower Pit	47,-422,-2
+C	13	6d274468	Serpent Sands	-456,-775,580
+C	4	36f47ba3	Click-Clack Smokestack	-99,309,-604
+C	14	f3ecee2f	Jail Hall	0,10,-360
+C	16	a19262f2	King K. Rool's Escape	8,78,-1753
+C	3	5c5f49ca	Construction Site	-64,54,-22
+C	15	fa9ddefa	Waste-Oil Container	65,-255,35
+C	3	8dbd298d	Peel Peak	450,102,-348
+C	7	9a8751ea	Bellhop Burb	240,18,125
+C	1	06d36ead	Crater	193,-171,-437
+C	5	faebbdf4	Divide Entrance	0,46,282
+C	9	bec29b20	Juicy Beach	0,4,-300
+C	4	91263d0e	Banandium Refinery Staff Dorms	26,-108,-66
+C	2	f55955ef	Ape Cape
+C	16	63138857	Gone-Too-Far Frontier	0,155,-1040
+C	12	62a640c0	Rumble Reception	296,44,-18
+C	7	abc351dd	Thorn Hollow	-157,17,112
+C	4	57c9dfe3	Sinkhole	-91,-474,-510
+C	2	36edbe0e	Container Cavern	0,-181,-562
+C	10	309bf570	Lava Lake Walkway	6,833,156
+C	7	60b30f95	Eggshell Hotel Pool	15,117,-262
+C	6	54aa26c9	Canter Creamery	37,-54,-116
+C	17	0e32ab74	Kritter Krevasse	721,664,-1330
+C	16	1d4d36ae	Golden Core	-76,81,-1553
+C	15	edcaecfb	Lunch-Break Station	-40,115,-930
+C	4	f748dfdf	Longneck Plateau	-18,-13,188
+C	15	947239ce	Mane Gate Market Station	-95,0,85
+C	17	57d77dc8	Klaptrap Krossing	927,1313,-431
+C	1	9be6eff8	Baboomtown Entrance	-21,-10,-495
+C	8	c4790d5b	Clash Point	0,84,850
+C	4	f0e06f08	Banandium Refinery Gravel Storage	-281,-202,-187
+C	10	ce52c6cc	Jumbo Spa	58,83,-71
+C	13	64ef8bf1	Window Viper	-444,-621,170
+C	10	961d2d6b	Stormy Station	55,89,-2023
+C	10	f0e939c7	Mount Gusty Tusk	187,934,178
+C	9	c27c30f9	Blast-Off Boardwalk	255,496,480
+C	7	0055e793	Bramblenest Bog	290,-479,-82
+C	4	0f60a15c	Click-Clack Smokestack Roof	-99,249,-672
+C	15	0070799a	Feral Wheel	0,189,-409
+C	6	0d364b52	Cold-Colt Crest	-208,439,522
+C	14	702f4668	Bass Source	0,24,418
+C	2	fe7bf293	Reservoir Outskirts	180,-69,-24
+C	14	f7074e18	Bass Source Track	0,19,172
+C	15	56006dc4	To-Go Box Station	-295,65,-105
+C	6	1ed3ddf3	Coolstripe Cavern	-79,274,-368
+C	17	2a48061d	Kremling Kourtyard	90,4585,2143
+C	13	9c800b6e	Constrictor Corridor	175,243,-398
+C	1	068ec042	Banana Mine Scaffold	-57,56,-559
+C	14	37470028	Beat Tunnel	252,4,252
+C	17	e6271c7c	Entry to the Heart of Gold	143,-3279,-990
+C	6	d692eb40	Cooling Tower Interior	-207,-85,-57
+C	15	51f17bd0	Ferocious Fryhouse Station	145,50,-790
+C	4	a94710a8	Banandium Refinery Offices	-182,-204,232
+C	16	aa4f8bea	Second Concrete Tower	109,166,0
+C	15	799058e3	Umbrella-Straw Station	265,65,-50
+C	14	9f57616d	Beat Source Track	122,19,122
+C	15	8b5d4a46	Arrival Gate	270,68,340
+C	13	e24e4293	Glowboa Grotto	-48,252,-130
+C	11	70d6c253	Forgotten Pit Entry	165,4,85
+G	15	4c1b0ad4	Cat-Scratch Kitchen Getaway
+G	14	d729fc1f	Disco Getaway
+G	7	7975d48e	Bramblenest Bog Getaway
+G	4	1bc7f7ba	Big-Stretch Peak Getaway
+G	4	44fc7012	Banandium Refinery Terrace Getaway
+G	4	16cb07b3	Big-Stretch Base Getaway
+G	10	e5a2aafb	Forecaster Refuge Getaway
+G	15	4812fe1b	Station Getaway
+G	15	a158cdf3	Refinery Getaway
+G	4	004a8ea8	Banandium Refinery Offices Getaway
+G	6	e23f4247	Cold-Colt Crest Hill Getaway
+G	11	745f1a44	Trashtopia Getaway
+G	8	93c0efab	Clash Point Getaway
+G	3	1917a7fb	Trailhead Getaway
+G	17	2fc348ac	Fractone Fort Getaway
+G	17	35e79104	Climactic Cliff Getaway
+G	4	a2766dc3	Twin-Horn Smokestacks Getaway
+G	2	538f2e91	Container Getaway
+G	9	7df2bbc5	Skydive Isle Getaway
+G	4	a405413b	Foreman's Island Getaway
+G	7	9c243975	Bellhop Burb Getaway
+G	13	e89fa371	Crystal-Cobra Den Getaway
+G	2	d4fd3657	Reservoir Getaway
+G	7	6ae1de16	Mossplume Marsh Getaway
+G	9	5f0eb952	Fruitbowl Archipelago Getaway
+G	17	a5bb0be7	Fractone Cradle Getaway
+G	6	1027aab9	Hot-Hoof Heater Getaway
+G	6	46c7f25b	Coolstripe Cavern Pool Getaway
+G	6	af4d233d	Floating Chocolava Lake Getaway
+G	10	08c40432	Hot-Springs Getaway
+G	13	eb983716	Shade Clouds Getaway
+G	2	8bb195ba	Salvager's Landing Getaway
+G	5	5bdbc2d3	Split-Path Getaway
+G	17	170e1808	Kremling Kamp Getaway
+G	15	2ac0a296	Swings Getaway
+G	13	5ca7bf1a	Tail-End Getaway
+G	10	a6e29379	Summit Getaway
+G	6	4e8299a2	Cooling Tower Getaway
+G	13	9d0e06f4	Solar Control Tower Getaway
+G	6	b84dab29	Cold-Colt Crest Cave Getaway
+G	15	937ebd0e	Grater-Go-Round Getaway
+G	10	df4020e1	Lava Getaway
+G	2	7a3cefc8	Ape Cape Getaway
+G	13	902cfadb	Hiss Hiss Oasis Getaway
+G	7	0c0938d9	Rubbery Roost Getaway
+G	10	fdaf548c	Thundery Getaway
+G	2	70df6f67	Lakebed Getaway
+G	7	60d10a3b	Treetop Getaway
+G	10	d43a267e	Cliff-Edge Getaway
+G	15	7ecb79f4	Diner Getaway
+G	4	7c549723	Plateau Village Getaway
+G	6	3b46bdb6	Canter Creamery Getaway
+G	15	401e310e	Banana Burger Getaway
+G	4	480dd0b7	Longneck Plateau Getaway
+G	10	3b183879	Sauna Getaway
+G	1	fe8c8360	Baboomtown Getaway
+G	7	cb7116d0	Big Tree Getaway
+G	4	b22eec41	Smokestack Interior Getaway
+G	12	61a459f6	Top-Tier Getaway
+G	6	4395540d	Chocolava Lake Getaway
+G	4	1962a4ca	Smokestack Getaway
+G	16	bed01944	Go-No-Further Gate Getaway
+G	13	ea6b8ce5	Constrictor Corridor Getaway
+G	2	d190130f	Water Tank Getaway
+G	13	3e9abbfb	Elder's Back Getaway
+G	4	b637494a	Mechaneck Isle Getaway
+G	6	1719728b	Coolstripe Cavern Ledge Getaway
+G	6	2da35889	Crumbly Bridge Getaway
+G	7	0625c6d3	Broodbud Isle Getaway
+G	4	5f535c56	Tallfall Cliffs Getaway
+G	7	3b4c1716	Rockshade Getaway
+G	9	7c6ac8b5	Tropical Retreat Getaway
+G	13	5a06c1b8	Desert Outskirts Getaway
+G	7	3ad5de9d	Lower Marsh Getaway
+G	13	cea1e972	Glowboa Grotto Getaway
+G	10	55c5e6d7	Molten Mass Getaway
+G	15	b4ae33dc	Feral Wheel Getaway
+M	Title Theme
+M	DK Artist
+M	Ingot Isle
+M	Ingot Isle Cave-In
+M	Ingot Isle Cave-In Battle
+M	Lagoon Layer
+M	Lagoon Layer: Salvager's Landing
+M	Void Kong Confrontation
+M	Sinkhole
+M	Hilltop Layer
+M	Hilltop Layer: Fractone Village
+M	Canyon Layer
+M	Canyon Layer: Banandium Refinery
+M	Canyon Layer: Smokestack Depths
+M	The Divide
+M	The Divide: Freezer Path
+M	The Divide: Forest Path
+M	Freezer Layer: Cold-Colt Crest
+M	Freezer Layer: Chocolava Lake
+M	Freezer Layer: Canter Creamery
+M	Freezer Layer: Hot-Hoof Heater
+M	Forest Layer: Beaky Thicket
+M	Forest Layer: Eggshell Hotel
+M	Forest Layer: Mossplume Marsh
+M	Forest Layer: Eggshell Hotel Annex
+M	Forest Layer: Bramblenest Bog
+M	The Junction
+M	The Junction: Void Chase
+M	Resort Layer
+M	Tempest Layer: Forecaster Refuge
+M	Tempest Layer: Lava Lake
+M	Tempest Layer: Hot-Shower Cave
+M	Tempest Layer: Jumbo Spa
+M	Tempest Layer: Stormy Weather
+M	Landfill Layer: Forgotten Pit Entry
+M	Landfill Layer: Forgotten Pit
+M	Landfill Layer: Trashtopia
+M	Racing Layer: Rambi Rumble
+M	Radiance Layer: Darkness
+M	Radiance Layer: Elder Court
+M	Radiance Layer: Solar Control Tower
+M	Radiance Layer: Solar Control Tower On
+M	Radiance Layer: Serpent Sands
+M	Radiance Layer: Hiss Hiss Oasis
+M	Radiance Layer: Shade Clouds
+M	Radiance Layer: Crystal-Cobra Den
+M	Groove Layer: Jail Hall
+M	Groove Layer: Disco Hall
+M	Inside the Great Harmoneel
+M	Feast Layer: Mane Gate Market
+M	Feast Layer: Fried Pride Plaza
+M	Feast Layer: Grater-Go-Round
+M	Feast Layer: Kingly Swings
+M	Feast Layer: Ferocious Fryhouse
+M	Feast Layer: Royal Oil Cruise
+M	Feast Layer: Cat-Scratch Kitchen
+M	Feast Layer: Waste-Oil Container
+M	Forbidden Layer
+M	Planet Core: Kremling Kourtyard
+M	Planet Core: First Half
+M	Planet Core: First-Half Battle
+M	Planet Core: Mine-Cart Ride
+M	Planet Core: Fractone Cradle
+M	Planet Core: Second Half
+M	Planet Core: Climactic Cliff
+M	Planet Core: Heart of Gold
+M	Banandium Root Tower
+M	New Donk City
+M	Sinkhole Dive
+M	Sinkhole Dive: Forbidden Layer
+M	Sinkhole Dive: Planet Core
+M	Kong Bananza
+M	Kong Bananza (Instrumental)
+M	Zebra Bananza
+M	Zebra Bananza (Instrumental)
+M	Ostrich Bananza
+M	Ostrich Bananza (Instrumental)
+M	Elephant Bananza
+M	Elephant Bananza (Instrumental)
+M	Snake Bananza
+M	Snake Bananza (Instrumental)
+M	Peekabruiser Battle
+M	Grumpy Kong Battle
+M	Mad Mixer Battle
+M	Stompenclomper Battle
+M	Poppy Kong Battle
+M	Inflammonite Battle
+M	Abracajabya Battle
+M	Void Kong Battle #1
+M	Void Kong Battle #2
+M	Sinister Blusterwing Battle #1
+M	Sinister Blusterwing Battle #2
+M	Muckety-Muck Battle
+M	K. Rool, King of Rot Battle
+M	Getaway
+M	Closet
+M	Challenge Course #1
+M	Challenge Course #2
+M	Challenge Course #3
+M	Challenge Course #4
+M	Challenge Course #5
+M	2D Challenge Course #1
+M	2D Challenge Course #2
+M	2D Challenge Course #3
+M	2D Challenge Course #4
+M	Battle Challenge
+M	Battle Challenge Lobby
+M	Bonus Stage
+M	Breaking Through (Heart of Gold)
+M	Breaking Through (Heart of Gold): Karaoke
+M	DK Island (Daytime)
+M	DK Island (Sunset)
+M	Emerald Rush #1
+M	Emerald Rush #2
+M	Emerald Rush #3
+M	Emerald Rush #4
+M	Emerald Rush (Hurry Up!)
+M	Emerald Rush (Super Mario Version)

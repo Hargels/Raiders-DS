@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_banana_native">Alpine</string>
+    <string name="settings_to_install_the_update_allow">Para instalar la actualización, permite que Alpine instale apps («Instalar apps desconocidas») y vuelve.</string>
+    <string name="settings_adb_control_warning">Mientras esté activado, adb, y cualquier otra app de este teléfono, puede añadir juegos, iniciar Preparar e instalar o elegir un controlador de GPU a través del launcher de Alpine, sin preguntarte. Un controlador de GPU es código que se ejecuta dentro del juego. Actívalo solo mientras uses adb y desactívalo después.</string>
+    <string name="settings_banana_native_version">Alpine %1$s</string>
+    <string name="prepare_open_and_tap_play">Abre Alpine y toca Jugar.</string>
+    <string name="game_hold60_text">Desactivado: el juego baja a 30 fps cuando no puede mantener 60, como en la consola. Activado: el juego siempre ejecuta su modo de 60 fps y Alpine no retiene fotogramas, así que nunca baja a 30; la tasa de fotogramas es menos uniforme y el juego va algo más lento por debajo de 60. Solo con el límite de 60 fps</string>
+    <string name="settings_only_the_release_app_dev">Solo la app de versión final busca actualizaciones. Una app de pruebas busca cuando update.txt en su carpeta de archivos indica repo= o url=.</string>
+    <string-array name="arr_background">
+        <item>Montañas</item>
+        <item>Liso</item>
+        <item>Mi imagen</item>
+        <item>Ocarinas</item>
+        <item>Cordillera</item>
+        <item>Curvas de nivel</item>
+    </string-array>
+    <string-array name="arr_home_layout">
+        <item>Juego seleccionado en grande</item>
+        <item>Cuadrícula con nombres</item>
+        <item>Lista</item>
+    </string-array>
+</resources>

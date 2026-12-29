@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_banana_native">Alpine</string>
+    <string name="settings_to_install_the_update_allow">Um das Update zu installieren, erlaube Alpine, Apps zu installieren („Unbekannte Apps installieren“), und komm dann zurück.</string>
+    <string name="settings_adb_control_warning">Solange sie an ist, können adb und jede andere App auf diesem Handy über den Launcher von Alpine Spiele hinzufügen, „Vorbereiten“ starten und einen GPU-Treiber installieren oder auswählen, ohne dich zu fragen. Ein GPU-Treiber ist Code, der im Spiel läuft. Schalte sie nur ein, solange du adb nutzt, und danach wieder aus.</string>
+    <string name="settings_banana_native_version">Alpine %1$s</string>
+    <string name="prepare_open_and_tap_play">Öffne Alpine und tippe auf „Spielen“.</string>
+    <string name="game_hold60_text">Aus: Das Spiel fällt auf 30 fps, wenn es 60 nicht halten kann, wie auf der Konsole. An: Das Spiel läuft immer in seinem 60-fps-Modus und Alpine hält keine Bilder an, daher fällt es nie auf 30; die Bildrate ist ungleichmäßiger und das Spiel läuft unter 60 etwas langsamer. Nur mit dem 60-fps-Limit</string>
+    <string name="settings_only_the_release_app_dev">Nur die Release-App sucht nach Updates. Eine Test-App sucht, wenn update.txt in ihrem Dateiordner repo= oder url= nennt.</string>
+    <string-array name="arr_background">
+        <item>Berge</item>
+        <item>Einfarbig</item>
+        <item>Mein Bild</item>
+        <item>Okarinas</item>
+        <item>Alpenpanorama</item>
+        <item>Höhenlinien</item>
+    </string-array>
+    <string-array name="arr_home_layout">
+        <item>Ausgewähltes Spiel groß</item>
+        <item>Raster mit Namen</item>
+        <item>Liste</item>
+    </string-array>
+</resources>

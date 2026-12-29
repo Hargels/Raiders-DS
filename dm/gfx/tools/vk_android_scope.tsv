@@ -1,0 +1,12 @@
+# Scoped updates (vk_android_delta.py, android/SHADERS.md#scoped-updates): "<version>\t<older version>\t<scope>\t<why>". A phone with the older version's library
+# (or one these rows lead back to) keeps every shader out of the scope and translates the rest, checking a sample of the kept ones. "<version>\tfull\t\t<why>": a
+# change to every shader, declared. Every DMSH_VK_CHAIN needs a row here (test_android_shader_delta.py ScopedUpdate): a full update is never the default
+d686dbaeffaf	995aa4187f91	vs:gmem_map	build 475: the raw-load replay reads the flat window at one delta (vk_android_spv.py _replay_raw_loads: vertex shaders with the pool table only)
+a60e4993fbd3	d686dbaeffaf	vs:gmem_map	build 476: the replay reads the flat window by window when its addresses are not consecutive (_replay_raw_loads)
+57a776a00776	a60e4993fbd3	vs:gmem_map	build 484: the replay's fast copy of the body (_replay_raw_loads, replay_raw_loads' fast_reads; finish passes it)
+fbfa41d4b88e	57a776a00776	vs:gmem_map	build 485: a vertex shader that fails with the fast copy is built without it (vk_android_build.py fin)
+2def67a54a10	fbfa41d4b88e	vs:gmem_map	build 486: the fast copy takes OpExtInst's operands (vk_android_spv.py _id_slots)
+9c49ae2840f9	2def67a54a10	none	build 487: scoped updates themselves (vk_android_build.py scoped_manifest, vk_android_delta.py parse_scopes ... scoped_manifest, reuse_candidates skips the sample): how the build reuses entries, not what it makes of a shader
+8a0ee9e861b9	9c49ae2840f9	vs:gmem_map	build 488: the fast copy reads base-plus-offset addresses at a clamped 32-bit offset from the pool part's physical start, checked once a base (_replay_raw_loads)
+2cbf3d6d62f9	8a0ee9e861b9	vs:gmem_map	build 517: the fast copy runs each lookup's 13-step search only when the hints missed, in a uniform branch the preamble keeps (vk_android_spv.py _replay_raw_loads lookup, GMEM_FAST_SEARCH_BRANCH)
+e2c35c84ceb7	2cbf3d6d62f9	vs:gmem_map	build 520: the replay reads in no slot at the sink's zero half, with no select on their values (vk_android_spv.py _replay_raw_loads site, GMEM_SINK_ZERO)

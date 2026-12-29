@@ -1,0 +1,229 @@
+# ELDEN RING's companion: ways, people and things worth knowing, in this app's own words. A line's first letter: W a way to a place, P a person's story, H how something works, ! what cannot be undone;
+# then a title | one line | the land it begins in (EldenLands). Under it "- " a step, with after bars: at=<a place or a grace by the game's name>, has=<an item by the game's name: seen in the bag, the step is done>,
+# foe=<one of the companion's foes: beaten, the step is done>, map=<realm x z: a square of the world's grid, where the game has no name>
+W Past Stormveil without a fight | Around the castle into Liurnia | stormveil
+- From Stormhill, take the road to the castle but stop before the bridge where Margit waits. | at=Stormhill Shack
+- North of the gate a wooden bridge is broken. Slip past it along the cliff on Torrent and follow the ledge around the castle. | at=Castleward Tunnel
+- The ledge ends high above the lake: Liurnia lies open, castle or no castle. | at=Lake-Facing Cliffs
+W Into the Academy of Raya Lucaria | The gate in the lake is sealed | academy
+- Touch the seal at the south gate first: a note there marks the spot of a key on your map. | at=South Raya Lucaria Gate
+- West of the academy a dragon sleeps on a glintstone ledge. The Academy Glintstone Key hangs on a body right behind it. Sneak in on foot, grab it, leave. | has=Academy Glintstone Key | foe=liurnia.smarag
+- Go back to the gate and pass through the seal. | at=Main Academy Gate
+W Up to the Altus Plateau | Two ways: a lift, or a climb | altus
+- The lift wants both halves of a medallion. The left half is at the top of Fort Haight, in the east of Limgrave. | at=Fort Haight | has=Dectus Medallion (Left)
+- The right half is in Fort Faroth in Dragonbarrow, full of bats; run through to the chest. | at=Fort Faroth | has=Dectus Medallion (Right)
+- Stand on the Grand Lift of Dectus in the north of Liurnia and raise the medallion. | at=Grand Lift of Dectus
+- Without the medallion: follow the ravine north of Bellum up through the Ruin-Strewn Precipice. A magma wyrm waits at its end. | at=Ruin-Strewn Precipice | foe=liurnia.makar
+W Down to the Siofra River | A sky below the ground | siofra
+- In the east of Limgrave, in the Mistwood, a round stone building holds a lift. Ride it all the way down. | at=Siofra River Well
+- Light the eight pillars by the river to wake what sleeps in the Hallowhorn Grounds. | foe=siofra.ancestor
+W Into Nokron, the Eternal City | The way opens when a star falls | siofra
+- Beat Starscourge Radahn. The festival at Redmane Castle starts once you have reached Altus, or when Ranni's people send you there. | foe=caelid.radahn | at=Redmane Castle Plaza
+- A crater has torn open south of the Mistwood. Climb down along its edges. | map=M00 45.3 35.6
+- Nokron is below. Go on for the Ancestral Woods, the aqueduct, and Night's Sacred Ground. | at=Nokron, Eternal City
+W To Ainsel River Main, Nokstella and the Lake of Rot | Only Ranni's story leads here | ainsel
+- Follow Ranni's story until Renna's Rise opens, and take the gateway at its top. | at=Renna's Rise
+- Ainsel River Main leads to Nokstella, and Nokstella down to the Lake of Rot. | at=Nokstella, Eternal City
+- Cross the lake from one stone rise to the next; stepping on their plates lifts more of them. Bring something against rot. | at=Lake of Rot Shoreside
+- Behind the Grand Cloister lies a coffin to rest in. It carries you to Astel. | at=Grand Cloister | foe=ainsel.astel
+W To Deeproot Depths | Two ways to the roots | deeproot
+- Beat the Valiant Gargoyles in the Siofra Aqueduct and lie down in the coffin behind them. | foe=siofra.gargoyles
+- Or go through the capital's sewers: behind the omen Mohg, a wall at the altar hides the way down. | foe=leyndell.mohgomen
+W To the Volcano Manor | Three ways to Mt. Gelmir | volcano
+- Accept Rya's invitation: she waits by the lake in Liurnia and later at the top of the Grand Lift of Dectus, and brings you there. | at=Volcano Manor
+- Or climb: the west road over the plateau crosses rope bridges and ladders up to the manor. | at=Seethewater Terminus
+- Or let yourself be taken: deep under the academy, below the water wheel, an iron maiden kills you straight into the manor's prison. | at=Schoolhouse Classroom
+W Into Leyndell, Royal Capital | The gate asks for two Great Runes | leyndell
+- Win any two Great Runes. Godrick's and Rennala's are the nearest. | foe=academy.rennala
+- Cross the plateau to the Outer Wall, then follow the road around to the inner gate, where a Draconic Tree Sentinel stands guard. | at=Capital Rampart | foe=altus.draconic
+W Up to the Mountaintops of the Giants | The lift behind the throne | mountaintops
+- Beat Morgott in the capital. | foe=leyndell.morgott
+- Through the door that opens in the east of the capital, across the Forbidden Lands, to the Grand Lift of Rold. Melina gives you what it needs. | at=Forbidden Lands | has=Rold Medallion
+W To the Consecrated Snowfield and the Haligtree | A secret medallion in two halves | snowfield
+- The right half: in the Village of the Albinaurics, hit the lone pot on the hill by the bridge. It is an old man in hiding. | at=Village of the Albinaurics | has=Haligtree Secret Medallion (Right)
+- The left half: beat Commander Niall on the roof of Castle Sol. | foe=mountaintops.niall | has=Haligtree Secret Medallion (Left)
+- At the Grand Lift of Rold, choose to hoist the secret medallion instead of the plain one. | at=Grand Lift of Rold
+- In Ordina, Liturgical Town, enter the evergaol from the grace and light four flames on the rooftops. Unseen archers and assassins roam: a Sentry's Torch shows them. | at=Ordina, Liturgical Town
+- The seal in the town breaks and the gateway behind it leads to the Haligtree. | at=Haligtree Canopy
+W To Mohgwyn Palace | Two ways to the blood-red land | mohgwyn
+- White Mask Varré's story ends in a medal that takes you there early. | has=Pureblood Knight's Medal
+- Or find the bloodstained gateway in the far west of the Consecrated Snowfield. | map=M00 47.2 55.6
+W To the Moonlight Altar | The plateau in the southwest of Liurnia | liurnia
+- Only the end of Ranni's story takes you up: beyond Astel, at the end of the Lake of Rot. | foe=ainsel.astel | at=Moonlight Altar
+W Into the Land of Shadow | A withered arm in a cocoon | gravesite
+- Beat Starscourge Radahn. | foe=caelid.radahn
+- Beat Mohg, Lord of Blood, in Mohgwyn Palace. | foe=mohgwyn.mohg
+- Touch the arm that hangs from the cocoon in the Dynasty Mausoleum. Leda waits beside it. | at=Cocoon of the Empyrean
+W To the Abyssal Woods | The far side of the Shadow Keep's lake | abyss
+- In the flooded part of the Shadow Keep, climb down by the boats and walk through the waterfall. A wall in the cave behind it is not real; past it the way leads down to a river. | at=Recluses' River Upstream
+- Follow the river downstream to the Darklight Catacombs and go through to their very end. | at=Darklight Catacombs
+- No horse goes in the woods. What walks there with glowing eyes cannot be fought head on: hide in the grass, and dodge its grasp. | at=Abyssal Woods
+W To the Cerulean Coast and the Stone Coffin Fissure | Down to the south | cerulean
+- Below Castle Ensis, follow the Ellac River south through the caves and past the falls. | at=Ellac River Downstream
+- The coast is full of blue flowers. Go east along it to the fissure, and jump from coffin to coffin down to its bottom. | at=Stone Coffin Fissure
+W Up the Jagged Peak | To Bayle | jagged
+- Go through Dragon's Pit, in the southeast of the Gravesite Plain, and beat the one who guards its end. | at=Dragon's Pit
+- Visit the Grand Altar of Dragon Communion, then climb past the drakes to the top. | at=Grand Altar of Dragon Communion
+- The Dragon Communion Harpoon and what Igon gives you help a lot against Bayle. | foe=jagged.bayle
+P Ranni the Witch | The longest road, and an ending of its own | liurnia
+- Go through Caria Manor in the north of Liurnia and beat Loretta. | at=Caria Manor | foe=liurnia.loretta
+- In the rise in the middle of the Three Sisters, tell Ranni you will serve her. Speak to the three below, then to her again. | at=Ranni's Rise
+- Meet Blaidd in Siofra and hear Seluvis out. He sends you to Sellen, and she tells you the stars stand still. | at=Siofra River Bank
+- Beat Radahn and set the stars moving. | foe=caelid.radahn
+- In Nokron, behind the mimic and the giant skeletons, the chest in Night's Sacred Ground holds the Fingerslayer Blade. | at=Night's Sacred Ground | has=Fingerslayer Blade
+- Bring the blade to Ranni. She gives you an upside-down statue and is gone. | has=Carian Inverted Statue
+- Put the statue on its stand in the Carian Study Hall: the hall turns over. At its other end, on the tower, lies the Cursemark of Death. Keep it for Fia. | at=Carian Study Hall | has=Cursemark of Death
+- Renna's Rise is open. Take the gateway, and look by the coffin near the first grace in Ainsel River Main: a small doll lies there. | at=Ainsel River Main | has=Miniature Ranni
+- Rest at a grace down there and talk to the doll, again and again, until it answers. | at=Nokstella, Eternal City
+- Down the lift behind Nokstella, beat the shadow that waits in the doll's way. It leaves a key. | has=Discarded Palace Key
+- The key opens the chest beside Rennala in the academy's library. | at=Raya Lucaria Grand Library | has=Dark Moon Ring
+- Through the Lake of Rot, the Grand Cloister and the coffin, beat Astel. | foe=ainsel.astel
+- Up on the Moonlight Altar, go down below the Cathedral of Manus Celes and put the ring on Ranni's finger. | at=Cathedral of Manus Celes | has=Dark Moon Greatsword
+P White Mask Varré | The man at the first step | limgrave
+- Speak to him where you first step outside. | at=The First Step
+- After Godrick, hear the Two Fingers out at the Roundtable, then find Varré at the Rose Church in Liurnia. | at=Rose Church
+- Answer that the Fingers seemed off. He hands you bloody fingers. Invade three times, or go to Writheblood Ruins and beat the invader's sign there instead. | at=Writheblood Ruins
+- He gives you a cloth to dip in a maiden's blood. One lies in the Church of Inhibition, one in the chapel where you began. | at=Church of Inhibition | has=Lord of Blood's Favor
+- Take it back to him: the medal is yours, and with it the way to Mohgwyn. | has=Pureblood Knight's Medal
+P Millicent | A needle of gold against the rot | caelid
+- Hear Sage Gowry out in his shack outside Sellia. | at=Gowry's Shack
+- Beat Commander O'Neil in the middle of the Swamp of Aeonia. He leaves a broken needle. | foe=caelid.oneil | has=Unalloyed Gold Needle
+- Let Gowry mend it: give it to him, rest, come back. Then bring it to Millicent in the church above Sellia. | at=Church of the Plague
+- Rest, talk to her again, then once more at Gowry's shack.
+- In the Shaded Castle on the plateau, find the Valkyrie's Prosthesis and give it to her on the hill nearby. | at=The Shaded Castle | has=Valkyrie's Prosthesis
+- She waits by the windmills in the north once the Godskin Apostle there is beaten. | at=Windmill Heights
+- She waits again in the snow. | at=Ancient Snow Valley Ruins
+- In Elphael, below the Prayer Room, beat the tree spirit in the rotten pond and rest. Of the two signs there, the golden one stands by her. | at=Prayer Room
+- Speak to her once more, and rest. The needle she leaves can be given back where Malenia bloomed. | foe=haligtree.malenia
+P Fia, the Deathbed Companion | The hug at the Roundtable | deeproot
+- Let her hold you at the Roundtable, and ask to talk in private. She has a dagger whose owner she seeks. | at=Table of Lost Grace | has=Weathered Dagger
+- Give the dagger to D. Rest, and look into the room behind the smith.
+- Find her again in Deeproot Depths, behind her champions. | foe=deeproot.champions
+- Give her the Cursemark of Death from the tower in Liurnia (Ranni's story leads there). | has=Cursemark of Death
+- Let her hold you once more, rest, and touch her while she sleeps: a dragon waits in the dream. | foe=deeproot.fortissax
+- Fia leaves a rune that makes an ending of its own. | has=Mending Rune of the Death-Prince
+P Iron Fist Alexander | A jar in a hole | limgrave
+- He is stuck in the ground in the north of Stormhill. Hit him from behind with something heavy. | at=Saintsbridge
+- Greet him in Gael Tunnel, by the locked door. | at=Gael Tunnel
+- He joins the festival against Radahn. Afterwards he collects the fallen on the dunes. | foe=caelid.radahn
+- Stuck again, in the south of Liurnia near the hall on the cliff: throw oil at him first, then hit. | at=Carian Study Hall
+- He bathes in the lava below Mt. Gelmir, near Fort Laiedd. | at=Fort Laiedd
+- He can stand by you against the Fire Giant. | foe=mountaintops.firegiant
+- In Farum Azula, by the Dragon Temple, he asks for a last fight. What he leaves is worth it; his innards go to the small jar in Jarburg. | at=Dragon Temple Lift | has=Shard of Alexander
+P Nepheli Loux, Kenneth Haight and Stormveil | Who should rule Limgrave | stormveil
+- Speak to Nepheli in the small room before Godrick. She can stand by you against him. | at=Secluded Cell | foe=stormveil.godrick
+- Free Fort Haight for Kenneth, who calls from the ruins on the road to the Mistwood. | at=Fort Haight
+- Speak to her at the Roundtable, then in the Village of the Albinaurics, then downstairs at the Roundtable. | at=Village of the Albinaurics
+- Seluvis gives you a potion meant for her. Do not give it to her; Gideon will take it off your hands. | has=Seluvis's Potion
+- A stormhawk's ashes lie in the chapel where you began, reached by a gateway at the Four Belfries. Give them to her. | at=The Four Belfries | has=The Stormhawk King
+- After Morgott, both stand in Godrick's throne room, and each has something for you. | foe=leyndell.morgott
+P Rya and the Volcano Manor | An invitation | volcano
+- By the lake in Liurnia, promise Rya to get her necklace back. Big Boggart in the shack to the north has it. | at=Boilprawn Shack | has=Rya's Necklace
+- She gives you an invitation and waits at the top of the Grand Lift of Dectus. | has=Volcano Manor Invitation
+- Join Tanith. Letters in the side room send you after other Tarnished; each brings a reward. | has=Letter from Volcano Manor
+- Behind a false wall in the manor's rooms lies the old prison town. Show Rya what you find in the temple there. | at=Temple of Eiglay | has=Serpent's Amnion
+- Do all the letters before you beat Rykard: afterwards the manor empties. | foe=volcano.rykard
+P Sorceress Sellen | A teacher in a cellar | limgrave
+- Beat the Mad Pumpkin Head in the cellar of the Waypoint Ruins and go through the door behind him. She teaches sorceries. | at=Waypoint Ruins Cellar
+- Find Azur, turned to stone, above Hermit Village. | at=Primeval Sorcerer Azur | has=Comet Azur
+- With the key she gives you, find Lusat behind the seal in the Sellia Hideaway. | at=Sellia Hideaway | has=Stars of Ruin
+- After Radahn, follow Jerren's word to the Witchbane Ruins and take what she gives you. | at=Witchbane Ruins | has=Sellen's Primal Glintstone
+- Behind a false floor near Seluvis's Rise lies a body that fits her. | at=Seluvis's Rise
+- At the academy's library choose a side: hers, or Jerren's. | at=Raya Lucaria Grand Library
+P Boc the Seamster | A voice from a bush | limgrave
+- Hit the small tree that calls for help, east of the lake in Limgrave. | at=Agheel Lake North
+- Meet him in the Coastal Cave, beat the chiefs there, and give him his needle. | at=Coastal Cave | has=Sewing Needle
+- He waits at the cliffs over Liurnia, and from then on at graces, and alters your clothes. | at=Lake-Facing Cliffs
+- Find him the golden needle, and later a voice that says "You're beautiful". Do not send him to Rennala. | has=Gold Sewing Needle
+P Irina, Edgar and Hyetta | A letter to the castle | weeping
+- Take blind Irina's letter from the road in the Weeping Peninsula to her father. | at=Bridge of Sacrifice | has=Irina's Letter
+- He stands on the walls of Castle Morne. Beat what holds the castle, and tell him. | at=Castle Morne Rampart | foe=weeping.leonine
+- Later, Hyetta sits by the road into Liurnia. She asks for Shabriri Grapes: one lies near the Purified Ruins, one falls from Edgar at the Revenger's Shack. | at=Revenger's Shack | has=Shabriri Grape
+- Her way goes on north, and ends below the capital, at the door of the three fingers. | at=Bellum Church
+P Brother Corhyn and Goldmask | A perfect order | altus
+- After you reach the plateau, speak to Corhyn at the Roundtable. He leaves to look for a scholar. | at=Table of Lost Grace
+- The scholar stands on a broken bridge in the north of the plateau. Tell Corhyn. | map=M00 40.0 53.6
+- Both move on into the capital, near the colosseum. In front of the great statue cast Law of Regression; tell Goldmask what it shows. | at=East Capital Rampart | has=Law of Regression
+- Look for them in the snow, and once more in the capital after it has turned to ash. | at=Stargazers' Ruins
+- Goldmask leaves a rune that makes an ending of its own. | has=Mending Rune of Perfect Order
+P The Dung Eater | A key you may not want | leyndell
+- Once a Seedbed Curse is in your bag, he talks in the Roundtable's back room and gives you a key. | has=Sewer-Gaol Key
+- His body sits in a cell in the capital's sewers. Set it free, then meet him in the moat outside the walls. | at=Underground Roadside
+- Bring five Seedbed Curses to his body. The rune makes an ending of its own. | has=Mending Rune of the Fell Curse
+P Gurranq, Beast Clergyman | Hungry for deathroot | caelid
+- A gateway hidden behind the Third Church of Marika takes you to the Bestial Sanctum; or ride north through Dragonbarrow. | at=Bestial Sanctum
+- Deathroot lies where Tibia Mariners and the dead in catacombs rest. Bring him nine; he pays for every one. | has=Deathroot
+- After a few he loses himself. Fight until he comes to, and go on feeding him.
+P Latenna the Albinauric | A wolf's grave | liurnia
+- Find Albus, the pot on the hill in the Village of the Albinaurics. | has=Haligtree Secret Medallion (Right)
+- Go through the Lakeside Crystal Cave to the shack behind it, and tell Latenna. She comes along as a spirit. | at=Slumbering Wolf's Shack | has=Latenna the Albinauric
+- In the Consecrated Snowfield, call her in front of the great woman in the ruined church. | at=Apostate Derelict
+P Roderika | The girl in the red hood | limgrave
+- Speak to her in the Stormhill Shack until she gives you her jellyfish. | at=Stormhill Shack
+- In Stormveil, among the grafted bodies, lies a memento for her. She moves on to the Roundtable. | has=Chrysalids' Memento
+- Talk to her and to the smith by turns, and she learns to strengthen your spirits. | at=Table of Lost Grace
+P Bloody Finger Hunter Yura | A man under a ledge | limgrave
+- He sits under a rock by the lake in Limgrave and warns you of the dragon. | at=Seaside Ruins
+- Help him against an invader on the river north of the lake. | at=Murkwater Coast
+- He leaves his sign on the bridge of the academy. | at=Main Academy Gate
+- Find him at the Second Church of Marika on the plateau. | at=Second Church of Marika
+P Thiollier and St. Trina | A sweet poison | cerulean
+- Speak to Thiollier at the cross by the pillar path. Buy and use his concoction. | at=Pillar Path Cross
+- Beat the Putrescent Knight at the bottom of the Stone Coffin Fissure. | foe=cerulean.putrescent
+- In the garden behind, drink St. Trina's nectar. It kills you. Drink again until she speaks. | at=Garden of Deep Purple
+- Tell Thiollier what she said, more than once. He can stand by you at the end.
+P Count Ymir | Three bells | fingers
+- Speak to him in the cathedral and take his map. | at=Cathedral of Manus Metyr | has=Ruins Map
+- Blow the hanging bell in the Finger Ruins of Rhia, on the southern coast. | at=Finger Ruins of Rhia
+- Blow the one in the Finger Ruins of Dheo, behind the Shadow Keep. | at=Finger Ruins of Dheo
+- When his chair is empty, search it. Below, the third bell calls the mother. | foe=fingers.metyr
+P Igon | A cry for vengeance | jagged
+- Find him lying by the path up the Jagged Peak, after you have spoken to the Dragon Communion Priestess. | at=Foot of the Jagged Peak
+- Beat the drakes on the way. He gives you his finger, to call him against Bayle. | has=Igon's Furled Finger | foe=jagged.bayle
+P Leda and Miquella's followers | They change when the charm breaks | gravesite
+- Speak to all of them at the crosses in the Gravesite Plain before you go near the Shadow Keep: Leda, Hornsent, Freyja, Ansbach, Moore. | at=Three-Path Cross
+- Read the crosses, and tell Ansbach and Freyja what you find; he waits in the storehouse. | at=Main Gate Cross
+- Near the Shadow Keep the charm breaks. Speak to everyone once more; Leda asks whom to turn on. | at=Highroad Cross
+- They meet you, for or against, at the end of Enir-Ilim. | foe=enirilim.consort
+H First things to get | Before you go anywhere | limgrave
+- Buy the Crafting Kit from Kalé, the merchant in the church. | at=Church of Elleh | has=Crafting Kit
+- Rest at graces in the open: Melina comes, and with her your horse. | at=Gatefront | has=Spectral Steed Whistle
+- Go back to the church at night. A witch there gives you the bell that calls spirits. | at=Church of Elleh | has=Spirit Calling Bell
+- The cellar under the Gatefront Ruins has the knife that changes ashes of war. | at=Gatefront Ruins | has=Whetstone Knife
+- The basin in the Third Church of Marika holds the flask you mix yourself. | at=Third Church of Marika | has=Flask of Wondrous Physick
+- Pillars with a sign on them hold map fragments; the unpainted map shows them as small pillars. | has=Map: Limgrave, West
+H Strengthen a weapon | Stones, and where to go | limgrave
+- At the anvil in the church you can go to +3. | at=Church of Elleh
+- The smith at the Roundtable does the rest. | at=Table of Lost Grace
+- Tunnels marked on the map are full of stones. Bell bearings found at their ends make the Twin Maidens at the Roundtable sell them. | at=Limgrave Tunnels
+- Ordinary weapons go to +25 and can change their make; special ones take somber stones and go to +10. Strengthen on this screen tells you what is next.
+H More flasks, stronger flasks | Seeds and tears | limgrave
+- Golden Seeds lie under small glowing trees by the roads. Each few are one more use.
+- Sacred Tears lie in churches, in the basin below the statue. | at=Church of Pilgrimage
+H Learn everything anew | Rennala, after the fight | academy
+- Beat Rennala, and talk to her. | foe=academy.rennala
+- Every rebirth takes a Larval Tear. | has=Larval Tear
+H Great Runes | Holding one is not enough | stormveil
+- Take the Great Rune up its Divine Tower to wake it. Godrick's is behind Stormveil, over the long bridge. | at=Divine Tower of Limgrave
+- Choose it at a grace, and use a Rune Arc: it works until you die. | has=Rune Arc
+H Two of every remembrance | The walking mausoleums | liurnia
+- Break the skulls on their feet until they sit down. Inside, a remembrance can be doubled, once each. Those with a bell below take every kind.
+- Change remembrances for weapons and spells with Enia at the Roundtable. | at=Table of Lost Grace
+H Talisman pouches | Three more slots | stormveil
+- Beat Margit. | foe=stormveil.margit
+- Hold two Great Runes and speak to Enia. | at=Table of Lost Grace
+- Beat the golden shade of Godfrey in the capital. | foe=leyndell.shade
+H Stronger in the Land of Shadow | Levels count for little there | gravesite
+- Scadutree Fragments glow by the crosses of Miquella and in the hands of pot-bearing shades. Spend them at a grace. | has=Scadutree Fragment
+- Revered Spirit Ashes do the same for your horse and spirits. | has=Revered Spirit Ash
+! Lighting the great forge | The capital turns to ash later | mountaintops
+- Going from the forge to Farum Azula is safe to come back from. But beating Maliketh there burns the capital: what lies in it, and some people's stories, are gone. | foe=farum.maliketh
+- Before that: Leyndell's chests, Goldmask and Corhyn, the Dung Eater, and the bolt of Gransax above the avenue. | has=Bolt of Gransax
+! The three fingers below the capital | They ask for everything | leyndell
+- Opening their door ties you to one ending. Melina leaves. Only a needle from Millicent's story, used in Placidusax's arena, undoes it. | has=Miquella's Needle
+! Rykard | The Volcano Manor empties | volcano
+- Finish the manor's letters, Rya's and Patches' story first. | foe=volcano.rykard
+! The Shadow Keep | A charm breaks | scadu
+- Coming near it, or some crosses further on, changes everyone who follows Miquella. Speak to them before. | at=Highroad Cross
+! Burning the sealing tree | In the Land of Shadow | rauh
+- After Romina, the tree behind the church can be burnt. Do Ansbach's, Freyja's and Thiollier's stories first. | foe=rauh.romina

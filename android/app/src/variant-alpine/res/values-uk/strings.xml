@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_banana_native">Alpine</string>
+    <string name="settings_to_install_the_update_allow">Щоб встановити оновлення, дозвольте Alpine встановлювати додатки («Встановлення невідомих додатків»), а потім поверніться.</string>
+    <string name="settings_adb_control_warning">Поки цей параметр увімкнено, adb і будь-який інший додаток на цьому телефоні можуть додавати ігри, запускати підготовку та встановлювати чи обирати драйвер GPU через лаунчер Alpine без вашого підтвердження. Драйвер GPU — це код, що виконується всередині гри. Вмикайте цю опцію лише на час роботи з adb, а потім вимикайте знову.</string>
+    <string name="settings_banana_native_version">Alpine %1$s</string>
+    <string name="prepare_open_and_tap_play">Відкрийте Alpine та натисніть «Грати».</string>
+    <string name="game_hold60_text">Вимкнено: гра знижує частоту до 30 fps, коли не може втримати 60, як на консолі. Увімкнено: гра завжди працює в режимі 60 fps, а Alpine не затримує кадри, тому частота ніколи не падає до 30; плавність менш рівномірна, а гра трохи сповільнюється, коли FPS нижчий за 60. Працює лише з обмеженням 60 fps</string>
+    <string name="settings_only_the_release_app_dev">Лише релізна версія додатка перевіряє оновлення. Тестова збірка перевіряє їх, якщо у файлі update.txt у її папці files вказано repo= або url=.</string>
+    <string-array name="arr_background">
+        <item>Гори</item>
+        <item>Однотонний</item>
+        <item>Моє зображення</item>
+        <item>Окарини</item>
+        <item>Гірський хребет</item>
+        <item>Горизонталі</item>
+    </string-array>
+    <string-array name="arr_home_layout">
+        <item>Вибрана гра великою</item>
+        <item>Сітка з назвами</item>
+        <item>Список</item>
+    </string-array>
+</resources>

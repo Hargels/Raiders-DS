@@ -1,0 +1,63 @@
+# ELDEN RING Tarnished Edition (Switch 2, base v0, display version 1.0.1).
+# FromSoftware's engine, Nintendo SDK 19.3.9 (Ounce), NVN2, Havok, Wwise, Bink 2 and Oodle. From Banana Native adb327d3 (mircowuffwuff, GPL), after upstream nxnative's profile; what Alpine adds
+# comes from Elden Native (0xm3trix, MIT) where it says so. Not run in Alpine yet (README.md).
+
+# ---- Identity ----
+title_id	0400F5802371E000
+program_id	0400F5802371E000
+
+# ---- App ----
+name	ELDEN RING Tarnished Edition
+ipa	EldenRingTarnishedEdition.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+# (the same code; a .nup of the 1.0.1 release names it 131072)
+build	v0	1.0.1	main=ae47a0f46afa8322153bc8541855a908	sdk=dac74593b6e47b63a30113fdb936cea9
+build	v131072	1.0.1	main=ae47a0f46afa8322153bc8541855a908	sdk=dac74593b6e47b63a30113fdb936cea9
+package	v0
+shader_versions	v0 v131072
+
+# ---- Files ----
+# not loaded, main takes nothing from them the host does not supply: subsdk0 (DLSS/NGX), subsdk1 (CUDA)
+modules	main sdk
+romfs_marker	shader/shaderbdle.shaderbdlebnd.dcx
+zip_store	.dcx:.pck:.bk2:.metallib
+
+# ---- Memory ----
+# The sdk is built for the Switch 2 (spec: Ounce): its 9 GB pool. main sets an 8.81 GB heap (nninitStartup) with no virtual address memory.
+mem_reserve	0x270000000
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0x240000000
+# the loaded modules are larger than the 64 MB reported by default, and the game opens a heap of all the rest: refused without this (Elden Native's value)
+mem_used	0x5600000
+# The NPDM declares no system resource and allows cores 0 through 5 (its thread capability word 0x050073b7).
+sys_resource	0x0
+core_mask	0x3f
+
+# ---- Shader split ----
+shader_groups	/shader/=shader
+shader_note	ELDEN RING Tarnished Edition shaders
+
+# ---- Graphics ----
+# the game calls nvnDeviceSetDepthMode with near = 0
+depth_mode	zero
+# its allocator sorts textures into pools by their storage class (docs/reference/nvn-objects.md)
+storage_classes	on
+# 1920x1080, 1600x900 and 1280x720 through the default framebuffer size in main's data (dm/host/android/eld_host.c), no window getter
+window_host	on
+# CSFlipper hardcodes a 40 fps spin-wait cap (30 fps handheld) while stepping by real elapsed time (Game.IsVFRMode = 1)
+fps_target	60
+# handheld renders at 1536x864 (0.8 * 1920x1080) into a 1536x864 method-0 DLSS network and clamps SetInputSubrectangleSize to [lo, hi] without resizing the G-buffer; without upper_div=1, hi collapses to 768x432 and crops to the top-left quarter
+dlss_input_range	2 1
+# Coarser fragment shading on lighting, translucency and post-processing passes (vka_draw.c vrs_pass; Lighter shading, DM_VK_VRS_COARSE, off by default).
+# Measured on AYN Odin 3 (Adreno 830) in open Limgrave: Turnip Gen8 V39 saves ~1.0 ms GPU docked (26.8-27.9 -> 26.0-26.2 ms) and ~3.6 ms GPU handheld (29.8 -> 26.2 ms rain; 25.0 -> 21.4 ms clear, 40.0 fps); Qualcomm Stock saves ~1.1 ms GPU docked (29.7 -> 28.6 ms).
+vrs_passes	c0:122 c1:122 d:129,c0:122 c1:122,c0:97 c1:76 d:129,c0:37 d:129,c0:37,c0:122
+option	DM_VK_VRS_AUTO	Boost	Shades lighting, ambient occlusion, translucency and post-processing passes at 2x2 only when the GPU is busy, keeping geometry, shadows and menus sharp	live
+option	DM_VK_VRS_COARSE	Lighter shading	Lighting, ambient occlusion, translucency and post-processing passes always shaded once per 2x2 pixels	live
+option	DM_ER_PERF	Performance graphics	Keeps textures, lighting, effects, shaders and volumetrics at medium while lowering shadows, ambient occlusion and water and turning off blur and depth of field	restart
+option	DM_ER_LIGHT	Lighter graphics	The game's own quality settings at their lowest, textures as they are: shorter shadows, simpler lighting, water and grass. The fastest	restart
+option	DM_ER_BALANCED	Balanced graphics	The game's own quality settings in the middle: a little lighter than how it starts	restart
+option	DM_ER_SCENE_75	World at 75 %	The 3D world drawn at three quarters of the picture's size and scaled up, menus stay sharp. Without it the game changes the size by itself	restart
+option	DM_ER_SCENE_100	World at full size	The 3D world always at the full size of the picture: sharpest and slowest	restart

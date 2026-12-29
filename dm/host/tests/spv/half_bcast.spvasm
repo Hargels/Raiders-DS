@@ -1,0 +1,53 @@
+; The translator's reduction over the lanes of the invocation's own 32-lane half (vk_android_spv.py's warp reductions on a 64-lane subgroup): the lane id masked
+; with ~31, shuffles of (lane & ~31), (lane & ~31) | 1 and (lane & ~31) + 2, and one of a lane not in the half (lane ^ 1, left as it is). For vka_spv_half_bcast
+; (t_android_spvpatch)
+               OpCapability Shader
+               OpCapability GroupNonUniform
+               OpCapability GroupNonUniformShuffle
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %lane
+               OpExecutionMode %main LocalSize 64 1 1
+               OpDecorate %lane BuiltIn SubgroupLocalInvocationId
+               OpDecorate %rta ArrayStride 4
+               OpMemberDecorate %blk 0 Offset 0
+               OpDecorate %blk BufferBlock
+               OpDecorate %res DescriptorSet 0
+               OpDecorate %res Binding 0
+       %void = OpTypeVoid
+       %uint = OpTypeInt 32 0
+        %int = OpTypeInt 32 1
+      %float = OpTypeFloat 32
+        %rta = OpTypeRuntimeArray %uint
+        %blk = OpTypeStruct %rta
+      %p_blk = OpTypePointer Uniform %blk
+      %p_u32 = OpTypePointer Uniform %uint
+      %p_in  = OpTypePointer Input %uint
+      %fvoid = OpTypeFunction %void
+         %i0 = OpConstant %int 0
+         %u1 = OpConstant %uint 1
+         %u2 = OpConstant %uint 2
+         %u3 = OpConstant %uint 3
+     %unot31 = OpConstant %uint 4294967264
+        %res = OpVariable %p_blk Uniform
+       %lane = OpVariable %p_in Input
+       %main = OpFunction %void None %fvoid
+         %m0 = OpLabel
+          %l = OpLoad %uint %lane
+         %ra = OpAccessChain %p_u32 %res %i0 %l
+          %x = OpLoad %uint %ra
+         %xf = OpBitcast %float %x
+       %base = OpBitwiseAnd %uint %l %unot31
+         %s0 = OpGroupNonUniformShuffle %uint %u3 %x %base
+         %k1 = OpBitwiseOr %uint %base %u1
+         %s1 = OpGroupNonUniformShuffle %uint %u3 %x %k1
+         %k2 = OpIAdd %uint %base %u2
+         %s2 = OpGroupNonUniformShuffle %float %u3 %xf %k2
+        %s2u = OpBitcast %uint %s2
+         %kx = OpBitwiseXor %uint %l %u1
+         %s3 = OpGroupNonUniformShuffle %uint %u3 %x %kx
+         %m1 = OpIAdd %uint %s0 %s1
+         %m2 = OpIAdd %uint %m1 %s2u
+         %m3 = OpIAdd %uint %m2 %s3
+               OpStore %ra %m3
+               OpReturn
+               OpFunctionEnd

@@ -1,0 +1,977 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Pipeline recipes (vka_pso.c pw_build_recipes): pipelines met in play on an AYN Thor Max, made with dm/tools/vk_prewarm.py recipes. Shader library keys and Vulkan state, no code.
+# 888 records, the most useful first. Columns: state (named vka_gkey fields); draw: state, vertex, pixel, geometry; compute: shader.
+# The compute records: MIT, Copyright (c) 2026 seedds: nxnative's pipeline manifest for this game (github.com/seedds/nxnative, dm/games/04007EF01F8AE000/pso_manifest.tsv.gz, bab514f1), as
+# Banana Native lists them (0dca6da4, vk_prewarm_compute.tsv).
+build	v131072	main=db93b0125f4850601d61c3edde012f8e	subsdk2=7d73f8e808341683306a4425a4989ed5	sdk=5b1602f3a2965f44ab13124cadbdf148
+state	1	cfmt0=122	cfmt1=83	dfmt=126	ncolor=2	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=1	att0.srca=1	att0.dsta=7	att0.mask=15
+draw	1	cd278d9a18a4ca20	f09479ec9b848ab1
+draw	1	fd4fc924c3469045	304a1ce40850136a
+draw	1	9d367cf290458789	643d08c86e8ad5ee
+draw	1	76cbe938e3c9b1cc	d3151bad69ae61a8
+state	2	cfmt0=97	cfmt1=97	dfmt=126	ncolor=4	samples=1	topo=3	vin_u=16	tex_u4=524288	att0.mask=15	att1.mask=15	cfmt2=37	cfmt3=83	att2.mask=15	att3.mask=3
+draw	2	07c0dfecfb63c678	5a58439ca7b47135
+state	3	cfmt0=43	cfmt1=37	dfmt=126	ncolor=5	samples=1	topo=3	att0.mask=15	att1.mask=15	cfmt2=37	cfmt3=122	cfmt4=83	att2.mask=15	att3.mask=7	att4.mask=3
+draw	3	9953747347150089	250f356e99812361
+draw	1	514f43804cec7e99	6e0d0aa25159339d
+draw	1	83d63ada14ce37ca	81185d3a29bd2207
+state	4	cfmt0=122	cfmt1=83	dfmt=126	ncolor=2	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=7	att0.srca=1	att0.dsta=7	att0.mask=15
+draw	4	70b7a5a732c60bf7	bf87e46745bde124
+draw	4	2ab5b3aba8568a6d	449f487f8ebe6f2d
+state	5	cfmt0=43	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=1	att0.dsta=7	att0.mask=7
+draw	5	f4105c68d5886299	61a84e023a517463
+draw	5	2a0398828092f0d7	6fcd346060bb0663
+state	6	cfmt0=37	ncolor=1	samples=1	topo=3	att0.mask=15
+draw	6	20106d403bd078b0	dd9e9dee0067526c
+draw	5	6450bb0c51e6c54f	d972f4b5fc010ef2
+state	7	cfmt0=122	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=1	att0.dsta=7	att0.mask=7
+draw	7	6eea21072a74a33a	852804e1586c45ac
+draw	5	8b7d542e1713de75	6fcd346060bb0663
+draw	5	6eea21072a74a33a	852804e1586c45ac
+state	8	cfmt0=43	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=7	att0.dsta=7	att0.mask=15
+draw	8	aead0fdb5e95f373	a2fa1ca493b65901
+draw	5	5fff97ed69320074	a2fa1ca493b65901
+draw	5	cd92dc2465cbd24e	a2fa1ca493b65901
+draw	5	31133a9cccc88d40	a2fa1ca493b65901
+draw	5	463797c65e6c807e	a2fa1ca493b65901
+draw	5	707189d098dd12a1	a2fa1ca493b65901
+draw	5	596c4ad53d8066aa	37239e68ce7aa41e
+draw	5	8753424f9990546b	37239e68ce7aa41e
+draw	5	0eccde6744068c21	e4c48ca5c5c1e722
+draw	5	c5dee31f859ada09	37239e68ce7aa41e
+draw	5	846885f24615f364	a2fa1ca493b65901
+draw	5	1ad55bbbd215dc46	a2fa1ca493b65901
+draw	5	2b567792a0b096ed	e4c48ca5c5c1e722
+draw	5	5b142cf49763d57f	a2fa1ca493b65901
+state	9	cfmt0=43	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=1	att0.dsta=1	att0.mask=15
+draw	9	a7883d6850b671b1	bf0c35230e9f4ac4
+draw	4	962509212844c102	3bf2f239d12ee1e8
+draw	4	ae220bbae6958f4c	60b5fe64d57478ae
+draw	1	5a61a8f71600eebe	f4b8f0f943c8849f
+draw	1	321390718689a9f6	f4b8f0f943c8849f
+draw	4	98161841bccf96aa	60b5fe64d57478ae
+state	10	cfmt0=122	cfmt1=83	dfmt=126	ncolor=2	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=1	att0.op=2	att0.srca=6	att0.dsta=1	att0.opa=2	att0.mask=15
+draw	10	ba347e1427acee96	ce66cc59b6e51a20
+draw	4	e9ec56963ff32960	f68910f0a10afba3
+draw	1	1746d5ba895f987e	6530d538c812627f
+draw	1	f52af468d0f55328	f4b8f0f943c8849f
+draw	4	32826024d1147f09	ce66cc59b6e51a20
+draw	1	09a266fec5b292b0	ce66cc59b6e51a20
+draw	4	f7a35e0a186de47b	f9d17d7ab71fa745
+draw	10	40001f7f7efc2466	fe38963eddb62ee7
+draw	4	9d8e46559a2db061	4905b38d2ee4a546
+draw	4	33b43d146def7dc5	b1e807db02c828ac
+draw	4	df2b96cc5dfa0fc9	879bd875e062c18b
+draw	10	7d14d30d3c3d56f2	73162427c68c4f28
+draw	10	1a4c3113a64af377	405187531fa6ae82
+draw	1	2d06ed54475f09a8	72b05b01778d2b83
+draw	10	eeee3731fb1a2a4e	fe38963eddb62ee7
+draw	4	f449dc3e2790b1bf	66563ee562640690
+draw	4	160d4f80c2715b34	d7537fb28a1d021a
+draw	10	6b339fa5423d0306	0089ae8b6835a7e9
+draw	1	7cf33fe7fed7dadc	0089ae8b6835a7e9
+draw	1	f3e62a053e89b4e8	d6c1238a03c865e6
+draw	4	41bd99bb65a02b11	d7537fb28a1d021a
+state	11	dfmt=126	samples=1	topo=3
+draw	11	bbf998e20ebd1701	554423475bf0f19f
+draw	3	dde80d283e4dab66	0ef98a378afaff31
+draw	11	8a16f1328c9fec9c	1376c93bf97b0f6a
+state	12	dfmt=126	samples=1	topo=3	depth_clamp=1
+draw	12	fc7d5a867c651f42	fa66a5455853585e
+draw	12	5bccef7dfd35e4fa	f8c0d52d6ddea247
+draw	8	30efd097874aed9d	d0350302e3735294
+draw	8	f586fa7658fb9a36	fb45dc5c4497649c
+draw	4	8b7a703e4afac845	96376303b10e208a
+draw	9	a2e2b3c0f75e9ab5	2b0e70eb019fc5f4
+state	13	cfmt0=43	ncolor=1	samples=1	topo=3	att0.en=1	att0.dst=2	att0.dsta=3	att0.mask=15
+draw	13	20106d403bd078b0	8ce6cbfeca953364
+draw	9	20106d403bd078b0	9679185ab778b1de
+draw	4	68cabf5faf9cef94	e7b1b2f6464402bc
+draw	4	7c46e8801a519da4	e7b1b2f6464402bc
+draw	1	2dc69799d63f5d0e	1840debd72700fd6
+draw	4	4e82d88d50914380	2dde39cc92dab4be
+draw	4	913386fa0ebdcacd	01cf0131b6a0408f
+draw	4	d1289df115ac370a	58318dc110e8da86
+draw	4	62f8cb558076bac8	a15f2bc3f89be96e
+draw	4	e9a51e0c01e24de1	b484b1c4382423f4
+draw	1	9727a0714d1ab710	5df0bd274dd61921
+draw	4	3cb35e39dfc9aced	a15f2bc3f89be96e
+draw	4	56a6960981e501fe	5f82fe22bec7b6c0
+draw	10	8a5e4f0a9e0fb325	21fd18363414c3ca
+state	14	cfmt0=122	cfmt1=83	dfmt=126	ncolor=2	samples=1	topo=3	att0.mask=15
+draw	14	8a5e4f0a9e0fb325	2545973bce3e8d13
+draw	1	0ca6c1150757dca6	40ce70c99c548975
+draw	1	9062d19311f4fb46	8d4a528a329dba55
+draw	1	0146e0cd28f28aed	a15f2bc3f89be96e
+draw	1	4535c2133376bf0e	db4303334b91053c
+draw	4	7697d26e4d8c5d1b	92eef61e9467493d
+draw	1	08022776042f6203	cec235cfec90c018
+draw	1	bc433d6bb8845b48	ba728ffbbb32e693
+draw	4	18ba2b90e405a165	5b9ccc42d0063dde
+state	15	cfmt0=122	cfmt1=83	dfmt=126	ncolor=2	samples=1	topo=3	tex_u4=16	att0.en=1	att0.src=6	att0.dst=7	att0.srca=1	att0.dsta=7	att0.mask=15
+draw	15	f5328aa89cef6be3	bdfc5c057e3b07db
+draw	15	f2f33d571e243679	bdfc5c057e3b07db
+draw	1	f0e4ca08585782a5	1b7a0be7e90f42dc
+draw	4	63fa9acf501148a8	7b7c8e4e38a535d6
+draw	1	5f2de99cec25b432	5f11d3ed0ed83a3e
+draw	1	986cfb3a7faefb00	b1752f0be5e8c4bb
+draw	4	21727002819c52d9	71db1d1803c01bd5
+draw	4	bd63383e95fb3c5b	96154e1c836a13b4
+draw	4	8f1567a9c43f14ca	96154e1c836a13b4
+draw	1	3d05e6736a40fc5b	543ed1e268f13df5
+draw	4	64c2561910959eb6	7d46597c16ff7226
+draw	4	fe68f6f304aad4bc	e7eab29c61cffcb8
+draw	10	5da44d2f2a53c24f	b1752f0be5e8c4bb
+draw	10	8b20a4940de3cb00	96154e1c836a13b4
+draw	4	317343072ee1d4c4	96154e1c836a13b4
+draw	1	b826ea7a53e56349	b9d16469ec335f02
+draw	4	8dd451a15479f44b	b85e1973308ca83b
+draw	4	b826ea7a53e56349	b9d16469ec335f02
+state	16	cfmt0=97	dfmt=126	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=7	att0.dsta=7	att0.mask=15
+draw	16	d447259a4b804e8f	6df5af4dee15b35d
+draw	4	87ce5e16ccb52e50	c4833aefd3683720
+draw	16	817db3ec945b3a20	ad72e4691b266096
+draw	4	0f8fca0427d6685e	c4833aefd3683720
+draw	1	1f45e6a9a82cd434	b85e1973308ca83b
+draw	1	ed38cc8a03a62c0f	a172bc7650db1b7b
+draw	1	0ccf0e4a1818b49c	96154e1c836a13b4
+draw	4	542bce8651217054	8acd82c3eca19f25
+draw	4	6535d1e43dba84cf	e7eab29c61cffcb8
+state	17	cfmt0=43	cfmt1=37	dfmt=126	ncolor=5	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=7	att0.dsta=1	att0.mask=7	cfmt2=37	cfmt3=122	cfmt4=83	att3.en=1	att3.src=6	att3.dst=7	att3.dsta=1	att3.mask=7
+draw	17	66fd8ff688adad7e	4fd01d48c2156665
+draw	14	aca14c06b71d531b	7eea5c95b7284d6f
+draw	16	0b4c684710d68461	b85e1973308ca83b
+state	18	cfmt0=97	dfmt=126	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=1	att0.dsta=1	att0.mask=15
+draw	18	2b6806972c5747dc	824955e750e60eda
+draw	18	a09c6ffe9e6832ec	7328c9898c23a4d4
+draw	16	a79870f7dc78102f	9bc5075233d17b5d
+draw	18	cdefa611bb165ea6	23e6e6f1b87b4a66
+draw	18	6885f6be8ddc5a5e	1fb3d0f8f6809ed0
+draw	16	3bad108d9eabbcbd	51cb2abfead0ba3a
+draw	16	567fa2d3497b7b8e	b85e1973308ca83b
+draw	18	d6ad998be2e4a980	7eea5c95b7284d6f
+draw	16	978ea55864e315a8	2e66545a3a9ca02b
+draw	16	58e197e1c910bf3e	18e165439cef9514
+draw	16	1e2b51929cde704f	d3045f6ef8d323c2
+draw	9	f8b6b724f3e4774f	548b2ed012f63df6
+draw	1	727246f1eb87955f	cb206b58f805607c
+draw	1	6394afe3790e79d6	13193ba005849dd9
+draw	1	eb7aa547192f8725	b17b406c38a7a81b
+draw	5	606cfd9f3ccdc88d	9d0d817000482655
+draw	5	5cea49a0e9fdcf72	722ed4d14b31b3e3
+draw	5	8b8e55f52e21900a	ae15c53ceb79806b
+draw	5	7426e7f78093992d	722ed4d14b31b3e3
+draw	8	c0cf01266b3f1277	ae15c53ceb79806b
+draw	8	3ce193fa350c07f9	c0f431ebfd60c09c
+draw	4	6394afe3790e79d6	13193ba005849dd9
+draw	6	a2e2b3c0f75e9ab5	2b0e70eb019fc5f4
+draw	6	a2e2b3c0f75e9ab5	9679185ab778b1de
+draw	6	19dce55a19174708	ec62aa1260058acc
+draw	5	dbcd56aacabc1778	ae15c53ceb79806b
+draw	5	cd92dc2465cbd24e	ae15c53ceb79806b
+draw	5	f4850bc108dcf72a	ae15c53ceb79806b
+draw	5	707189d098dd12a1	ae15c53ceb79806b
+draw	5	5fff97ed69320074	ae15c53ceb79806b
+draw	5	944396ddaff17dd8	ae15c53ceb79806b
+draw	5	31133a9cccc88d40	ae15c53ceb79806b
+draw	5	463797c65e6c807e	ae15c53ceb79806b
+draw	8	adfc18ef25f84c26	ae15c53ceb79806b
+draw	6	a2e2b3c0f75e9ab5	08f389f56aefd015
+draw	8	adfc18ef25f84c26	c0f431ebfd60c09c
+draw	5	31133a9cccc88d40	c0f431ebfd60c09c
+draw	5	463797c65e6c807e	c0f431ebfd60c09c
+draw	5	d28496e9bf798c33	c0f431ebfd60c09c
+draw	5	5fff97ed69320074	c0f431ebfd60c09c
+draw	5	944396ddaff17dd8	c0f431ebfd60c09c
+draw	1	feff4212a1a281d2	cb206b58f805607c
+draw	4	9f7d172b218b6fe2	830e41746b9ae572
+draw	4	a691ae838db0a933	883da62682fcad4e
+state	19	cfmt0=97	cfmt1=97	dfmt=126	ncolor=4	samples=1	topo=3	vin_u=16	tex_u4=131072	att0.mask=15	att1.mask=15	cfmt2=37	cfmt3=83	att2.mask=15	att3.mask=3
+draw	19	56aba580304a4ccf	46dd26139552fc50
+state	20	cfmt0=97	cfmt1=97	dfmt=126	ncolor=4	samples=1	topo=3	vin_u=16	tex_u4=65536	att0.mask=15	att1.mask=15	cfmt2=37	cfmt3=83	att2.mask=15	att3.mask=3
+draw	20	74c9b0b2705d7606	36fae7da088382da
+draw	4	196361248f3faadd	e4445cde4a14770f
+draw	4	6dccb2708d0cb7d8	c880361723a0b38c
+draw	4	f42b064d15dd9f34	ad80e5246e9d7c1f
+state	21	cfmt0=97	cfmt1=37	dfmt=126	ncolor=3	samples=1	topo=3	tex_u4=2048	att0.mask=15	att1.mask=15	cfmt2=83	att2.mask=3
+draw	21	208062d4533ccf49	195f05430a8d4670
+state	22	cfmt0=37	dfmt=126	ncolor=1	samples=1	topo=3	att0.mask=15
+draw	22	b76d3a9202b5870b	bcd6d3ee16846b36
+state	23	cfmt0=97	cfmt1=97	dfmt=126	ncolor=4	samples=1	topo=3	vin_u=16	tex_u4=262144	att0.mask=15	att1.mask=15	cfmt2=37	cfmt3=83	att2.mask=15	att3.mask=3
+draw	23	c88c00b85695d4c8	77c646abb2da1e8d
+state	24	cfmt0=97	cfmt1=97	dfmt=126	ncolor=4	samples=1	topo=3	tex_u4=1048576	att0.mask=15	att1.mask=15	cfmt2=37	cfmt3=83	att2.mask=15	att3.mask=3
+draw	24	dd907048e178224c	dd410fa242dbdbfb
+state	25	cfmt0=97	cfmt1=97	dfmt=126	ncolor=4	samples=1	topo=3	vin_u=16	tex_u4=16384	att0.mask=15	att1.mask=15	cfmt2=37	cfmt3=83	att2.mask=15	att3.mask=3
+draw	25	e367edd1a517e561	520058c892824bfe
+draw	11	14c868df02293941	56802d3c5dc08add
+state	26	dfmt=124	samples=1	topo=3	depth_clamp=1
+draw	26	14c868df02293941	56802d3c5dc08add
+draw	12	14c868df02293941	56802d3c5dc08add
+draw	1	7368aef333f6b022	42c730c9fcc63231
+draw	4	df959f7c92c10d1d	830e41746b9ae572
+draw	4	7368aef333f6b022	837e6dd013f7a552
+draw	4	b9688df99d2f27d1	13193ba005849dd9
+draw	1	b9688df99d2f27d1	13193ba005849dd9
+draw	1	9b3bc4c71fe4edfe	b17b406c38a7a81b
+state	27	cfmt0=43	cfmt1=37	dfmt=126	ncolor=5	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=7	att0.dsta=1	att0.mask=7	att1.en=1	att1.src=1	att1.srca=1	att1.mask=7	cfmt2=37	cfmt3=122	cfmt4=83	att3.en=1	att3.src=6	att3.dst=7	att3.dsta=1	att3.mask=7
+draw	27	7565320aca01ee1a	35f7b921c92fbc84
+draw	4	b67d97ad93e17ebd	7992112f39781a59
+draw	15	1394f629cc2e9ddb	9c3bd16c0b181e2e
+draw	27	8f340d276afdaa3d	480d9248d1e07ec2
+draw	1	99b1eef558239d67	22085589c89b749e
+draw	1	85172cd9bb5e5416	22085589c89b749e
+draw	1	0ada075a46aa1af0	96c3e62b8a3c8e66
+draw	1	f866aadd44dc57f4	ac283f4d257cfccf
+draw	11	5af0a597cea085c3	e63515452d708f56
+draw	3	91963f350f15bc82	3c65a7893f3d8f21
+draw	12	cc985bfc8bcb8ff1	2213b02f48a68c4a
+draw	8	a7a68c12a38df537	2905ef0caa73ab08
+state	28	cfmt0=122	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=7	att0.dsta=7	att0.mask=15
+draw	28	a7a68c12a38df537	2905ef0caa73ab08
+draw	28	99dac72b3e40b1e5	20d5a4431648dd3b
+draw	28	fd5f97cb61dff7c2	20d5a4431648dd3b
+state	29	cfmt0=122	cfmt1=37	dfmt=126	ncolor=3	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=7	att0.srca=1	att0.dsta=1	att0.mask=15	att1.mask=15	cfmt2=83
+draw	29	4fedf49673b48267	319689d689da73db
+state	30	cfmt0=97	cfmt1=37	dfmt=126	ncolor=3	samples=1	topo=3	tex_u4=1024	att0.mask=15	att1.mask=15	cfmt2=83	att2.mask=3
+draw	30	97c4f5a1b85cca12	2a6ccdae7eb69a4e
+state	31	cfmt0=37	dfmt=126	ncolor=1	samples=1	topo=3	vin_u=16	att0.mask=15
+draw	31	52f696e9b45cf03a	232f9f3eb44bdc25
+draw	31	dae79b14e8ed4921	ee5716e79a7ad678
+draw	31	67eb5cdd10eb42a3	e3114335c425fd0b
+draw	31	b76d3a9202b5870b	bcd6d3ee16846b36
+draw	22	aef56809e38fd4d6	f4ae8173d6274d73
+draw	2	d9ec5509891ceb95	e11d687b5044e60a
+state	32	cfmt0=97	cfmt1=97	dfmt=126	ncolor=4	samples=1	topo=3	vin_u=16	tex_u4=1048576	att0.mask=15	att1.mask=15	cfmt2=37	cfmt3=83	att2.mask=15	att3.mask=3
+draw	32	dd907048e178224c	dd410fa242dbdbfb
+state	33	cfmt0=97	cfmt1=97	dfmt=126	ncolor=4	samples=1	topo=3	tex_u4=524288	att0.mask=15	att1.mask=15	cfmt2=37	cfmt3=83	att2.mask=15	att3.mask=3
+draw	33	baa7314063bf96ff	363eb05e1b2af0e8
+draw	19	e50349b6b46a414d	434c422d3fcea732
+draw	25	d2fceb6acb743f51	ba2d43a31dcd7156
+state	34	cfmt0=97	cfmt1=97	dfmt=126	ncolor=4	samples=1	topo=3	vin_u=16	tex_u4=32768	att0.mask=15	att1.mask=15	cfmt2=37	cfmt3=83	att2.mask=15	att3.mask=3
+draw	34	b19479998c853b06	94a74c85df019cbb
+draw	4	f91b33a8ca9b9894	2ae7e4d02fdd31fc
+draw	20	4d0323e7d9fa80fe	0596a4eec56156bf
+draw	1	60e724faf52975da	9c5acf5688a4f54a
+draw	11	4126a62e41fd045d	0e43b47e0b1d854f
+draw	26	4126a62e41fd045d	0e43b47e0b1d854f
+draw	12	4126a62e41fd045d	0e43b47e0b1d854f
+draw	4	f5689d398abd09b4	1112ca38951f9830
+state	35	dfmt=126	samples=1	topo=3	vin_u=16
+draw	35	0b50d94b8087c5c1	458f18da854f8b3b
+state	36	dfmt=126	samples=1	topo=3	depth_clamp=1	vin_u=16
+draw	36	dfefb864464556cc	fec2295807d1b8d9
+draw	1	5bf08276244158f4	e0b7a6563c1556ca
+draw	4	8371da7e28b14f97	83ae6618763c7cc4
+draw	1	88256d1f24a070a5	29d9def5c73c8205
+draw	4	6bc1a6bc28fa04a4	46fe67cc29a6acb0
+draw	1	564c310ba369c13b	2cd716dd57ecaed8
+draw	4	5875a79d39260ce6	3108eb111cd8b3c6
+draw	4	8e07c539d00b2201	5109a5169218cf5b
+draw	4	a1547a3e5e76e7f3	54e5ff511cb043ef
+draw	1	5b24abcec85c464c	2072314d58483fbd
+draw	4	73420d97f7a55d79	8cb7cc2d00c23fb4
+draw	1	10d2adcf8ae393c9	4bb3a5bd0d382b16
+draw	4	604e8ddd23fb2bc0	6da6b978dc72b9f5
+draw	1	4395053dca73a805	25914ed60613cba3
+draw	1	8b7dbf29cc448daa	25914ed60613cba3
+draw	4	8b7dbf29cc448daa	25914ed60613cba3
+draw	1	3fbf48a8ad8591f3	54e5ff511cb043ef
+draw	4	1cbb97616220df50	9e1d85e29ca6e079
+draw	4	1c073c0e16a3f342	5d34381380559ce6
+draw	1	1b82e774eec9adb8	29d9def5c73c8205
+draw	4	4e20c337105859e3	92b52c6c70ae89cc
+draw	1	d64f598ae4854f71	66844bebb74594fd
+draw	1	b5710b214e188431	cbf655d3f1b21f35
+draw	1	bb0296545f4ac2fd	e7a69940d35ebc01
+draw	4	348187c77b4754e2	aed5d076e56dd6d5
+draw	4	ebac244af8fab544	9acd5634b8985b38
+draw	3	c490a8b8a2cb7430	c8e34c6099b71072
+draw	1	da1773c7a7353b9e	3b15359ec4067936
+draw	1	273762849bfae54d	96486c04a52195be
+draw	4	5cba0f444c72d570	7e685aacf0a57de7
+draw	11	6c1b6783f00addca	fc52ff9003b39d59
+draw	4	b2be5236ff0e3a91	96376303b10e208a
+draw	1	0924bf3e16b8cca2	664a0c0a585d189c
+draw	12	dc2724e04f9680e9	bda901c5290ce2e7
+draw	1	b651e9fcd00b101e	d11d0919733dda25
+draw	1	1357714c7ce23e16	17aeb0abfd31821f
+draw	4	79ef350c2f2ead40	c05a86303321eca0
+draw	4	f42b064d15dd9f34	d427adca789b672c
+draw	1	b651e9fcd00b101e	3a476996839a9c0b
+draw	1	d22404c9f1a2414e	8f27bf9274cff68d
+draw	1	06513ec979aaf16d	0db348e87de71032
+draw	4	ae2f3983ff79a16e	f50d19e8416faa27
+draw	4	b379ba8edd355df9	ff02408505ac3dbb
+draw	11	57077aa0e692578a	1376c93bf97b0f6a
+draw	3	c82d302152ee868a	0ef98a378afaff31
+draw	3	6c814159b5480cb0	517a48c05d196125
+draw	19	e50349b6b46a414d	fbd426582a7325d6
+draw	9	20106d403bd078b0	2b0e70eb019fc5f4
+draw	12	cfd1e7a948fdede1	bda901c5290ce2e7
+draw	11	6e3e1a0b75defc72	704c0b3470f98f18
+draw	12	b484f9389d5aa991	f8c0d52d6ddea247
+state	37	cfmt0=97	ncolor=1	samples=1	topo=3	tex_u4=64	att0.mask=15
+draw	37	6995df107f4b106c	88d7f48d93663021
+draw	26	4126a62e41fd045d	55a1ec7ffde32d25
+state	38	cfmt0=122	ncolor=1	samples=1	topo=3	att0.mask=15
+draw	38	0e3cfe4aa2ac6001	5ad0fa6f8efb4ff3
+draw	8	30efd097874aed9d	0932f5af1e4525d6
+draw	8	f586fa7658fb9a36	3e50c803cb3b25fc
+draw	9	a7883d6850b671b1	0d79b41bfb37903a
+draw	8	f8b6b724f3e4774f	548b2ed012f63df6
+state	39	cfmt0=122	dfmt=126	ncolor=1	samples=1	topo=3	vin_u=64	att0.en=1	att0.src=6	att0.dst=1	att0.srca=1	att0.dsta=1	att0.mask=15
+draw	39	0f632183080241f4	69bd7c5db11a7096
+draw	4	67a714f8a83d8546	cce8d9f02cf488bf
+draw	4	81d66c13a4e6241d	180d7d4f297d9aa7
+draw	8	f8b6b724f3e4774f	4689737bdad3a1a0
+draw	8	a7883d6850b671b1	e3cd3dfc92341abc
+draw	4	5d662b6dcc54e651	27c8d7d149611c25
+state	40	cfmt0=122	cfmt1=83	dfmt=126	ncolor=2	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=7	att0.srca=1	att0.dsta=7	att0.mask=15	att1.mask=3
+draw	40	b1176daebf32ff9b	682a1d2df8fdaaae
+draw	4	98b28d030edb64f5	55e1b74defae0411
+state	41	cfmt0=122	cfmt1=83	dfmt=126	ncolor=2	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=1	att0.srca=1	att0.dsta=7	att0.mask=15	att1.mask=3
+draw	41	ce7f69311643f7fb	bf85064de00586b0
+draw	4	54a2ef7ddfef9dad	a031e6321fa38c6f
+draw	40	e488d3f82498eecd	b4d75889cf88e3e8
+draw	41	5caf37fa039f5057	bf85064de00586b0
+draw	40	420cebd43daee6ac	cb821da02fd3f6ad
+draw	4	1d3eafdf04068a25	75de7d173ffe9bb1
+state	42	cfmt0=122	cfmt1=37	dfmt=126	ncolor=3	samples=1	topo=3	vin_u=64	att0.mask=15	att1.mask=15	cfmt2=83	att2.mask=3
+draw	42	973bc310ce51047f	6b1545b198254137
+draw	41	77d3c7cfeca46508	682a1d2df8fdaaae
+draw	40	156abd00e879a7f0	7bdefed37a3cb26f
+draw	40	37c53385e022de67	7a486d196b5a41bc
+draw	41	b1176daebf32ff9b	682a1d2df8fdaaae
+draw	4	1daf85585cf5c6b2	99df6e02f4e01528
+draw	1	24137ae5a139280f	90a913e942efd0ea
+state	43	cfmt0=122	cfmt1=83	dfmt=126	ncolor=2	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=1	att0.srca=1	att0.dsta=1	att0.mask=15
+draw	43	1088f22582acaf48	543fe2b947a974a0
+draw	43	e4c28226e2474efa	90cb28a606b07769
+draw	28	2b567792a0b096ed	2905ef0caa73ab08
+draw	5	5fff97ed69320074	5f621a87116d217e
+state	44	cfmt0=43	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=7	att0.dsta=7	att0.mask=15	alpha_func=7
+draw	44	72d23ce4c0596ee7	42d588ec0884c796
+draw	8	99dac72b3e40b1e5	20d5a4431648dd3b
+draw	8	fd5f97cb61dff7c2	20d5a4431648dd3b
+draw	8	2b567792a0b096ed	2905ef0caa73ab08
+draw	8	0aff13ab866990db	5f621a87116d217e
+draw	5	8581e416ca7606cd	885417d875e70f0f
+draw	5	ecbfef1a9419b60f	885417d875e70f0f
+draw	5	470c5976e2073649	885417d875e70f0f
+draw	5	501ca6d9d08f3bf3	5f621a87116d217e
+draw	5	944396ddaff17dd8	5f621a87116d217e
+draw	5	e41db8c75556ce21	2905ef0caa73ab08
+draw	44	19dce55a19174708	ec62aa1260058acc
+draw	9	af1c608b5956bc64	fd547f6476f0acb9
+draw	9	28d897d54348d236	7cccb8f55c968462
+draw	9	a2e2b3c0f75e9ab5	c5a0e24b59acc66f
+state	45	cfmt0=43	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=1	att0.op=2	att0.srca=6	att0.dsta=1	att0.opa=2	att0.mask=15
+draw	45	72d23ce4c0596ee7	42d588ec0884c796
+draw	45	19dce55a19174708	ec62aa1260058acc
+draw	8	af1c608b5956bc64	fd547f6476f0acb9
+draw	4	25f13488a611cce4	cbc961f7904bb3a5
+draw	25	f2442cc52fb1c67c	1ae0f907dbcbb074
+draw	24	89490faf74ddfb4f	eb03c921e6de88b4
+draw	2	4483c1ba427c4fc9	f1e07186714124c0
+draw	31	e03fc62ea1ddae30	a0776321d7f52330
+draw	22	a34b5175dcbacf67	d90348b168d695bc
+draw	12	14c868df02293941	3ac6f5d0b9780389
+draw	4	a30243471ac46e31	0825d924c7040e84
+draw	4	d9476bd4c413f252	d00bb758726eb43d
+draw	4	e87d6776722a8ecb	2d551320a47b2422
+draw	4	878d3cda6acc60c6	94b52653ce7c0954
+draw	12	96e8c568c49f19e9	b1c72d8f72b3c450
+draw	19	56aba580304a4ccf	7b4fa7aed40bd440
+draw	33	44386b9affaed000	0f1ec9b811fad0e7
+draw	32	89490faf74ddfb4f	eb03c921e6de88b4
+draw	2	44386b9affaed000	0f1ec9b811fad0e7
+draw	23	4623a8f3ee2e2740	42b4229ff5849ba5
+draw	25	703b25438332dbb4	a6d9e5bc40231f6d
+draw	34	cbbf47524207e0d2	7ee300c949d65743
+state	46	cfmt0=97	cfmt1=83	dfmt=126	ncolor=2	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=7	att0.srca=1	att0.dsta=7	att0.mask=15
+draw	46	7ae921dce3abe421	fddfa47c6f1f6b5e
+draw	20	74c9b0b2705d7606	995d0ce83e0ce507
+draw	46	795a771b5c60cee7	41827d15e4f8a644
+draw	46	3843f531eaa2c357	eda64f1d3b6e9889
+draw	46	24a46980738c5be6	fddfa47c6f1f6b5e
+draw	46	fd9a05feae6fa422	d681212145498adf
+draw	4	d4b06013387c582d	d8df736dc516e8d1
+draw	46	b1c6c3b804c8dba4	bb1489aec983208a
+draw	46	e6c9b7f4e27a635d	fcfb6d76b0e0e2fb
+draw	46	38d547051119506e	712b1a5acc3c2f36
+draw	46	fb8b929984283859	b0c7f6be6a99bbe7
+draw	46	1f520a30e3c82dd1	7a21cf027c3e064e
+draw	46	54da238f2b3e8f7d	712b1a5acc3c2f36
+draw	1	a8b3b8263fbb4aa8	2e7e48401045bde6
+draw	46	a2d9b134262f892a	7a21cf027c3e064e
+draw	46	f9073a59765a32d9	b0c7f6be6a99bbe7
+draw	46	779799f0a7b9880f	c9964bf680df0147
+draw	46	fa8c4aed56340810	712b1a5acc3c2f36
+draw	46	83d56522db94c06d	7a21cf027c3e064e
+state	47	cfmt0=43	cfmt1=37	dfmt=126	ncolor=5	samples=1	topo=3	vin_u=16	att0.mask=15	att1.mask=15	cfmt2=37	cfmt3=122	cfmt4=83	att2.mask=15	att3.mask=7	att4.mask=3
+draw	47	c6e93c27324c3913	ab481f8d74cf509f
+draw	20	4d0323e7d9fa80fe	8fe0b75908257156
+draw	46	110f7d52ce6f3e55	7b849956c1ee306b
+state	48	cfmt0=97	cfmt1=83	dfmt=126	ncolor=2	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=1	att0.srca=1	att0.dsta=7	att0.mask=15
+draw	48	dd3e7c39d3192c0a	d02c95f673305abc
+draw	46	67812f3802f32126	6f215948cbf406be
+state	49	dfmt=126	samples=1	topo=3	depth_clamp=1	vin_u=4
+draw	49	6d6a4ebc211731cd	10bfc19770f1226c
+draw	35	b5f3a4d8941ebd51	c020fe842ac0ad97
+draw	12	f8ce50b5dcda0fa9	ed87dfb8dc941c09
+draw	4	0c618ea7b9ffdaab	7db08483ceaf629d
+draw	4	7dc53445163ac5f5	c980710593652dae
+draw	38	acc3cc2f30d9e3cf	cc1bff8fd4ad02f2
+draw	1	dd3e7c39d3192c0a	d02c95f673305abc
+draw	4	110f7d52ce6f3e55	7b849956c1ee306b
+draw	4	67812f3802f32126	6f215948cbf406be
+draw	38	7ad4744f84f8bc0b	0be56495f0b33cfe
+draw	3	834f77ff49cc1e8b	41b4df634989248b
+draw	11	3040d022c1833fb7	196c888290d8de2a
+draw	11	f8ce50b5dcda0fa9	ed87dfb8dc941c09
+draw	20	703b25438332dbb4	5225a44bf0f0940d
+draw	33	44386b9affaed000	d3ed7186284839cb
+state	50	cfmt0=97	cfmt1=37	dfmt=126	ncolor=3	samples=1	topo=3	vin_u=16	tex_u4=2048	att0.mask=15	att1.mask=15	cfmt2=83	att2.mask=3
+draw	50	388febb65aa9504f	f987d7c120c7cab5
+draw	2	89490faf74ddfb4f	8c9dac3ec6fac2e6
+state	51	cfmt0=97	cfmt1=97	dfmt=126	ncolor=4	samples=1	topo=3	tex_u4=262144	att0.mask=15	att1.mask=15	cfmt2=37	cfmt3=83	att2.mask=15	att3.mask=3
+draw	51	44386b9affaed000	0487607fe4e245fd
+draw	30	18e0d41c0ec827a8	fa050ead2c99999f
+state	52	cfmt0=97	cfmt1=37	dfmt=126	ncolor=3	samples=1	topo=3	vin_u=16	tex_u4=512	att0.mask=15	att1.mask=15	cfmt2=83	att2.mask=3
+draw	52	c349260ae6761701	92930bf0c7b1e435
+draw	30	18e0d41c0ec827a8	26c052f6c13954c6
+draw	4	c12d548074c915b3	65aed43a70f0f6aa
+draw	4	2405fd1a2606f3aa	1d906c0cf8ebc777
+draw	29	4fedf49673b48267	2de2b4d98594a9f8
+draw	4	e4c28226e2474efa	90cb28a606b07769
+draw	4	1088f22582acaf48	543fe2b947a974a0
+state	53	cfmt0=97	cfmt1=37	dfmt=126	ncolor=3	samples=1	topo=3	vin_u=16	tex_u4=1024	att0.mask=15	att1.mask=15	cfmt2=83	att2.mask=3
+draw	53	1c895bd98df00195	627575edc3053dea
+draw	53	0ebe12e8a2558ee3	fcff55dc68ca74ce
+draw	22	e03fc62ea1ddae30	a0776321d7f52330
+draw	23	4623a8f3ee2e2740	400a2fe80bff7dbd
+draw	19	cbbf47524207e0d2	8bc7ee14379a00bf
+state	54	cfmt0=43	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=7	att0.srca=1	att0.dsta=1	att0.mask=15
+draw	54	ead69cb483d4bf50	aaa0e8d5089a6d46
+draw	1	7d364d7ae892032f	00c89c7c25889d56
+draw	31	5c989f261ff228f6	ab3e44457d01be96
+draw	31	c9e1d67de067f6a3	46d0df87bb22363b
+draw	31	a34b5175dcbacf67	d90348b168d695bc
+draw	31	5e90cb612e0f1142	25b54038e8bed3ea
+draw	35	14c868df02293941	12f26c8a5c95d28e
+draw	11	4126a62e41fd045d	e5482c8bad84cfc5
+draw	35	2096ef2d4b6e9574	5716d4c41d9b27dd
+draw	35	dfefb864464556cc	cced745f32c20c73
+draw	35	d9927176ab943894	491b09243eaa5b94
+draw	12	3040d022c1833fb7	196c888290d8de2a
+draw	11	4126a62e41fd045d	55a1ec7ffde32d25
+draw	12	4126a62e41fd045d	55a1ec7ffde32d25
+state	55	cfmt0=122	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=1	att0.dst=6	att0.srca=1	att0.dsta=6	att0.mask=15
+draw	55	251bc9c55a95991b	75f46cd9b46237f1
+draw	16	e1925e1ede7f8130	518ff4929cb2a54b
+draw	16	5a4183c335521caf	bf54df70123c2391
+draw	16	3ee59b279f47bbee	d95bf44e6aeb75cc
+draw	1	e82cb615a86012b2	839c1f30daaa2e39
+draw	4	1088f22582acaf48	c9e61218b8a8b49c
+draw	1	b197c54a1ddb8484	cdf4f81011c702bf
+draw	1	d1e1f576a84cdab0	a040c4c2723196c0
+draw	1	d1e1f576a84cdab0	5ebc2206bbe9a35e
+draw	1	e844932a2024c20c	c70b881151bbad22
+draw	1	cc1db67c69ad0029	1db2464fbf23d8d5
+draw	4	796faeea01bdf958	464d9c0ed8081f44
+draw	4	edaffe4116995fc4	045b25455fe80ad7
+draw	37	6995df107f4b106c	f531eeb22a10de0c
+draw	3	d04a126c1376d537	41b4df634989248b
+draw	3	442fa9b224505bfb	bd58444d1d33b10f
+draw	11	2365b68cdec1bbf4	ed87dfb8dc941c09
+draw	11	3b33c7bca97e8b6c	196c888290d8de2a
+draw	12	c8fbe1e635c36fd8	a10f2d2bce46d5b2
+draw	12	3b33c7bca97e8b6c	196c888290d8de2a
+draw	12	2365b68cdec1bbf4	ed87dfb8dc941c09
+draw	5	9fd3d60260dd1cc3	d18f40d33cba4093
+draw	9	72d23ce4c0596ee7	42d588ec0884c796
+draw	7	1c7b4dd2110eeaea	9167fb2049f3b97c
+draw	5	08ccbd0b305a66ec	9167fb2049f3b97c
+draw	7	08ccbd0b305a66ec	9167fb2049f3b97c
+draw	5	1c7b4dd2110eeaea	9167fb2049f3b97c
+draw	9	a7883d6850b671b1	5a0ef340a5b5f82c
+draw	13	20106d403bd078b0	279f816114f3e437
+state	56	cfmt0=9	ncolor=1	samples=1	topo=3	att0.mask=15
+draw	56	6bed71d0851aee13	a53796f45bde5ace
+draw	6	af1c608b5956bc64	fd547f6476f0acb9
+draw	38	abc22bb6f1baf90e	e626db196608ac4b
+state	57	cfmt0=16	ncolor=1	samples=1	topo=3	att0.mask=15
+draw	57	abc22bb6f1baf90e	6cb5d752a959de17
+draw	4	7719bd51c9709693	370dc0d319414c42
+draw	4	1d74917f981c5330	332db0462c0ebd1c
+draw	4	bb9c99781f4e4266	43af3091ef076530
+draw	4	5422eb8e41a405ff	1a2ae207fb3860fd
+draw	4	c5789d4a2334fc57	370dc0d319414c42
+draw	4	8f51a38dd52d7192	08f2b042432cd0fb
+draw	1	41bd99bb65a02b11	52fad8b1d1ced3c9
+draw	1	2676addcfdf6bc02	5040838659b7fb4d
+draw	4	b6f6ea4cc3158608	51e5d38f4ba21d4f
+draw	9	827f495b663a3c57	fd547f6476f0acb9
+draw	9	20106d403bd078b0	b651430242f1eea2
+draw	6	20106d403bd078b0	2b0e70eb019fc5f4
+state	58	cfmt0=122	cfmt1=97	dfmt=126	ncolor=3	samples=1	topo=3	vin_u=16	tex_u4=524288	att0.en=1	att0.src=6	att0.dst=7	att0.srca=1	att0.dsta=1	att0.mask=15	att1.mask=15	cfmt2=37	att2.mask=15
+draw	58	7d0b9ee7192a1ec5	cbf185d2a91a6f42
+draw	25	8a73f2f66252c9ea	e6e1eac0e6e196fb
+draw	5	fe0ef23c603ba7e4	7f95b8125a9e6f88
+draw	25	e367edd1a517e561	a2b5a2a920de8ca2
+draw	32	dd907048e178224c	173d95cb07426281
+draw	2	baa7314063bf96ff	2a22cc163c50de12
+draw	2	d9ec5509891ceb95	6172203ad9ef33ed
+draw	34	b19479998c853b06	9ceda86357e4e889
+draw	19	e50349b6b46a414d	d5437dda17e458c8
+draw	19	aa4663e75f01a38d	41038ea4412f7874
+draw	50	208062d4533ccf49	195f05430a8d4670
+draw	5	cb1760969538f82e	f3d0abfcc6c69435
+draw	5	9d840c32fe3865ef	7f95b8125a9e6f88
+draw	5	4ce5ed286f04b9c5	f5dd7c416b84e704
+draw	5	81b014ed36223ac2	7f95b8125a9e6f88
+state	59	dfmt=124	samples=1	topo=3	depth_clamp=1	vin_u=16
+draw	59	d9927176ab943894	5d9f3c458e346c9f
+draw	53	ca46527a4738d745	743e9400b4dcc864
+draw	52	901fb629d367bd82	c461c40d210cca38
+draw	53	97c4f5a1b85cca12	2a6ccdae7eb69a4e
+draw	8	6c728f34d652a0e6	73d14756a4e3aaef
+draw	53	b0c17f311d0601d7	cae47e9a65a7249a
+draw	8	a7883d6850b671b1	0d79b41bfb37903a
+draw	8	c97808102b93c6b8	532ebae27e13efc9
+draw	53	841298848a4cd3cc	3d15f4c961e6a99c
+draw	8	f586fa7658fb9a36	b7cb47319f3001e3
+draw	35	a4e17f4bdd1875e7	1d70b849a53019bc
+draw	35	68d9f3812b39e628	a1330ff58978edf8
+draw	35	d9927176ab943894	5d9f3c458e346c9f
+draw	35	14c868df02293941	56802d3c5dc08add
+draw	35	2096ef2d4b6e9574	798e77e82cb4bea8
+draw	35	4126a62e41fd045d	0e43b47e0b1d854f
+draw	35	dfefb864464556cc	fec2295807d1b8d9
+draw	59	14c868df02293941	56802d3c5dc08add
+draw	59	2096ef2d4b6e9574	798e77e82cb4bea8
+draw	59	dfefb864464556cc	fec2295807d1b8d9
+draw	36	4126a62e41fd045d	0e43b47e0b1d854f
+draw	59	4126a62e41fd045d	0e43b47e0b1d854f
+draw	36	14c868df02293941	56802d3c5dc08add
+state	60	cfmt0=43	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=1	att0.dst=1	att0.srca=1	att0.dsta=1	att0.mask=15
+draw	60	9ba9118aee9f8a52	51401a56ca581874
+state	61	cfmt0=122	dfmt=126	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=7	att0.dsta=7	att0.mask=15
+draw	61	14e64667a054e7a0	c1c47f3b79a979f2
+draw	2	44386b9affaed000	d3ed7186284839cb
+draw	19	e50349b6b46a414d	314e0925c3cc02b3
+draw	19	aa4663e75f01a38d	8d5ad99eaf2ef8c7
+draw	53	f5a35771d864fe91	8eeb9185e1ab1c3d
+draw	53	18e0d41c0ec827a8	26c052f6c13954c6
+state	62	cfmt0=97	dfmt=126	ncolor=1	samples=1	topo=3	att0.mask=15
+draw	62	7c192546bacb6f50	c36ef4e30fb17d7a
+draw	8	20106d403bd078b0	2b0e70eb019fc5f4
+draw	8	20106d403bd078b0	b651430242f1eea2
+draw	61	283c420c69de2ead	0f84e65c82f4741d
+draw	61	283c420c69de2ead	71265d1a494c55df
+draw	35	a4e17f4bdd1875e7	ca9ee1bd6f884347
+draw	8	b92461c9c53d3791	926bf42743c98092
+draw	28	b92461c9c53d3791	926bf42743c98092
+draw	61	fcbf1838ecb020e6	f5dd7c416b84e704
+draw	61	514722a493886b52	f5dd7c416b84e704
+draw	62	99500b8ce901a2e4	5b095990191851e2
+draw	6	c99b5c9ed0bf88da	8ef6665719ce17bf
+draw	9	46ead089fcb0b056	738c78313cb280fc
+draw	56	6bed71d0851aee13	fdd88268050a551a
+draw	38	c99b5c9ed0bf88da	506fce22a85ecb83
+draw	56	6bed71d0851aee13	1aa7b88a68b7672b
+state	63	cfmt0=97	ncolor=1	samples=1	topo=3	tex_u4=64	att0.mask=15	fs_variant=128
+draw	63	6995df107f4b106c	1cf7314948c01920
+draw	35	68d9f3812b39e628	bcf4aaa597a9efc2
+draw	35	4126a62e41fd045d	55a1ec7ffde32d25
+draw	59	4126a62e41fd045d	55a1ec7ffde32d25
+draw	36	4126a62e41fd045d	55a1ec7ffde32d25
+draw	56	c99b5c9ed0bf88da	e24a61bdb9bb5e6d
+draw	37	6995df107f4b106c	1cf7314948c01920
+draw	1	a6735151d7c0c555	81185d3a29bd2207
+draw	1	a59cadad3466cea5	44397e3f3020dfa9
+draw	1	35511ddec8f8889b	81185d3a29bd2207
+draw	1	5b830390d5d5c964	4426ed179b58cae3
+draw	1	27d4962e5d6c0266	9067329eb61bacf8
+draw	1	f9ccdb0ff7ac00bb	e4b692e665574590
+draw	1	09bd24b8d0a72859	f8305b52e269b6e0
+draw	1	5bd4ed6f59eed1ad	86a6ffea78288592
+draw	1	dc85619f67e423af	5da2a70f77d8df23
+draw	38	55234ff70a0f3462	6b462356f7f40e4a
+state	64	cfmt0=97	ncolor=1	samples=1	topo=3	att0.mask=15
+draw	64	1531c064b01a3ecd	8d5f508382d0f59a
+draw	1	7b615684565eb9cc	e76a447f5ab37221
+draw	1	49a15463796e6294	5de8cd14105f2717
+draw	1	750caa0cf045db98	c155eefa92be9492
+draw	1	ac68dcfd4a91705e	7f50602d5edb21ec
+draw	1	ebe63848a907db3f	cdc1a34000f06e36
+draw	1	667fbc913b4d7706	bbf9098dc5bff9fa
+draw	1	320aff8af1037a31	44397e3f3020dfa9
+draw	1	889742697aac6421	7f50602d5edb21ec
+draw	1	b3db054771eec07e	3080c95d388634e9
+draw	4	903707d91b2e7786	607ddf4a957f27d2
+draw	38	7ad4744f84f8bc0b	67efce0e11e3a085
+draw	58	7d0b9ee7192a1ec5	57c57b3bcfb86dc6
+draw	21	388febb65aa9504f	e496014da6497fad
+state	65	cfmt0=97	cfmt1=97	dfmt=126	ncolor=4	samples=1	topo=3	tex_u4=1048576	att0.mask=15	att1.mask=15	cfmt2=37	cfmt3=83	att2.mask=15	att3.mask=15
+draw	65	8af0d3a44236dc37	6fda10a420a7d387
+draw	23	4483c1ba427c4fc9	6f77f88c9d78a858
+draw	11	14c868df02293941	3ac6f5d0b9780389
+draw	11	4f9af21bf71d7131	bb2451f1ca229c26
+draw	11	25955b09f49564d3	bb2451f1ca229c26
+draw	26	14c868df02293941	3ac6f5d0b9780389
+draw	8	fbf29d3160c40136	7740d44062eed6ee
+draw	8	6cb34346aafbbe1d	f0c3fe4034cd8b34
+draw	8	c285ff147c258940	6b0b628805d101a3
+draw	38	b6b89ef7c8b069b1	23974b78050b5c56
+draw	8	f8b6b724f3e4774f	419ae8ad35cdcc25
+draw	9	f8b6b724f3e4774f	419ae8ad35cdcc25
+draw	37	6995df107f4b106c	4de012592b396928
+draw	1	2600c49774dfe553	f0a6e47efe45d946
+draw	1	992efb162cf0d065	f0a6e47efe45d946
+draw	1	eb7860ed98fe2cfe	00dc316229dc25e9
+draw	1	7a44311448cf7736	00dc316229dc25e9
+draw	1	b1ec41e15fc5edb7	765e388c7bd9022a
+draw	1	21584ded11f3d40f	969c6821f46655c4
+draw	1	4c3bc0447f03d92d	00351a19ddcc934f
+draw	1	8dc6bd9180d5249c	0b4c4cd229120b06
+state	66	cfmt0=97	dfmt=126	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=7	att0.srca=1	att0.dsta=1	att0.mask=15
+draw	66	4fd2ab2434018e20	7efbf0ffb46cc484
+draw	63	6995df107f4b106c	4de012592b396928
+draw	34	03096cca9612b380	3e4143402a7f7b67
+state	67	cfmt0=97	cfmt1=97	dfmt=126	ncolor=4	samples=1	topo=3	vin_u=16	tex_u4=1048576	att0.mask=15	att1.mask=15	cfmt2=37	cfmt3=83	att2.mask=15	att3.mask=15
+draw	67	8af0d3a44236dc37	6fda10a420a7d387
+draw	38	55234ff70a0f3462	b1c41fa6fbc76528
+draw	1	1220a958b48e6ba5	c6e56ff183dd93c2
+draw	1	7af4eff02d3c684d	f6516df11714f0cf
+draw	1	557093699e4c047e	9dc2ab60f2f2dc5c
+draw	38	abc22bb6f1baf90e	4cfa68e36b99e1ab
+draw	57	abc22bb6f1baf90e	4a7d8bfe4012ecd5
+draw	4	1088f22582acaf48	a38c685f6f39f089
+draw	48	21d7bb4cefacdbfe	c8ae357992a5993d
+draw	46	04c5d3efd8a12f18	04865110b5bd18b8
+draw	46	ee7785e5ece6ad18	a64db75a9fd42c53
+draw	48	55de28f4af543473	c38fb87f76956273
+draw	46	916ed2abf03fa53c	7b0a5f8e93a341c2
+draw	64	fbf380cfdfa4352f	837588a21ba492c0
+draw	37	25214833bb25918d	e3969752136117b4
+draw	3	85a3f5a81c114db4	ed11665eccff3f1e
+draw	12	41fca95e6216d234	56cc8b598923a8a4
+draw	3	b80ab6228eec8284	89613ae44dd8047a
+draw	3	85c27da0bb0c944e	c4df8fde12f0578a
+draw	11	c13306ced6526094	d861e85d8cd4016c
+draw	66	4fd2ab2434018e20	8e4f802ce709c347
+draw	3	85a3f5a81c114db4	79e8801b9a8195b0
+draw	12	d7674395c549c484	a6e46ad58a3e3018
+draw	11	d7674395c549c484	a6e46ad58a3e3018
+draw	36	dfefb864464556cc	69f302d211a2f9dd
+draw	8	f586fa7658fb9a36	2c9b2d0881ca0c05
+draw	8	30efd097874aed9d	7e751897704bf74f
+draw	54	c54a4be836f7519b	7677f3f941d2c085
+draw	54	c54a4be836f7519b	4884785af7c99069
+draw	54	c54a4be836f7519b	66ac57d5fe097b0d
+draw	54	ead69cb483d4bf50	c433f46dfaaa6747
+state	68	cfmt0=43	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=4	att0.dst=7	att0.srca=1	att0.dsta=7	att0.mask=15
+draw	68	9ba9118aee9f8a52	51401a56ca581874
+state	69	cfmt0=43	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=1	att0.dst=7	att0.srca=1	att0.dsta=7	att0.mask=15
+draw	69	9ba9118aee9f8a52	51401a56ca581874
+draw	11	479459adc64e5756	dd0517027e9ff9fd
+draw	3	85c27da0bb0c944e	3c65a7893f3d8f21
+draw	3	020f33875747efbd	ae4d5748111e41ee
+draw	3	880b3c60925a2be8	c8e34c6099b71072
+draw	11	9395e7dbbf2f680f	e63515452d708f56
+draw	11	f4ffe453a8939ce5	fc52ff9003b39d59
+draw	12	9395e7dbbf2f680f	e63515452d708f56
+draw	12	aa36b31be2c75ef2	56cc8b598923a8a4
+draw	11	a809f2c931209663	1073f0b89f85a020
+draw	13	a2e2b3c0f75e9ab5	3cf677ca9933087e
+draw	38	12ec2d77bb174a7e	e8c6740ddc1bbd9e
+state	70	cfmt0=76	ncolor=1	samples=1	topo=3	att0.mask=15
+draw	70	a7a3b7a62be726fa	a962521ff114dbd7
+draw	63	6995df107f4b106c	483e0c58e2da6484
+draw	38	4bfe6f7691930dd0	973d6b1687b1b4fb
+draw	64	e46b151adb216afe	f3df6eede9933b48
+draw	64	1531c064b01a3ecd	e722a85d4fba8e3b
+draw	64	933bdebd7ca422f8	dc32de5b384999b0
+draw	64	933bdebd7ca422f8	556db201344f771b
+state	71	cfmt0=76	ncolor=1	samples=1	topo=3	att0.mask=1
+draw	71	4962c81f74c76be1	c7044d7d15d0fb61
+draw	4	0d4916c497395e75	757da50387cd2be2
+draw	4	713e95996d79a955	f60b29afa272a301
+draw	4	7012e916427101a0	8de06e5f80f625c4
+draw	14	e6378ea193d697ce	704fbfa77f7d3738
+draw	38	7ad4744f84f8bc0b	7d0f175d3bed18a1
+draw	4	3d43d86f8e7702f5	300c5dd0fd84cf79
+draw	64	b347f593268c57c1	a725504d55804459
+draw	64	b347f593268c57c1	0a84e0c510472ca9
+draw	64	3c8b9a75e01b4258	22353337d2919b28
+draw	64	18f7a1aaecb7d7a6	8d0286d215417d4a
+draw	64	251bc9c55a95991b	75f46cd9b46237f1
+draw	64	fbf380cfdfa4352f	d4e84b6359bf842b
+draw	62	99500b8ce901a2e4	cf7f6f6fb2cc20c8
+draw	37	6995df107f4b106c	483e0c58e2da6484
+draw	52	c349260ae6761701	fb29ebca76e7d905
+draw	50	388febb65aa9504f	e496014da6497fad
+draw	53	1c895bd98df00195	7301444e097ecb43
+draw	53	0ebe12e8a2558ee3	7710736df3c818ae
+draw	25	f2442cc52fb1c67c	ca7d120d3d11bacc
+draw	32	89490faf74ddfb4f	5743b0078253f3ed
+draw	34	cbbf47524207e0d2	b5e78c44aefa26bc
+draw	2	4483c1ba427c4fc9	4ec5340bf6475aa3
+draw	20	4d0323e7d9fa80fe	4c8a48999b6c0ddf
+draw	35	dfefb864464556cc	69f302d211a2f9dd
+draw	35	14c868df02293941	3ac6f5d0b9780389
+draw	35	2096ef2d4b6e9574	3414892caeea3759
+draw	35	d9927176ab943894	9b09ef0e4cd279b9
+draw	35	0b50d94b8087c5c1	bfd849a37331c486
+draw	27	7565320aca01ee1a	8f28e4c9f1a5ab56
+draw	3	3aff08963ac31c18	2ad2bf5635e460c5
+draw	3	5c1bdef242dd9c83	2ad2bf5635e460c5
+draw	3	4e5ecdb3a496d7d2	79e8801b9a8195b0
+draw	3	99960810616021eb	02e133e7c77a1c07
+draw	3	99960810616021eb	2820ec66c2996e75
+draw	3	9953747347150089	cfab9b4d4164ed12
+draw	3	68dacf607651a33c	a3590ae80b3c2a61
+draw	3	442fa9b224505bfb	4667d1ae128f4173
+draw	3	4e5ecdb3a496d7d2	ed11665eccff3f1e
+draw	3	84e52710e4bb5559	6125d3ebdbf8ca8b
+draw	3	7da63118050d544d	4667d1ae128f4173
+draw	11	a94ef59eee00c7cf	f0d7216ec575590d
+draw	11	f892ea6115a6ed5a	1073f0b89f85a020
+draw	11	c400d911e26a004a	f0d7216ec575590d
+draw	11	96e8c568c49f19e9	b1c72d8f72b3c450
+draw	11	62ee641687e20c00	a10f2d2bce46d5b2
+draw	11	c8fbe1e635c36fd8	a10f2d2bce46d5b2
+draw	11	e10906d92abe6ccc	a6e46ad58a3e3018
+draw	11	2835be9580e5c1d3	e8fe388f78ab51d2
+draw	11	af4c1207cc69b9de	190244149e9cb518
+draw	59	2096ef2d4b6e9574	3414892caeea3759
+draw	59	14c868df02293941	3ac6f5d0b9780389
+draw	59	dfefb864464556cc	69f302d211a2f9dd
+draw	59	d9927176ab943894	9b09ef0e4cd279b9
+draw	36	14c868df02293941	3ac6f5d0b9780389
+draw	12	91ecaf22505c78dd	10bfc19770f1226c
+draw	12	e10906d92abe6ccc	a6e46ad58a3e3018
+draw	12	9a42aa718a98af97	10bfc19770f1226c
+state	72	cfmt0=97	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=1	att0.dst=1	att0.srca=1	att0.mask=15
+draw	72	a90621b24036ab77	3eed22506a386b94
+draw	13	a2e2b3c0f75e9ab5	bd31857eb705e2ee
+draw	9	19dce55a19174708	ec62aa1260058acc
+draw	56	0b3410e5985645f2	fdd88268050a551a
+draw	9	a2e2b3c0f75e9ab5	9679185ab778b1de
+draw	56	0b3410e5985645f2	bd75593f4372f54e
+draw	8	7fbe8b650599334a	cdc89cfcd13ce7c0
+draw	5	d95c7df7c5460be0	54630dc11ef05c91
+draw	5	fc071f47fb59adb1	54630dc11ef05c91
+draw	5	7fd689aca19eef87	54630dc11ef05c91
+state	73	cfmt0=43	ncolor=1	samples=1	topo=3	att0.mask=15
+draw	73	e73023835b15143d	23223590cce32b86
+draw	13	a2e2b3c0f75e9ab5	279f816114f3e437
+draw	56	0b3410e5985645f2	a53796f45bde5ace
+draw	13	a2e2b3c0f75e9ab5	8ce6cbfeca953364
+draw	56	0b3410e5985645f2	1aa7b88a68b7672b
+state	74	cfmt0=37	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=1	att0.dst=7	att0.dsta=7	att0.mask=15
+draw	74	827f495b663a3c57	fd547f6476f0acb9
+draw	8	72d23ce4c0596ee7	42d588ec0884c796
+draw	8	f8b6b724f3e4774f	3f4b58f733a5fe4b
+draw	8	28d897d54348d236	7cccb8f55c968462
+draw	8	a7883d6850b671b1	bf0c35230e9f4ac4
+draw	8	827f495b663a3c57	fd547f6476f0acb9
+draw	9	20106d403bd078b0	d976059010d77104
+draw	56	6bed71d0851aee13	bd75593f4372f54e
+draw	8	19dce55a19174708	ec62aa1260058acc
+draw	6	827f495b663a3c57	fd547f6476f0acb9
+draw	64	186bd7ff4c4a7bbf	0ea0aba5b2aa8ea4
+draw	8	6d98e3058066be2b	5a6bca8aeab25285
+draw	73	9f234bd3f765694c	4e9941d610533734
+state	75	cfmt0=43	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=1	att0.dst=6	att0.srca=1	att0.dsta=6	att0.mask=15
+draw	75	a07c2301c4309c5b	c478e7c70173f0b8
+draw	38	114742a3268bfdd4	ca885661c8c25016
+state	76	cfmt0=122	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=6	att0.dst=1	att0.srca=1	att0.dsta=1	att0.mask=15
+draw	76	46ead089fcb0b056	738c78313cb280fc
+state	77	cfmt0=122	ncolor=1	samples=1	topo=3	att0.en=1	att0.src=1	att0.dst=1	att0.op=4	att0.srca=1	att0.mask=15
+draw	77	46ead089fcb0b056	6b0a2edf5e3131f6
+draw	77	46ead089fcb0b056	fd88ba60fe74bd15
+draw	38	46ead089fcb0b056	6b0a2edf5e3131f6
+draw	38	46ead089fcb0b056	fd88ba60fe74bd15
+draw	38	46ead089fcb0b056	31f9c501224c3b9d
+draw	38	b4b9ab382bc8d035	283a9a936beb537c
+draw	38	23b9f15b57141e05	8079be46b37cacb6
+draw	64	655a0f0411577427	56298d779c82cf9f
+draw	6	224418d5ad8e163f	8801bf348d0d9107
+draw	62	e7dbb4076029f7f7	dc26900adf17e992
+draw	37	6995df107f4b106c	5d2e3e3ccfabc61b
+state	78	cfmt0=37	ncolor=1	samples=1	topo=3	att0.mask=2
+draw	78	f5c203025c2f176c	3b0cbfab22362552
+state	79	cfmt0=37	ncolor=1	samples=1	topo=3	tex_u4=16	att0.mask=2
+draw	79	f5c203025c2f176c	b379732fd2d58b51
+state	80	cfmt0=37	ncolor=1	samples=1	topo=3	att0.mask=4
+draw	80	bf9d1a3841466668	50461cd65da128e6
+draw	6	6ac846ea3f07af9a	fa399bea470896c7
+state	81	cfmt0=83	ncolor=1	samples=1	topo=3	att0.mask=15
+draw	81	6ac846ea3f07af9a	c3ff632815c1f73d
+state	82	samples=1	topo=3
+draw	82	a14cf17a6ea2d87d	b6726be4afc44691
+draw	81	b98f2888d6046db9	b6c18be9a0c582cc
+draw	82	b98f2888d6046db9	c283b5dd97822fe2
+draw	73	19ae0da5e95651a6	262bfc7f8d45e140
+state	83	cfmt0=64	ncolor=1	samples=1	topo=3	att0.mask=15
+draw	83	19ae0da5e95651a6	4a34543d776cab29
+compute	ee2444c53652b5a0
+compute	ff282a018acabdf9
+compute	c63d717dc0adb571
+compute	a10a760a8b0e1fd4
+compute	35d12d6f98fa05e2
+compute	6d0f6db3f0d396a3
+compute	08faccfa2eaa7e01
+compute	436ff595182cf365
+compute	05b935bc6e118bd5
+compute	ef245f9e98d27313
+compute	7b3dcfe6be98161b
+compute	201664085efbfcce
+compute	d875c35e5dfab27a
+compute	6f7220a5132ba132
+compute	2cc7327b65d7f66b
+compute	87920062129f3a45
+compute	8c4aacb286599d3e
+compute	3f7b705fc1e64524
+compute	5372c7e7cb7bbda2
+compute	a0c632d8b5fa925b
+compute	9219893bed0b6ccd
+compute	9f36646845f0b998
+compute	d72e7f073ddadc65
+compute	057539a3d443c0e0
+compute	dea41d0286cd01b8
+compute	fea56f31deb15959
+compute	c683452aca957fc6
+compute	8f207704e19fce85
+compute	31ffbd731db35f0c
+compute	12a3cc96e33f7d60
+compute	e35879e31adc7290
+compute	39bdfc113ee233ff
+compute	f3d9a29038abb1f4
+compute	d35a93bd2ea46165
+compute	7a237c3411117ea4
+compute	30032b81953feaac
+compute	9a490bdf18e88aa1
+compute	77bf826bf091563c
+compute	f1eb5dec09cb18fc
+compute	23d5aa94f0b6920d
+compute	4caf319d2b8ffd3e
+compute	4c962e6151ce9b3b
+compute	fa940e69f1fc3939
+compute	efc960a09e3e330a
+compute	f814e88fb34b55d4
+compute	c7d7c3e5f88d043a
+compute	d019f6563253d3e0
+compute	fb3701c9198be35a
+compute	194b17b47261aec4
+compute	56332120eee96cd0
+compute	44f762e6505e8dd4
+compute	8520b9ab59f1b25d
+compute	8247b3b02c0929fd
+compute	83a8d4de10127748
+compute	f3a7618658cc6b83
+compute	c75133f624867235
+compute	6f66ca3ae205bbb5
+compute	ec1753714a45156e
+compute	0d80cf41f50017ec
+compute	be8fc4785003c9dc
+compute	cd3465ed32e5f36c
+compute	7a512af2c13e16ef
+compute	4641ec805b2feff7
+compute	3bd0eb2b909947d9
+compute	c6a33af01d846f01
+compute	f0c926afbecba052
+compute	f3a948c7dee0dea7
+compute	a30264d19ff3dc83
+compute	94719c6a2e7f485f
+compute	a54ae1f0fb7bb521
+compute	c117a0912c2861ed
+compute	1b8ab097c9f5ff68
+compute	6c37e949869991ee
+compute	b8ad6a69713a5cee
+compute	ca67eb6ec85729eb
+compute	91c4d50528e9512f
+compute	414954068d916fd7
+compute	22a7dd959e1e7b98
+compute	f7204d5b5c95bba3
+compute	4c8a856a5d549c42
+compute	88504c1a7624ebf3
+compute	7e2a22874bf49725
+compute	e68c1d6e4185ef8f
+compute	abf7e86b8e0900c2
+compute	4411497d049d4ef6
+compute	d5bc99ffd183fa20
+compute	f4aa178bc67c9793
+compute	a705c4c965e1951b
+compute	1aeddc2ea7e949ec
+compute	f8b96bf53f69f36c
+compute	e670e57017540d2a
+compute	21e464d5d796db91
+compute	2a75175128bd5452
+compute	3da869c186e166e3
+compute	33e114e82c105cc5
+compute	3d1156f8d433a8d9
+compute	ee2792e76ff6da42
+compute	02747fe152d22bf0
+compute	eab1c9327b2e8cda
+compute	e099766db479a0a2
+compute	faf3900627fb269b
+compute	5e8693ac92db0ab8
+compute	200a264284ed9ec3
+compute	777b8e4bce0a3ffb
+compute	d6b7555b2954b611
+compute	3f112c09cddebeff
+compute	521eb18aec214ca3
+compute	7fe79ab7000b4149
+compute	37821d252ddfc603
+compute	e150f12e3257fd8e
+compute	c526d3129186a4db
+compute	437812175d7d74b2
+compute	65db0a133f8c6da3
+compute	8e541f0374213129
+compute	d30d325c632a122d
+compute	117244e7f1ee176c
+compute	1e59216c06016568
+compute	07e4726883e68abb
+compute	cfe752708cabbe32
+compute	501f9f7ea7474cb9
+compute	76240c2ec8ffa8c7
+compute	e988c602f2d0caa4
+compute	d672b256eff24ad9
+compute	23fc549232629a6d
+compute	ee69f4e30573ffc8
+compute	d4160235381f9548
+compute	0d3b604c8029ef64
+compute	fce20fa33edf9b52
+compute	887bfd2ac2c4368d
+compute	5edab255d9b3511f
+compute	57d89c72693a3bab
+compute	5097932ac2e11a9c
+compute	1cd508bd75e4be84
+compute	4e0fd6025befde0a
+compute	9113e5bcb1af4210
+compute	13fd1fe0408bc954
+compute	cf023cf74f57381d
+compute	ca449cb0fba451ad
+compute	bd354aa8ced827d7
+compute	5788f77703b36614
+compute	6c6c0ca893a39c62
+compute	2656836b97202613
+compute	5f89e9c846cfced4
+compute	8db84d52e77529e3
+compute	c8755a94d2ccf4f3
+compute	d25c4711fbdd262b
+compute	dd16549f69592de4
+compute	056f858250443b21
+compute	a0bc8bef9aa9fa7c
+compute	2a8caa44f37350f7
+compute	472baead7bd7e4e2
+compute	b115cabd42accb22
+compute	e10d0f8c8a456867
+compute	70237653c617385d
+compute	89ffdc81f2db742c
+compute	bbd0cb17933bce21
+compute	5114112b0b28d329
+compute	8f0cf95981ddf3b2

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An ocarina (a generic transverse vessel flute: mouthpiece, voicing window, finger holes), in the mountains' greens: the Ocarinas background (BananaBackgroundView mode 3) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FF78AD89" android:pathData="M35,50 C36,41 48,36 60,37 C76,38 87,46 87,56 C87,67 75,75 60,75 C47,75 37,69 35,62 L26,60.5 C22.5,60 21,58 21,55.5 C21,53 22.5,51 26,50.5 Z" />
+    <path android:fillColor="#FF386D50" android:pathData="M34,60 C38,67 47,75 60,75 C75,75 87,67 87,56 C84,63 74,68 60,68 C49,68 40,64 34,60 Z" />
+    <path android:fillColor="#FFBDDCC4" android:pathData="M44,44 C49,40 56,39.5 62,40 C55,41 49,43 45,46 Z" />
+    <path android:fillColor="#FF24513B" android:pathData="M38,47.5 L44,46.5 L44.5,50 L38.5,51 Z" />
+    <path android:fillColor="#FF24513B" android:pathData="M50.4,49 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0 Z" />
+    <path android:fillColor="#FF24513B" android:pathData="M59.4,47.5 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0 Z" />
+    <path android:fillColor="#FF24513B" android:pathData="M68.4,49.5 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0 Z" />
+    <path android:fillColor="#FF24513B" android:pathData="M76.1,55 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0 Z" />
+    <path android:fillColor="#FF24513B" android:pathData="M62.0,59 a2.0,2.0 0 1,0 4.0,0 a2.0,2.0 0 1,0 -4.0,0 Z" />
+</vector>

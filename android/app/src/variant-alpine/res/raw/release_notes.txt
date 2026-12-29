@@ -1,0 +1,1200 @@
+## 2.0.896
+- ELDEN RING: fixed the ocean cut/flickering polygon bug (neutralizes the stray clip plane in the forward ocean domain shader at load time, after Elden Native; no shader rebuild needed).
+
+## 2.0.895
+- ELDEN RING: Performance graphics now keeps volumetrics at medium so distant fog keeps its natural colour while keeping the big shadow and lighting GPU savings.
+
+## 2.0.894
+- Added a custom Save root folder option under Folders (applies to all games without a per-game save override as <root>/<title ID>, offers to copy existing saves safely without deleting the originals, and keeps your saves outside app storage across reinstalls).
+
+## 2.0.893
+- ELDEN RING: expanded Lighter shading coverage to include ambient occlusion blur and post-processing passes (~8.2 ms of the frame covered while keeping geometry, shadows and menus sharp), and added a live Boost option that turns it on only when the GPU is busy.
+- ELDEN RING: added a Performance graphics option (keeps textures, lighting, effects and shaders at medium while trimming shadow maps, ambient occlusion, water, volumetrics, blur and depth of field), plus adaptive GPU clock floor to keep temperatures lower.
+- ELDEN RING companion: now respects custom save folders and secondary user profiles.
+- Mario Kart World & all games: enabled Mesa's on-device shader disk cache across every Alpine game (less shader stutter across boots and areas) and adaptive GPU clock floor on Mario Kart World to reduce heat throttling on 12 GB devices.
+
+## 2.0.892
+- ELDEN RING's second screen keeps your records now: sites of grace, great foes, weapons, armour, talismans, spells, spirits, Golden Seeds and a lot more. It ticks them off by itself from your save, and shows roughly where the rest are.
+- Under Grace there are guides: people's stories step by step, ways to places like the Altus Plateau or the Haligtree, how things work, and what you can't undo. Later steps stay hidden until you ask for them.
+- Pick a place, a foe or a step and the light on the map leads you there. Your lost runes are on the map too.
+- Sites of grace and great foes can be shown or hidden on the map.
+- Items from Shadow of the Erdtree have their names now.
+
+## 2.0.891
+- ELDEN RING's second screen is the game's own menu now. The map is what you see first: it's painted in as you find map fragments, just like in the game, with you on it and the guidance of grace pointing the way.
+- Hold a finger on the map to put down one of the game's stamps. Tap a place to see what's there.
+- Inventory and Status show your own bag and what you're wearing, read from your save. Strengthen shows which stones your weapons need next and how many you have.
+- Arriving somewhere new, felling a great enemy or finding something is called out like in the game.
+- Moving around the map or tapping something doesn't reset the page anymore.
+
+## 2.0.890
+- ELDEN RING companion: live progress tracking straight from your active save slot — automatically follows your character name, level, runes, stats, play time, and current location with a live beacon on the Map tab.
+- ELDEN RING companion: flasks, Sacred Tears, Golden Seeds, Scadutree Blessing, Revered Spirit Ash, Memory Stones, Talisman Pouches, Whetblades, Bell Bearings, Great Runes, Remembrance bosses, and Smithing Stone counts now sync automatically, with an "In Bag" filter in the Item Compendium and an auto-populated Journey Log.
+
+## 2.0.889
+- ELDEN RING companion: added an interactive map stitched from your copy's map tiles (The Lands Between, Underground, and Land of Shadow) with pan, pinch-zoom, region pins, and tap-to-place custom marks.
+- ELDEN RING companion: added an Items tab with upgrade trackers (Golden Seeds, Sacred Tears, Scadutree Fragments, Revered Spirit Ashes, Memory Stones, Talisman Pouches, Whetblades, Bell Bearings) and a searchable Item Lore book read from your copy's text archives.
+- ELDEN RING companion: added a chronological Journey Log, real Great Rune medallions and tab icons decoded from your copy's UI sprite sheets, and moved Options to a compact corner button so the tabs stay clean.
+
+## 2.0.888
+- Pokopia: lower GPU load and heat in busy towns — the GPU clock floor now relaxes during idle gaps (like Ocarina of Time), the brightness histogram runs every 4th frame, and Boost kicks in earlier at 12 ms to keep temperatures and CPU clocks steadier.
+
+## 2.0.887
+- Pokopia companion: items that share a model ID in the game's item table (like Furnace Kit and 2,000+ other kits and variants) now show their real icon instead of a letter placeholder.
+
+## 2.0.886
+- Pokopia: removed short-yield sleeps that were making the main thread back off and starve the GPU; keeps the Boost lighting/fog/SSAO savings and shader constant folding.
+
+## 2.0.885
+- Pokopia companion: discovers item pictures directly from the game's asset table for items not listed in the built-in index, and refreshes box item strips as pictures finish loading.
+
+## 2.0.884
+- Pokopia: Boost now covers deferred lighting, fog and ambient shade too (about 5 ms less GPU work in a heavy town), while keeping geometry, outlines and text at full sharpness.
+- Pokopia: short yields for the main and task threads, plus lossless shader constant folding.
+
+## 2.0.883
+- Pokopia companion: tap any box or its Show all button under Items > Boxes to expand and view every item inside it, and expand items stored across more than 4 boxes.
+
+## 2.0.882
+- Fixed a crash at startup when a game uses more than 8 submissions in flight (Pokopia and ELDEN RING).
+- The command encoder thread no longer shares the fastest CPU core with the replay thread, so both can run side by side (helps Pokopia, Mario Kart World, Bananza and others).
+- Pokopia queues more submissions ahead now.
+
+## 2.0.880
+- ELDEN RING: fixed a crash during shader preparation when scanning the game's program.
+
+## 2.0.879
+- Your other games don't need to be prepared again. 2.0.877 and 2.0.878 asked for that by mistake: a change meant for ELDEN RING alone made every game look out of date.
+
+## 2.0.878
+- ELDEN RING: copies of 1.0.1 that call themselves version 131072 can be prepared too. It's the same game.
+- ELDEN RING's second screen uses the game's own letters, read from your copy.
+
+## 2.0.877
+- ELDEN RING Tarnished Edition can be added now (1.0.1, the first try, so expect problems). Its shaders are unpacked with the game's own code, so the first preparation takes a while.
+- ELDEN RING on the second screen: where grace points next, the lands and the foes you have beaten, runes for your next level, smithing stones, and marks for places to come back to. What is ahead has no name until you tap it.
+- ELDEN RING: Resolution, World at 75 %, Lighter graphics and Balanced graphics are on its page.
+
+## 2.0.876
+- Pokopia at 1080p: the game measured the brightness of the whole picture every single frame. It does that every other frame now, which gives the GPU a bit of room back.
+- Pokopia has a Boost option now, under Game options. While the GPU can't keep up, only the soft shadows are drawn a little more coarsely, and everything else stays sharp. It's off by default and can be switched while you play.
+- The first start of Pokopia after this update builds its shaders for the driver again, so it takes a bit longer once.
+
+## 2.0.875
+- Pokopia has a 900p option now, under Game resolution. It sits between 1080p and 720p, and should help hold 60 in a big town while still looking pretty sharp. It applies the next time you start the game.
+- Pokopia also checks which way of drawing is faster on your device while you play and keeps that one. The picture is the same either way.
+
+## 2.0.874
+- Pokopia in a full town should run closer to 60 now. The GPU was often left waiting between frames, so it sat around 50 even where there was room for more. Splatoon Raiders and Orbitals already got the same change. That's under test.
+
+## 2.0.873
+- When the GPU has to reset itself, the game now carries on in more cases. On the Odin 3 the system had already recovered, but the driver gave up anyway and the game closed. That's under test. There can be a short freeze or a wrong picture for a moment.
+- Ocarina of Time could close right after preparing shaders on some phones with their own Turnip driver. A leftover check that nothing needs anymore caused it, so it's gone.
+
+## 2.0.872
+- A small step that resets a counter isn't skipped anymore while its shader is still being made. Skipping it could leave effects with old numbers for a moment on a first start. From Banana Native and Peanuts Native.
+
+## 2.0.871
+- Yoshi's companion is laid out like the book's own creature pages now. Drawings sit on a wash of color with their stars and caption underneath, and discoveries that belong together share a page with the book's title for it.
+- The book's field notes are in it too, on pieces of paper taped beside the drawings. You see them for what you've discovered, and not with hints off.
+- The creatures of a chapter are tabs along the top. The red ribbon marks the habitat you're playing, and one tap takes you back to it.
+- Yoshi is green in the drawings instead of white.
+- The companion reads the book again once after this update, so it can take a moment to open the first time.
+
+## 2.0.870
+- Yoshi's companion has a Collection button on every page. It takes you straight to the habitat's first page with all of its discoveries, however far in you are.
+
+## 2.0.869
+- Yoshi's companion is easier to find your way around in. The first button at the bottom always takes you back to the habitat you're playing, or the last one you played, at the page you left it on.
+- The arrows are bigger, every page says which habitat it belongs to, and tapping the page number goes to the habitat's first page. The contents mark where you are.
+- A new discovery turns to its page from anywhere in the book now, not only when its habitat was open.
+- The faster chapter pages from 2.0.868 stopped working once you had been in a habitat. They come back on every page now.
+
+## 2.0.868
+- Import save: picking a folder of Alpine's own backups takes the newest backup in it now. Before, the whole folder became the save, and Mario Kart World closed after a few seconds at every start since it couldn't read it.
+- A save that's already in that state is put right at the next start. The newest backup inside becomes the save again, and nothing is deleted.
+
+## 2.0.867
+- Yoshi: the chapter pages run faster, around 31 fps instead of 25 on Chapter 1's page on the Thor Max. That's under test. They use lighter models and no blur behind the book, and are drawn at a slightly lower resolution. The habitats stay as they are.
+- Both parts can be switched off in Yoshi's Game options, Faster chapter pages and Chapter pages at 83 %, also while playing.
+- The companion's pages turn like paper now. The page bends, shows its back and follows your finger, and falls back if you let go early. Opening a habitat and going back to the contents turn a page too.
+
+## 2.0.866
+- Ocarina of Time on 12 GB devices: Android could close the game with memory still left, since the home screen kept being restarted next to it. Alpine keeps more memory really free now, as it already did on 16 GB.
+- When the GPU has to reset itself, the game carries on where it can instead of closing. That's under test, and mostly meant for the Odin 3. There can be a short freeze or a wrong picture for a moment.
+- After a game is closed for low memory, the notice offers a setting that saves more when the first one is already on.
+
+## 2.0.865
+- The second screen no longer uses the GPU in Yoshi, Orbitals, Star Fox, Fortune's Weave and Splatoon Raiders. It leaves the GPU to the game, though the short freezes from a GPU reset aren't fixed by it and are still being looked at. The live maps in the other games stay as they were.
+
+## 2.0.864
+- Yoshi: the companion reads like the book now. Every habitat has its own pages to turn, with the game's large drawings, their captions and the book's strange writing around them. Swipe or use the arrows.
+- What you haven't found yet stands there as a shadow, and its text stays unreadable until you ask Mr. E for a hint. The hint is then written on the page for good. With hints off there's only a question mark.
+- A new discovery turns to its page by itself and is drawn in while you watch. Tap any drawing to see it large.
+- 43 discoveries that only had a check mark have their pictures now.
+
+## 2.0.863
+- When the GPU stops responding, the report now also says whether it was the copy to the screen, a texture upload or a generated frame. On the Odin 3 the game's own work was always finished at that point, so this should show what's left.
+
+## 2.0.862
+- Yoshi: the chapter pages run slower than the habitats, since they draw far more. Alpine now times two ways of drawing there and keeps the faster one, which is under test. The picture stays the same.
+
+## 2.0.861
+- Yoshi: three shaders that couldn't be made before are made now, and a shader that fails doesn't hold up the rest of the first set anymore. Preparing the game goes through on its own without having to tap Try anyway.
+- After an update, shaders that failed with an older version of Alpine are tried once more while you play.
+
+## 2.0.860
+- Mario Kart World 1.8.0 that comes as an update isn't called an unsupported version anymore.
+- When a game stops because its file has blank parts, Alpine remembers it and says so before the next start.
+
+## 2.0.859
+- Yoshi: Prepare makes the shaders of the opening and the first chapter with the game now, so a first start doesn't begin half empty. It only opens the parts of the game they are in, which takes minutes instead of failing after a long search. What later places need is still made while you play.
+- If those shaders can't be made for some reason, the game is finished without them instead of leaving a failed card.
+- A game that needs shaders while another game is being prepared gets them first. The preparing waits and goes on by itself when you close the game.
+
+## 2.0.858
+- Yoshi: the companion has its pages. The habitat you're in opens by itself, with your stars, its Smiley Flowers and every discovery, the ones you made in colour. Tap one that's missing and Mr. E reads the game's own hint for it, no tokens needed. The contents show each chapter, the stars it asks for and how far you are with every creature. How much it gives away can be changed in the corner of the page.
+- When shaders are being prepared for a game while you play it, the game now says so and goes on asking for what it needs. It gave up after a while before and stayed without a picture.
+- Finishing a Prepare without shaders doesn't leave a failed card behind anymore.
+
+## 2.0.857
+- Alpine opens again after a game's shaders could not all be made: it had kept 18 MB of messages about it and ran out of memory at every start.
+- Building all shaders ahead can work for games that keep them inside their files, like Yoshi. It is slow there and the game does not need it.
+
+## 2.0.856
+- Yoshi: the start of a companion for the second screen. It has the book's cover for now, its pages are being written.
+
+## 2.0.855
+- Yoshi and the Mysterious Book can be added now (update 1.0.2). It's the first try on Android, so expect problems. Shaders are made as you play, so things can be missing for a moment in new places.
+
+## 2.0.854
+- Turning off the second screen in the in-game menu doesn't get your game closed anymore. On the Thor and the Odin 2 with a second screen, another app could take over there and Android would then close the game, sometimes within a minute. The screen stays black now.
+
+## 2.0.853
+- Tags in Orbitals are commands now. Hold R and point at something, and a word on the screen says what your partner would do there: HOOK or BEAM a target, USE a lever or door, or GO HERE. Press A to tell them.
+- There's one command at a time and a new one replaces the last. After GO HERE they wait there. R and up on the D-pad has them follow you again.
+- If you swap while you're holding a tool on something, whoever you leave stays put and keeps holding it for as long as you want. The last builds had them let go and fly closer.
+- Your partner finishes lining up with a target now. The game ignored their small stick movements before, so they'd stop a bit off and never fire.
+- Swapping with R is more forgiving, you can hold it for up to 0.9 seconds.
+
+## 2.0.852
+- Adding a game again doesn't stop with "Permission denied" anymore when an earlier attempt left files behind that the app isn't allowed to touch.
+- When Android closes a game without giving a reason and the phone was almost out of memory, the notice says so now.
+
+## 2.0.851
+- Tagging in Orbitals goes by your crosshair now, so it takes whatever is closest to it. Before this it went by the middle of your view, which is a bit higher.
+- The CPU partner puts targets on their own crosshair too.
+- Holding R to see what you'd tag and then letting go doesn't swap players anymore. A quick press of R still does.
+
+## 2.0.850
+- The marks on tagged targets in Orbitals are in the right place now. They were drawn as if your view was the whole screen instead of your half of it.
+- While you hold R, a white mark shows what you're about to tag. It also has to be closer to the middle of your view now, and bars next to each other count as separate targets.
+- When you swap while using a tool, the partner carries on with it properly. They keep the robot powered or stay on the same target instead of standing still with the trigger held.
+- After helping with something in space, the partner flies straight on to you. Before this they'd often fly back to where they left off first.
+- They boost to targets that are far away, and top up the robot earlier while it runs on a short charge.
+
+## 2.0.849
+- Orbitals' CPU partner follows you in space again. Since the stronger aim they'd stay behind and work on whatever you happened to point at while you flew off. Now they come after you first and only help when they're near you, or when you're shooting at your half of something.
+- A tag brings them in close before they use their tool. If it doesn't work they try again from another side, and this works after Stay too.
+- Tagged targets have a mark in the game now. It's yellow when it's tagged, blue while they work on it and red when it needs the other tool.
+- Tagging goes by what's in the middle of your screen, so it should pick what you're pointing at. Pressing it twice doesn't remove the tag anymore. Untag on the second screen or Come clears them.
+
+## 2.0.848
+- Tagging a target in Orbitals is on R + A now instead of R and the right stick.
+- You can pick your own buttons for tag, follow, stay, come and use, under Shortcuts in the companion's options. L, R, L3, R3 and minus can also work alone, without holding the swap button.
+- The CPU partner holds the boost in space the way you do now, until it's empty, and then lets it fill up again. Before this they pressed it in short bursts.
+- If you're holding the boost while you swap in space, whoever you swap to keeps boosting.
+
+## 2.0.847
+- You can tag things for Orbitals' CPU partner now. Point at a target and press R + A, and they keep working on it until it's done. If it's too far away they move closer first.
+- You can tag up to four at once, and tags stay when you swap. There's a Tag button on the second screen too, and it says when a tag needs the other tool.
+- Aiming in Orbitals snaps onto targets more easily, holds on longer and works from a bit further away, for both of you. It's set to Strong for now, and the companion's options also have Strongest and the game's own.
+
+## 2.0.846
+- When Android closes a game because it stopped responding, the log now says what the app was waiting for. That was missing from a Mario Kart World report, so its cause couldn't be found.
+- When the graphics chip hangs, the log now names what it was drawing at that moment. This is for the Ocarina hangs, it doesn't fix them yet.
+
+## 2.0.845
+- Orbitals' CPU partner doesn't stop to shoot at random things in the level anymore. The last build had them trying the beam on almost everything, which also hid the bars from them.
+- If you leave one of them holding their tool on something and swap, they keep it there while you do the other half.
+- After the ship's seats they take the right way down to you instead of walking off along the upper deck.
+
+## 2.0.844
+- Orbitals' CPU partner moves closer when their tool can't reach or lock on yet. Before this they'd stay back and fire at a bar from too far away.
+- They use the Scrap Hook the way it works in the game now, shooting with ZR and then pulling with ZL until the bar gives way.
+- They try the Beam Cannon on things that can be broken even if the game doesn't help with aiming there, like the crystals in a doorway. They leave mines alone while you're next to them.
+- They start on Follow every time now instead of remembering Stay from the last session.
+
+## 2.0.843
+- Orbitals' CPU partner has a job of their own now instead of only following. When one of you is inside and the other is out in space, the one with the Beam Cannon stays near CH1B1 and keeps it powered through the windows. If you're the one outside, they go ahead with CH1B1 along the way you've walked before.
+- They use their tool on what only that tool works on. If you hook a bar, they heat it, and they work on what's around while you stand and wait. Hold R and press left while you look at something and they hit that one right away.
+- They remember where the two of you walked and flew in a level and which spots the beam gets through from, also after a restart.
+
+## 2.0.842
+- R swaps between the two in Orbitals now, since it's quicker than clicking L3 and the game doesn't use it while you play. Hold R and press an arrow for the orders: up for follow, down for stay, right for come here, left for use this. If you'd rather have L3 back, it's under Players on the second screen.
+- Orbitals' CPU partner no longer stops following after you swap characters with a button held. They were quietly told to stay before, and nothing said so.
+- With the Beam Cannon they fill CH1B1 up when it runs low and keep following you in between. The last build looked for the wrong robot, so it never happened.
+- They find the markers of their own objectives now, and look for the best way to use the boost in space so they fall behind less.
+
+## 2.0.840
+- Leaving the game should no longer make Android say Alpine isn't responding. The shader cache is now saved after the game has stopped, not while it's still drawing.
+- Preparing shaders can't get stuck anymore. If one shader never finishes, the game starts without it after three minutes. Slower phones also spend at most ten minutes on the extra shaders per start and pick up where they left off next time.
+- On 8 GB devices, Ocarina of Time frees unused textures much faster when memory is almost gone.
+- Orbitals' CPU partner reads their own objective now. They pick up the tool they're told to, use what only they can use, and go ahead to the marker when you stand still for a bit. With the Beam Cannon they keep CH1B1 powered while you move on.
+- They also shoot now, from the ship's gun while you fly and next to you in space. Before this they often didn't if you started the game already sitting in the ship.
+- Ocarina of Time spends less time on its grass and plants, and they look the same. The first start after this update takes a bit longer, since those shaders get made again.
+
+## 2.0.836
+- Orbitals has a CPU partner now, and it's experimental. When you play on your own, pick Follow on the second screen and the other one comes with you. They go the way you went, copy your jumps to get over gaps, follow you through the ship's doors and help with things that need two people. They can still get stuck or do something odd, and L3 swaps to them any time.
+- You can give orders from the controller too. Hold L3 and press an arrow: up for follow, down for stay, right for come here, left for use this.
+- In the ship you fly and the CPU partner has the gun. That part is brand new, so it might miss things or shoot at the wrong ones. If you'd rather do it yourself, the second screen has Do both and Take turns.
+- Orbitals should run a bit faster in the settlement, since a lot of the picture was drawn in small pieces that can be drawn in one go.
+- Ocarina of Time on 8 GB devices: opening the game again right after it closed for memory no longer leaves it with less room than before. Alpine also lets go of textures a bit earlier when memory runs low.
+- The included GPU driver is updated. The shaders that are already built stay, so there's nothing to wait for.
+- Frame generation should look more even in Orbitals, though it can add a small bit of input delay. It also works with a 20 fps cap in every game now.
+- Turning off the second screen on a device that has one built in leaves it black now, since leaving it open could get the game closed when memory ran low. A TV or monitor still shows the game.
+- If a game crashes because its update is missing, or because the device's own GPU driver crashed, Alpine says so now.
+
+## 2.0.825
+- Orbitals is in, as a first try. It's a game for two, but you can play it on your own too: on the second screen, pick Just me and one controller plays both. Take turns and swap with a click of L3, hold L3 and R3 in to move both, or use a thumb for each.
+- With someone next to you, the second screen can be the second controller. It looks like the game now, with its own lettering, faces and signs, all read from your copy. The rest of it is your ship's console: what each of you has to do, your tools and air, where the other one is, and what was just said, all straight from the game.
+- Orbitals runs at 20 to 30 fps on the Thor Max for now, and the busiest views sit near 20. Only the opening areas have been played so far.
+- If a GPU driver you picked doesn't load on your device, Alpine says so now. Before this it quietly used the one built into Android.
+- Alpine catches more damaged game copies before you play. A copy that's only missing a couple of large files is found now too.
+- On 8 GB devices, Ocarina gives back more texture memory when the device is almost out, so Android has less reason to close it.
+- Playing on the bottom screen shouldn't get the game closed as not responding anymore when you press a button.
+- On an Odin 3 or another Snapdragon 8 Elite device, it's worth trying the Turnip v27.0.0-R4-patched driver if Ocarina closes after a few minutes. One player got 38 minutes out of it on a tablet with the same chip, which is a lot longer than the other drivers so far. Let me know how it goes.
+
+## 2.0.800
+- Ocarina of Time should freeze for less time when an area appears, once you've been there before. Alpine remembers which textures it needed all at once and gets them ready while the screen is still loading.
+
+## 2.0.797
+- If a game file didn't copy over completely, Alpine says so before the game starts now and asks you to copy it again. Before this it would start and then crash later on, which looked like a problem with Alpine.
+- Starting a game before its shaders are ready is harder to do by accident, since the picture can stay black for a while that way. Alpine offers to prepare them first, and you can still start anyway.
+
+## 2.0.796
+- There's a new Alpinist theme under Settings, Appearance: forest green and gold, with a compass ring around the game you've picked that turns as you go from one to the next. It's a nod to the watch Alpine is named after.
+
+## 2.0.795
+- Ocarina of Time should run out of memory less, mostly in Hyrule Field on devices with 12 GB or less. The grass takes about a third of the memory it used to there and looks the same.
+- Leaving Alpine while it's getting shaders ready doesn't freeze it anymore. It picks up where it left off when you come back, which matters most the first time you start Ocarina of Time since that part takes a while.
+
+## 2.0.790
+- Another 507 Splatoon Raiders shaders are ready ahead of time, so there should be fewer long freezes when you get to a new area.
+- The log says more about the short GPU freezes in Splatoon Raiders and what's using memory, which helps with fixing both.
+
+## 2.0.789
+- Playing on a TV or monitor is easier. With one plugged in, open the in-game menu and pick Turn off second screen, and the companion or black cover leaves it so the game can show there. Alpine remembers it for that screen, so you only do it once.
+
+## 2.0.788
+- Splatoon Raiders clears out old images quicker when memory runs low. In longer raids they could pile up faster than Alpine removed them, mostly on 12 GB devices.
+- Touching the companion on the second screen is less likely to get the game closed when memory is tight.
+- If there isn't much memory free before a game starts, Alpine says so first. You can still play anyway.
+- Reports say how the game ended in English now, whatever language the app is in, so they can be sorted properly.
+
+## 2.0.787
+- Picture size stops at 100 % and 50 % now. Before this, one tap too many on its arrow went from 100 % straight to 50 %, and the game showed up small in the middle of the screen.
+
+## 2.0.786
+- A report or a log summary no longer says the game had to close when the GPU only got stuck for a moment and the game went on.
+
+## 2.0.785
+- Splatoon Raiders: the game's own threads hand over to each other quicker, the same way Ocarina of Time and Mario Kart World already do on Alpine, which should help raids hold a steadier frame rate.
+- Another 665 Splatoon Raiders shaders are ready ahead of time, so there should be fewer hitches on the later raids.
+
+## 2.0.784
+- Splatoon Raiders should run faster in raids with a lot of ink. The game checks how much ink is on the ground hundreds of times a frame, and Alpine handles those checks together now instead of one by one.
+
+## 2.0.783
+- Splatoon Raiders should hold a steadier frame rate in raids. Frames go to the screen as soon as they're drawn now, and the GPU gets its work sooner instead of waiting around.
+- Splatoon Raiders also gets 1,710 shaders ready ahead of time, so there should be fewer hitches when you see something for the first time.
+
+## 2.0.782
+- Splatoon Raiders runs a lot smoother. The game froze for up to a third of a second about once a second while Alpine cleaned up old images, and that's fixed.
+- Splatoon Raiders companion: Next shows who's waiting right under the raid, so there's nothing to tap before you head out.
+
+## 2.0.781
+- Splatoon Raiders companion: it wears the game's own menu pieces on the device now. Until this version it showed plain boxes.
+- When you head out on a raid while Next is open, that raid's page opens by itself, so you can see who's waiting.
+
+## 2.0.780
+- Splatoon Raiders companion: pick how much help you want. No hints keeps it to your progress, what you carry and what things cost. Light hints gives you a nudge, with the rest a tap away. Full guide shows where to go, how to beat them and where everything is. It's under the screw at the top.
+
+## 2.0.779
+- Splatoon Raiders companion: it reads your progress straight from the game now, so there's nothing to tick off. Raids you've cleared, scrolls, compasses, relics, gadgets and ship upgrades fill in by themselves, and new islands show up once you get there.
+- It knows what you're carrying too. Build shows how many you have of each material and says when something's ready to build.
+
+## 2.0.778
+- New: Splatoon Raiders can be added. This is very early. It starts and runs in Banana Native, though slowly, and it hasn't been tuned for Alpine yet, so start at 720p.
+- Splatoon Raiders companion: it's put together from the game's own menus, all read from your own copy. Next shows where to go and what you're still missing. Raids and Salmonids show who's waiting and how to beat them.
+- Build has what every gadget and ship upgrade costs. Tap one to save up for it, and it tells you the best place to get each material. Find has the materials, relics, scrolls and compasses. Later islands stay hidden until you get there.
+
+## 2.0.776
+- Report a problem sends the log straight to Alpine now, so there's no more saving a file and attaching it somewhere. Pick what went wrong, add a note if you want, and tap Send. You get a number you can mention if you want to talk about it.
+- Reports are private, and names, emails and network addresses are taken out before anything leaves your device. Nothing sends unless you tap Send, or turn on sending one when a game stops on its own.
+- If you're offline, the report waits and goes out the next time you open Alpine.
+
+## 2.0.775
+- Merry Christmas! Alpine is dressed up for the holidays, with lights, snow and a bit of red. It goes away by itself in January, and you can turn it off or keep it all year under Settings, Appearance, Christmas theme.
+- Settings are a lot quicker to change now. Most rows have arrows, so one tap goes to the next option and you see it right there. Tapping the row still opens the full list with what each one does. On a controller, left and right do the same.
+- The settings people change most, like resolution and frame rate, are right on the home screen under Play.
+- Text is bigger everywhere, and there's a Text size setting under Appearance if you want it larger still.
+- Ocarina of Time companion: looks like part of the game now. It uses the game's own pause menu, letters, icons and map parchment, all read from your own copy. Songs show up on the ocarina's score, and the Journal has your hearts, heart pieces and magic.
+- Ocarina of Time companion: temple maps finally show the actual rooms, one floor at a time, and it follows you between floors. Before this it was only showing the shadow under the map, which is why it looked black.
+
+## 2.0.774
+- Settings are easier to get around. Everything about the picture and speed is under Performance, the controls are split into touch, controller and in-game panel, and a game's page starts with the few things people actually change.
+- New: Report a problem, under Help and on each game's page. Pick what went wrong and the right log is already there. When a game stops on its own, the notice has the same button.
+- New: Mark this moment, in the in-game menu. If something flashes or looks off, open the menu and tap it. The log keeps the exact time and a picture, which makes it a lot easier to find.
+- Games without a picture get one now. Alpine takes it from the game itself the next time you play, or you can pick a moment with Use as Home picture in the in-game panel. Plain NSPs show their own icon too.
+
+## 2.0.773
+- Pokémon Pokopia on 8 GB and 12 GB devices: it should stop closing on its own as much. The game holds on to a lot of memory it never uses, and now that gets packed away before Android runs out. This is new and still needs testing on 8 GB, so logs would really help.
+- Alpine no longer checks old shaders in the background while you play. That could take up to 700 MB of memory.
+- Ocarina of Time on the 16 GB Thor: should be fewer short freezes after an area loads. Android kept restarting the home screen when one part of the memory ran out.
+- The wiki button opens Alpine's own page now, with how each game runs and where to report a problem.
+
+## 2.0.772
+- Ocarina of Time companion: temple maps aren't blacked out anymore. Rooms you haven't been to are dimmed and light up as you walk. With "No spoilers" they stay hidden, but more opens up around you.
+- Ocarina of Time on the 16 GB Thor: the memory change from 2.0.771 kept throwing out textures the game still needed, which made it slower. Now it leaves those alone.
+- Ocarina of Time companion: the map takes less power away from the game.
+
+## 2.0.771
+- Ocarina of Time companion: trying out notes no longer gives away songs you haven't learned. To add one, tap all of its notes, then Add. If one got in by accident, tap it and take it out.
+- With "No spoilers", songs only show their notes, not what they do. "As I play" leaves out their secret uses until you've found them.
+- Ocarina of Time on the 16 GB Thor: keeps some memory free while you play. Android was running so low it kept restarting the home screen in the background, and the short freezes seem to come from that.
+- Ocarina of Time: should stop the burst of mist after a short freeze. When the GPU stalled, the app drew the next frame before the game had its light and fog ready.
+- Ocarina of Time: should fix bursts of white mist and some one-frame flashes. The GPU could keep reading a texture after the app had already thrown it away.
+
+## 2.0.763
+- Ocarina of Time companion: no more spoilers unless you ask for them. The guide now opens up as you play. Areas, songs and things to find show up once you've been there, and nothing about later in the story is mentioned before you get to it.
+- Tap something to get a hint, then "Tell me how" if you want the full answer. "Show on the map" puts an area's pins back.
+- Dungeon maps fill in where you've walked. "Whole map" shows all of it.
+- Learned a new song? Tap its first three notes on the Songs page to add it. Most of them also add themselves later.
+- Want it all like before, or nothing at all? Pick "Everything" or "No spoilers" in the Journal.
+- If you're already far into the game it starts mostly hidden, so set it to "Everything" once and you're good.
+
+## 2.0.762
+- Ocarina of Time: frames go to the screen in a steadier order. This should look smoother, and stop places like Kakariko from dropping to 20 fps when the Thor could do more.
+- Ocarina of Time: the shader cache is cleaned up when you pause or leave the game. Before it could happen while you were playing, with two short freezes.
+
+## 2.0.761
+- Pokopia companion: fixed the wrong names for Pokemon hiding at a habitat. 760 was off by a few places in the game's list, so a Vespiquen showed up as Rampardos.
+
+## 2.0.760
+- Pokopia companion: the radar can tell you who's behind the shaking grass before you check it, and where it is. You get a heads up when someone new is hiding. (Pokopia 3.0.0 only for now.)
+- New filters under the radar: All, Hiding and New. With Hiding on, there's a list of every habitat in the area: who's hiding, who lives there and which ones still have room.
+- Don't want spoilers? Turn on "Hide what I haven't found" in Options and it only says someone new.
+- This part hasn't been tried on a device yet, so tell us if it gets one wrong.
+
+## 2.0.759
+- Ocarina of Time: fewer small hitches while you walk around. Every bit of new scenery made the app look up its whole memory map again, 10 to 40 ms each time. It remembers it now.
+
+## 2.0.758
+- Fortune's Weave companion: fixed it reading the game's story flags from the wrong place. It could say things were open or done when they weren't, and show people you haven't met yet. The new opening pages in 757 never showed up because of this.
+
+## 2.0.757
+- Fortune's Weave companion: the opening chapters have something to look at now. Today shows your team, what opens up in the next chapters and a tip or two. In the prologue you can compare the four paths before you pick one, no story spoilers.
+- In a battle it shows what kinds of foes you're up against, and who on your team has the right weapon for them.
+- Tap anyone to see what they're good at, how they grow, what they learn next and which classes suit them. This works for the whole game, not just the start.
+- We haven't seen the new parts on a device yet, so tell us if a number looks wrong.
+
+## 2.0.756
+- Fortune's Weave: a fix for weird lighting around torches in caves. Small blocks of the picture could use the wrong torch's shadow. We haven't seen it on a device yet, so tell us if it's still off.
+
+## 2.0.755
+- Fortune's Weave companion: fixed it saying it can't read your version. It was looking for the game's text files under the wrong name.
+- The How this screen works part is a lot shorter and simpler.
+
+## 2.0.754
+- Fire Emblem: Fortune's Weave has a companion on the second screen, made to look like the game's own menus. Today shows what's worth doing now, what the week still offers and what's coming up. People shows who you can recruit, what they still need, and which gifts in your bag they'd love. Quests and Find show where to get things. No spoilers: people and places stay hidden until you find them, unless you turn that off.
+- The companion only reads your game, it never changes it. The first time it opens it takes a little while to load the game's fonts and portraits.
+- Fewer shader freezes in Fortune's Weave, Bananza and Pokopia, using what our own runs needed.
+
+## 2.0.753
+- New game: Fire Emblem: Fortune's Weave (update 131072). It plays at 30 fps like on the console. It's early: we haven't run it on this build yet, so expect shader freezes on the first run.
+
+## 2.0.752
+- Ocarina of Time: fewer half second freezes where fog or other effects pop in right after. Some shaders Alpine thought were ready weren't, so now it checks all of them. The first start after this update takes longer, once. Only on the 16 GB Thor for now.
+- Ocarina of Time: when the GPU gets stuck and resets, the log now says which part of the frame it was on. That's the freeze with a flash. It's not fixed yet.
+
+## 2.0.751
+- Ocarina of Time: picking a graphics preset now also clears Foliage distance and Shadow range in Advanced, so you get all of the preset. If you changed either one, the preset says Custom until you pick one.
+
+## 2.0.750
+- Ocarina of Time has four graphics presets now, at the top of its page: Fastest, Balanced, Quality and Original. Balanced is what you've been playing. Quality and Original bring back more of the game's own shadows, grass and distances, and run slower in big areas. If you had Full quality on, you're on Original.
+
+## 2.0.749
+- Ocarina of Time has a Full quality switch at the top of its page. It brings back the game's own shadows, grass and distances, which Alpine turns down so it runs smoother. It's off by default, and it will run slower in big areas.
+- The companions for Donkey Kong Bananza and Pokémon Pokopia look like part of their games now. They use the letters and icons from your own copy, so nothing from the games is in the app.
+- Donkey Kong Bananza and Pokémon Pokopia: more shaders are built before you play, including the one behind a 2 second freeze in Pokopia.
+
+## 2.0.748
+- Pokémon Pokopia: fixed a crash that could hit right after a new Pokémon is registered. The app could write an old picture over memory the game was already using again.
+- Ocarina of Time, Mario Kart World and Donkey Kong Bananza hand memory back the same way, so they get the same fix.
+
+## 2.0.747
+- Pokémon Pokopia's companion now tells you how to find who you're missing: tap a Pokémon in your Pokédex to see which habitats bring it and how often, or tap a habitat to see what it's made of and who comes.
+- The Pokédex uses the game's own numbers now, with Bubbly Basin and the events in lists of their own. Habitats that bring the most new Pokémon come first.
+- Pokémon Pokopia: nearly 300 shaders are now built before you play instead of while you play, so a fresh install should freeze less.
+
+## 2.0.746
+- Pokémon Pokopia has a companion for the second screen. Nearby is a radar: Pokémon you don't have yet come first, and you can tap anyone to follow them. Items lists everything in your bag and boxes, and shows you the way to the box something is in. Collection keeps track of your Pokédex, habitats, recipes and dishes. Town shows your coins, rewards to pick up and who's making what.
+- You can hide the names of things you haven't found yet, in the companion's options.
+
+## 2.0.745
+- New game: Pokémon Pokopia, version 3.0.0 or 2.0.1. Add your own dump and tap Prepare like any other game. Not played on our Thor yet.
+
+## 2.0.744
+- Donkey Kong Bananza: the radar comes back after a bonus room too. In rooms without any bananas it now says so.
+- Donkey Kong Bananza, Mario Kart World and Star Fox: thousands of shaders are now built before you play instead of while you play, so a fresh install should freeze a lot less. The first start takes a few minutes longer, once. You can skip it. (Not for Mario Kart World on 8 GB phones.)
+
+## 2.0.743
+- Donkey Kong Bananza: the radar keeps working when you go through a battle or challenge door, and when you come back out.
+
+## 2.0.742
+- Donkey Kong Bananza: less work for the CPU in busy places, so it should run a bit faster and stay cooler on longer sessions.
+- The radar takes less power, and none while you stand still.
+
+## 2.0.741
+- Donkey Kong Bananza: the radar moves smoothly now, and it's the first thing you see. Tap a banana on it to follow it, or skip one you don't want yet.
+- The radar shows a door when the banana is inside a room, and an arrow when it's well above or below you.
+- Bananas that only open after the story don't show up as the closest one anymore.
+- The banana list is sorted by distance, closest first. Following replaces pinning.
+
+## 2.0.740
+- Donkey Kong Bananza: the companion has a radar. It points to the closest banana you're missing, with how far it is and how far up or down. It works inside challenge rooms too.
+- Tap a missing banana for a hint on how to get it and what it's near. You can also follow one on the radar.
+- Five bananas had the wrong name in the tracker.
+- Took back 2.0.739's drawing change. It didn't help and cost a little speed.
+
+## 2.0.738
+- Donkey Kong Bananza: aimed at the slowdowns in the Freezer Layer and other busy spots. Repeated objects, like all those little ice blocks, are now drawn in groups instead of one at a time.
+- The first visit to an area may stutter a bit more than usual while the new shaders are built.
+
+## 2.0.737
+- Mario Kart World companion: your place, lap, coins and items now stay up even if the game's own minimap is turned off. The companion also tells you how to turn the map back on (pause, X, Minimap).
+- Turning the companion screen on or off now takes effect when you come back to the game, without a restart.
+
+## 2.0.736
+- Donkey Kong Bananza and Mario Kart World: should run a bit faster. The busiest part of the app is meant to stay on the Thor's fastest core, but it kept getting moved off it.
+
+## 2.0.735
+- Donkey Kong Bananza: a companion for the second screen. It tracks every banana by layer, shows the ones you still miss by name, and has your fossils, discs, chips and gold. It follows your save, so it updates each time the game autosaves. Turn on Companion screen on the game's page.
+- Donkey Kong Bananza: sharper picture. The game was dropping to a very low resolution most of the time without getting any faster for it.
+
+## 2.0.734
+- New game: Donkey Kong Bananza (update v458752, with or without the DLC). It's an early test. Needs a 12 GB or 16 GB Thor, it uses too much memory for the 8 GB one.
+
+## 2.0.733
+- Ocarina of Time: shorter freezes when a new area loads. The land was copied twice by one core, now it's copied once by several.
+- The log now says if the GPU got reset by Android, which might be behind the short freeze with a flash.
+
+## 2.0.732
+- If a game crashes, its log now says much more about why. If you get one, please send that log.
+
+## 2.0.731
+- Ocarina of Time: fixed quick flashes where the ground or plants went missing for a frame, mostly when the camera cuts or you turn toward a lot of plants.
+
+## 2.0.730
+- Ocarina of Time on the Thor Max: fewer half-second freezes in long sessions. Shaders you'd already seen could still get built again while you played.
+- The first start takes a few minutes longer because of it, once. You can hit Skip any time, and the next start carries on from where it stopped.
+
+## 2.0.729
+- Ocarina of Time: shorter freeze when a big area loads, and it needs a lot less memory while it does. The land was held in memory twice for a moment at every load, which is what closed the game on the 8 GB Thor.
+- Ocarina of Time on the 8 GB and 12 GB Thor: the first start prepares some of your own shaders once more, so the game can run with less memory from then on. You can hit Skip any time.
+
+## 2.0.728
+- Uses less memory on the 8 GB and 12 GB Thor in the first game, so it's less likely to freeze up or close when a big area loads.
+
+## 2.0.727
+- Smoother riding through open areas in the first game. The app was checking every loaded texture about 10 times a frame while an area streamed in, now it's once.
+- Zero-Pop no longer freezes several times in a row when lots of new shaders show up at once.
+
+## 2.0.726
+- Fixed the companion map getting stuck on the last area when you walk back into one you've already been in.
+
+## 2.0.725
+- Busy scenes should run a bit faster in the first game. The GPU was sitting around waiting for work part of every frame, and now gets it sooner.
+
+## 2.0.724
+- Fixed the big flashes that could still show up when a new area loads in the first game.
+- Small speed tweak for busy scenes.
+
+## 2.0.723
+- Way less stutter for new players in the first game. Thousands of shaders are now prepared before you play instead of while you play.
+- The first start takes a lot longer because of it, once. You'll see a progress screen, and you can hit Skip any time. The next start carries on from where it stopped.
+
+## 2.0.722
+- Shorter freezes with Shader pre-compile on Zero-Pop. When many new shaders came at once the game could stop for seconds. It waits half a second at most now, and the rest show up a moment later.
+- On the default setting, things that were already prepared no longer pop in when you walk into a new area in the first game.
+
+## 2.0.721
+- The companion on the second screen no longer closes by itself. On some devices Android rebuilt the game's screen during play, often right as the map showed up, and the companion closed with it and didn't come back.
+
+## 2.0.720
+- Should flash less in the first game, most of all in busy places. In heavy scenes some frames were drawn before the game had finished their lighting. They wait for it now.
+- The log now notes each flash in that game: where on the screen, which colors, and what the app was doing just before.
+
+## 2.0.719
+- New colors. Alpine is bottle green now, with snow, frost and a line of pines at the bottom of the screen. Snow falls lightly behind the menus. You can turn it off in Settings, Appearance, Snowfall.
+- Surfaces that lost their texture for a moment and flashed white should do so less, in every game. The picture is now handed over when a game replaces a texture that is still in use.
+- The newly added game measures which way of drawing is faster on your device in the first heavy scenes, and keeps it.
+- Boost measures itself too. If it doesn't save anything, it switches itself off until you turn it off and on again.
+
+## 2.0.718
+- The newly added game's map now shows every racer with their own face, the way the game's own map does, and marks the right one as you.
+- Lap and coins on that screen are read a new way.
+- The lap clock runs from the start of the race. Races without laps show the race time.
+- Some of that game's vehicle and character surfaces read an empty texture. They now get the right one.
+
+## 2.0.717
+- The newly added game's companion screen reads place, laps, coins and racer faces a new way. In 2.0.716 most of them stayed empty.
+- New Sharp button on that screen. It brings the picture to your screen with a sharper upscaler instead of a plain stretch. It's off until you tap it.
+- Smooth 60 follows motion in finer detail, so fast edges should break up less.
+- At a 30 fps pace, Boost no longer draws surfaces coarser when there is time to spare.
+
+## 2.0.716
+- The newly added game's companion screen shows the race: your place and how it changed, laps, coins, the items you hold, a warning when something comes from behind, lap times and who is nearest.
+- New Boost button on that screen. When the graphics chip can't keep up, surfaces are drawn a little coarser until it can. Outlines and text stay sharp. It's off until you tap it.
+- The pace button there now goes from Free pace to Steady 30 to Smooth 60. Smooth 60 needs your own Lossless.dll.
+- Races should swing less: the busiest thread now stays on the fastest core.
+- The first start after this update rebuilds the graphics cache of that game once, so expect a few hitches in the first race.
+
+## 2.0.715
+- Alpine has a new look. Home shows the game you picked large, with its state in plain words and Play, Game settings and Saves right there. All your games sit on a shelf underneath, with Add game at the end.
+- Games, Settings and Help are now labelled at the top of the screen. L1 and R1 switch between them.
+- Settings are sorted into Display, Controls, Performance, Appearance, Storage, Updates and System. The wiki, the checks, Share log and About are under Help.
+- New colors, a calmer background and larger text rows. The old mountain scene is still in Settings, Appearance, Background, and the grid and list are still there under Home layout.
+
+## 2.0.647
+- Full 2026 collectible catalog audit for the optional Dual-screen companion: updates all 100 tokens and all 36 heart pieces (including reworked time-travel grottos, new region counts, exact requirements, and complete multi-line walkthrough hints inside a scrollable expandable hint card).
+- Extends the one-shot UI minimap draw-stream probe in vka_draw.c to capture vertex buffer / push constants / UBO slots 4-15 for live 60 FPS player arrow extraction, and logs live area transitions in oot_companion.c.
+
+## 2.0.646
+- Removes the boot-prepare timeout in Thorough and Zero-Pop Shader pre-compile modes (DM_VK_PREPARE_MAX_S=0, DM_VK_PREPARE_COLD_MAX_S=0) so full pre-compilation never times out early, polls PrepareScreen twice as fast (150 ms), and displays a clear "All X,XXX shaders ready" confirmation before entering gameplay.
+- Adds a one-shot read-only UI minimap draw-stream probe in vka_draw.c so the optional Dual-screen companion can read the game's exact 60 FPS minimap UV scroll and player arrow transform directly from the rendered HUD.
+
+## 2.0.645
+- Fixes Thorough and Zero-Pop Shader pre-compile modes in GameActivity (sets DM_VK_PREWARM_MAX=65535 and DM_VK_PREWARM_KEEP=65535 instead of DM_VK_PREWARM_MAX=0, which capped the boot prepare count to zero).
+- Locks the optional Dual-screen companion telemetry bridge directly onto the verified live Vector3 player position (+0x38) and facing vector (+0x664) at launch so the player pointer moves immediately at ~30 Hz without waiting for movement-diff detection.
+
+## 2.0.644
+- Adds a new per-game "Shader pre-compile" mode in Game Settings › Performance › Advanced with three choices: Fast (default ~20s boot), Thorough (pre-compiles 100% of cached/known pipelines at boot with a progress bar and Skip button to eliminate area pop-in), and Zero-Pop (full boot pre-compile plus synchronous compilation for unseen shaders so models never glow white or render with missing textures).
+- Increases optional Dual-screen companion telemetry polling to ~30 Hz (33 ms) with smooth exponential position and heading interpolation for the live player pointer.
+
+## 2.0.643
+- Boosts optional Dual-screen companion telemetry polling to ~16 Hz (60 ms) on the Live and Map tabs, reads the verified live facing vector (+0x664) for instant arrow rotation, and rejects unit vectors when locking 3D player position.
+- Adds a tappable expandable full-hint detail card on the Live tab (tap any pin, side-list row, or the bottom hint bar to read the complete multi-line hint and mark it found with one tap).
+
+## 2.0.642
+- Locks the optional Dual-screen companion telemetry bridge directly onto the verified GameDataMgr String64 live area offset (+0x206c) and rejects 1D counters when locking player Vector3 coordinates, ensuring instant live updates on both walking transitions and warps.
+- Fixes era/warp map reloads on the Live tab, auto-resumes live area following on every new area transition, dims the previous map smoothly during extraction, keys harsh white map borders into OLED dark #0B0E14 inside AstcDecoder, and restores the glowing cyan directional player pointer + trail directly on the pure RomFS map.
+
+## 2.0.641
+- Replaces the screen-copy minimap with pure RomFS in-game Area/Dungeon Map rendering (zero 3D gameplay background underneath) on the optional Dual-screen companion's Live tab, with pinch-to-zoom, drag-to-pan, and interactive Gold Skulltula & Heart Piece pins plotted directly on the map.
+- Fixes live area tracking in oot_companion.c by prioritizing era-suffixed String64 entries and ignoring static '/' scene paths on save load, plus logs the String64 table once after save load for exact verification.
+
+## 2.0.640
+- Fixes live area tracking in the optional Dual-screen companion telemetry bridge by diffing the GameDataMgr String64 table across polls and prioritizing live era-suffixed area strings instead of locking onto static scene-path fallbacks.
+- Tightens the default Live Minimap mirror crop, adds a circular bezel mask (with a Mask toggle in Adjust) to cleanly clip out surrounding 3D gameplay background, and supports direct finger-drag crop positioning while Adjust is open.
+
+## 2.0.639
+- Upgrades the optional Dual-screen companion's Live tab to mirror the game's actual on-screen minimap in real time (~8 FPS via Android PixelCopy on a background HandlerThread, zero Vulkan queue stalls) with 1-tap Adjust crop/zoom framing saved across sessions.
+- Displays a side-by-side live current-area collectible tracker (with 1-tap checkboxes, 100% completion badge, and a 1-tap Full Map jump) right alongside the live minimap mirror.
+
+## 2.0.638
+- Upgrades the optional Dual-screen companion telemetry bridge to continuously lock onto the live area String64 buffer (+0x618) and live moving player Vector3 position (+0x3d8) with heading estimation once a save is loaded.
+- Adds live auto-follow on the In-Game Area Map (switches automatically as you enter new regions/dungeons, with a Live/Manual toggle), a glowing directional player cursor + breadcrumb trail on the map, and a built-in toggleable Skulltula & Heart Piece checklist overlay right on top of the Area Map.
+
+## 2.0.637
+- Adds runtime RomFS map texture extraction (Zstd + BNTX/BRTI + Switch 2 block-linear deswizzle) and hardware-accelerated GLES3 ASTC decoding with local WebP caching so the optional Dual-screen companion can render the game's own high-resolution Area and Dungeon maps directly from the user's own files.
+- Adds an "In-Game Map" / "World Map" mode toggle and per-region "Area Map" / "Dungeon" viewer buttons on the companion Map tab with full pinch-to-zoom, drag-to-pan, Child/Adult map switching, and quick area cycling.
+
+## 2.0.636
+- Adds a reusable read-only RomFS file reader and Zstd decompression helper in hle_fs.c, narrows the UI map scanner to UI/CustomTex/Map (listing all non-dungeon maps and full-dungeon overview maps), and probes the BNTX/BRTI texture header format for runtime dual-screen map extraction.
+
+## 2.0.635
+- Filters localized BossName textures out of the one-shot RomFS UI/ map-asset scanner so it lists all UI map directories and World/Dungeon Map texture paths cleanly.
+
+## 2.0.634
+- Narrows the one-shot RomFS map-asset scanner to UI/Layout directories (skipping environment Tex/ files) to identify the exact in-game UI map texture paths for runtime extraction.
+
+## 2.0.633
+- Widens GameDataMgr table discovery in the optional Dual-screen companion bridge to reach String64/Vector3 tables and adds a one-shot read-only RomFS map-asset scanner so the companion can load map textures directly from the user's own game files at runtime.
+
+## 2.0.632
+- Ports placed-pool segment-reference accuracy and single-pass adjacent buffer join coalescing from Asterwake (40c0f717): tracks in-flight pool segment lists across pend_wait and deletion windows so segment refcounts stay exact, and merges consecutive private placed-part joins into one allocation/copy pass (cutting redundant join hitches with 64 MiB part-placed pools).
+- Ports the GW_OPAQUE copy-ordering guard from Asterwake (603685e0) in vka_tex.c so coalescing a storage-buffer write never moves it past a GPU copy that depends on it.
+
+## 2.0.631
+- Fixes live area buffer discovery in the optional Dual-screen companion telemetry bridge and adds a live heartbeat radar with an "All Collected! Congratulations!" completion overlay when 100% of tracked collectibles are obtained.
+- Expands the companion map canvas with one-thumb +/-/Fit zoom buttons, live region remaining/complete indicators synced bidirectionally with the checklists, 1-tap "Map" jump buttons from each tracker region, and 1-tap "Sync All" completion actions.
+
+## 2.0.630
+- Upgrades the optional Dual-screen companion map to render full-detail Child and Adult timeline maps with a 1-tap timeline toggle (plus automatic switching from live era), pinch-to-zoom, drag-to-pan, and aligned region tap targets.
+- Relaxes live telemetry address/range guards and adds diagnostic probe logging to ensure reliable GameDataMgr lock-on across sessions.
+
+## 2.0.629
+- Fixes live telemetry symbol export in libnxhost so the optional Dual-screen companion connects to live game state (health, currency, collectibles, pouch, area, and radar coordinates) and recursively detects the latest save caption as a fallback.
+- Redesigns the companion map into a cleaner dark topographic world map with rivers, terrain contours, pill-backed labels, pinch-to-zoom, drag-to-pan, and double-tap zoom/reset.
+
+## 2.0.628
+- Adds live read-only game-data telemetry to the optional Dual-screen companion: syncs live health, currency, collectible count, pouch counts, current area, and top-down local radar/minimap with breadcrumb trail and heading arrow, with automatic save-caption area fallback.
+
+## 2.0.627
+- Reduces mid-play shader pop-in and cold-pipeline flashes by extending pipeline-cache retention to 12 runs / 7 days (DM_VK_PCACHE_KEEP_RUNS=12, DM_VK_PCACHE_KEEP_DAYS=7) and doubling the startup prewarm budget to 6,144 recent keys on >12 GB devices (DM_VK_PREWARM_RECENT=6144).
+- Adds an optional Dual-screen companion toggle in per-game settings (off by default so single-screen Android devices are unaffected): displays an OLED-dark interactive world/dungeon map and collectible progress trackers on the secondary display without stealing gamepad focus, with a 1-tap OLED Dim button.
+
+## 2.0.626
+- Eliminates 100–350 ms area-transition hitches on >12 GB devices by keeping DM_VK_MOD_RELEASE=1 in the <=12 GB tier only (avoiding shader-module decompression/rebuild stalls on the replay thread while keeping the bundled Turnip memory patches and fullest-block image packing active everywhere).
+- Eliminates 205–408 ms pool-placement freezes on >12 GB devices by placing large (~220 MiB) texture pools in 64 MiB on-demand parts (DM_VK_PLACE_PART_MB=64).
+- Defers >256 MiB pipeline-cache writes to pause/exit (DM_VK_PCACHE_DEFER_MB=256) so large cache saves do not hitch gameplay.
+
+## 2.0.625
+- Fixes stretched/smeared floor textures when terrain maps are rendered first and moved in memory: small minimally-tiled CPU_CACHED 2D mip chains are now tracked from storage even when first used as render targets so DM_VK_MIP_WRITEBACK=1 actually writes painted mips back to guest storage, flushes painted mips before GPU buffer copies (OP_COPY_B2B), rejects mismatched MINIMAL_LAYOUT image reuse, and invalidates published parked images on any CPU overwrite.
+
+## 2.0.624
+- Enables GPU occlusion culling with ordered deferred query waits on the bundled Turnip driver (TU_OQ_WFI=2, DM_VK_OCCLUSION=1, DM_VK_RC_GPU=1) using indirect-count draws for single and emulated-mesh draws so hidden geometry is skipped on the GPU without hanging Adreno 740, while restoring real occlusion counts.
+- Fixes SleepThread(20 us) polling-loop tolerance in the host thread scheduler to eliminate main-thread yield storms and cut >83 ms traversal hitches.
+- Adds scoped texture view-memo invalidation (DM_VK_TEX_SCOPED=1) so streamed texture unmaps no longer wipe the entire view cache.
+- Enables shader-module release (DM_VK_MOD_RELEASE=1), fullest-block image packing (DM_VK_IMGMEM_FIT=1), and single-copy shader binary + live-only IR3 spill tables in the bundled Turnip driver to keep memory usage lower during long sessions.
+- Includes all build 619 fixes (DM_VK_MIP_WRITEBACK=1 for smeared/stretched terrain patches, immediate stale parked-image retirement, texture edge race fix, and off-UI-thread shader-layer launch prep) at version code 624 so it updates cleanly in place.
+
+## 2.0.619
+- Fixes remaining patches of smeared or stretched ground textures when terrain maps are copied in memory: small minimally-tiled mip chains painted by the GPU are now written back to guest storage (DM_VK_MIP_WRITEBACK=1, adapted from Asterwake 1.3.3–1.3.4).
+- Retires stale parked textures immediately when the CPU overwrites their storage, fixes a race in texture edge-comparison checks, and preserves small single-level R32F depth-pyramid targets from stale eviction.
+- Moves shader-layer folder checks off the Android UI thread during game launch to prevent ANRs when many cached shader files exist.
+
+## 2.0.618
+- Test driver with two memory patches adapted from Asterwake: each compiled shader is kept in memory once instead of twice, and shader compiles use far less memory. It installs beside the usual driver (pick it under GPU driver).
+
+## 2.0.617
+- Rumble now works in games that set up rumble for a Joy-Con pair at startup, when you play on a full controller or the built-in controls (adapted from Asterwake 1.2.0).
+- The FPS counter no longer counts frames the screen refused (for example while the picture is being rebuilt after a pause) (adapted from Asterwake 1.2.0).
+
+## 2.0.616
+- Test switch for frame generation: DM_LSFG_PACE=1 (developer options, Graphics) lets adaptive frame generation judge the game by its real frame rate. With Unlocked frame rate on, the game asks for 60 fps, so below 60 adaptive mode never started. It still pauses when the GPU is fully busy. Off by default until tested.
+
+## 2.0.615
+- Fixes a rare freeze while loading textures in parallel at an area load (a helper thread could finish the last piece without waking the loader), adapted from Asterwake.
+
+## 2.0.614
+- DM_VK_MOD_RELEASE=1 now also works with pipeline libraries on (the default), which build 613 skipped.
+- Test switch for lower GPU memory use: DM_VK_IMGMEM_FIT=1 (developer options, Memory) packs small textures into the fullest memory block first, so blocks empty and are freed after you leave an area. Off by default until tested; adapted from Asterwake.
+
+## 2.0.613
+- Test switch for lower memory use: DM_VK_MOD_RELEASE=1 (developer options, Memory) frees each compiled shader's copy once its pipelines are built, and makes it again only when needed. Off by default until tested; adapted from Asterwake.
+
+## 2.0.612
+- Faster plant and grass drawing on Adreno phones (the GPU's registers no longer overflow in those shaders), adapted from Asterwake.
+- Fixes single frames where a texture the game moved showed before it was ready (neon or missing ice on an icy pillar), adapted from Asterwake.
+- Fixes blinking plants, white screen flashes and a 200 ms hitch in the pause menu that came from waiting on the game the wrong way, adapted from Asterwake.
+
+## 2.0.611
+- Fixes patches of distant ground drawn as streaks or flat colour that only cleared up after leaving the area: ground maps the game draws once are now kept for reuse (adapted from Asterwake 1.1.0). Also fewer textures remade from scratch in open areas.
+
+## 2.0.610
+- Possible fix for patches of distant ground drawn as streaks or flat colour that only cleared up after leaving the area: ground maps the game draws once can now be kept for reuse instead of being thrown away (test switch DM_VK_IMG_PARK=30, off unless set; adapted from Asterwake 1.1.0). No change in behavior when off.
+
+## 2.0.609
+- Adds a texture check for testing (off unless switched on with DM_VK_TEX_AUDIT): it logs any texture on screen whose data the game changed without the picture updating, and can update it. No change in behavior when off.
+
+## 2.0.608
+- Possible fix for ground textures drawn stretched or streaky in patches while moving fast through open areas: a texture loaded into the memory of an earlier one with a different internal layout no longer reuses the earlier one's image.
+
+## 2.0.607
+- Fixes the frame rate cap stopping working after a cutscene or after raising it in the in-game panel: the game could run well above the cap, and lowering the cap had no effect.
+
+## 2.0.606
+- With "Unlocked frame rate" on, changing the frame rate cap from the in-game panel now takes effect right away, 40 and 45 included (it used to stay at 30 unless 40 or 45 was picked before starting). With it off, the panel now says to turn it on for 40 or 45.
+
+## 2.0.605
+- Adds measurements to the log about which textures could be prepared ahead of time. No change in behavior.
+
+## 2.0.604
+- Frame rate caps of 40 and 45 now work in games that have an "Unlocked frame rate" option, when it's on (they used to fall back to 30). For an even 40, set the device's screen to 120 Hz in its display settings: each frame then lasts exactly three refreshes. Heavier scenes may still run below 40.
+
+## 2.0.603
+- Texture preparing is more selective: it now prepares the newest textures first, only ones that have finished loading, and skips ones it can already share. In testing, most of what it prepared before was never drawn and added memory pressure. It should keep the smoother area-to-area loading with less memory use and fewer long stalls.
+
+## 2.0.602
+- Fewer hitches when new things come into view: textures the game has already loaded for nearby areas are now prepared ahead of time, in the moments the app would otherwise spend waiting for the GPU, instead of when they are first drawn. It is capped at 256 MB of textures prepared but not yet drawn, and pauses when memory is short.
+
+## 2.0.600
+- Fixes ground textures that stayed smeared or half loaded in patches as you walk. Two streaming shortcuts added in 2.0.590 missed new ground data as it loaded, and both are removed. Speed is unchanged in testing.
+- Drops 2.0.599's change to keep more GPU-drawn textures in memory. It did not fix the ground and cost up to 850 MB.
+
+## 2.0.599
+- Fixes the smeared, stretched ground on paths: textures the GPU draws for the terrain are no longer thrown away when the app judged them out of date. The game still reads them, and rebuilt they came out wrong. This keeps a few hundred MB more of them in memory, and they are still freed when memory runs short.
+- Logs which of those textures the game reads again, to fix the remaining black patch under some grass.
+
+## 2.0.598
+- Fixes white or glowing grass and foliage: a lighting copy added in 2.0.591 is now limited to the small fog volumes it was made for, and Fast FP16 shader math now starts off, because its half-precision maths overflowed into glow and flashing colours. If you turned Fast FP16 on yourself, it stays on: turn it off in Game settings.
+- Fixes grass movement and wading through water: a GPU effect that 2.0.592 ran on only 1 frame in 4 runs every frame again.
+- These cost some speed in busy areas, about 2 ms a frame or more.
+
+## 2.0.597
+- Fewer missing objects and shader hitches when entering areas: shaders built while you play are saved again when the app is paused or sent to the background. Since the saved shader cache passed 512 MB, nothing built after the first minutes of a session was kept, so the same shaders were rebuilt every session.
+- The saved shader cache now drops entries unused for 6 starts and a day (was 12 starts and 7 days). It is loaded whole at every start, so this frees about 330 MB of memory, and almost none of those entries come back into use.
+
+## 2.0.596
+- A test setting for low-memory phones: `DM_MEM_CLASS_GB=8` in a game's Extra environment sets the app up as it would be on an 8 GB phone, so a 16 GB phone can test the 8 GB setup. Nothing changes without it.
+
+## 2.0.595
+- Same as 2.0.594, plus a log line showing how old the saved shader cache's entries are and how many come back into use after going unused. That shows how far the cache can be trimmed to free memory without causing new shader-build hitches.
+
+## 2.0.594
+- Busy areas run as they did in 2.0.592 again: 2.0.593's background shader catch-up kept 0.6-1.2 GB more in memory, which led to more swapping and slower busy areas. It is off now. `DM_VK_PREWARM_CATCHUP_WARM=1` in Extra environment turns it back on.
+- RAM saver now starts on for every game, not only the first one Alpine was tuned for: large texture data goes to a file in storage instead of RAM. That game keeps its own setting, and a game where you turned RAM saver off keeps it off.
+
+## 2.0.593
+- Fewer hitches from shader builds: after the start-up preparation, older pipelines that the pipeline cache is missing are now built in the background at the lowest priority, instead of when the game first draws with them. Before, a warm cache left all of these to the moment of use, and a 32-minute test had 48 freezes waiting for one, 5.4 s in all. Pipelines already in the cache take about a millisecond each to check. `DM_VK_PREWARM_CATCHUP_WARM=0` in Extra environment turns it off.
+
+## 2.0.592
+- Faster busy areas: one of the engine's compute effects (`e7798c202c2c1c44`) now runs on the same frames as the reflection cubemap, every 4th frame, instead of every frame. It ran at full size even on the frames the cubemap was left out. In testing this cut 1.5-2 ms of GPU time on 3 frames of 4, with no visible change. `DM_VK_DISPATCH_EVERY=0` in Extra environment turns it off.
+
+## 2.0.591
+- Fog volumes read correctly: a shader that samples a 3D texture as a stack of layers (the game's layout merge shader on its fog volumes) used to read zeros, logged as `has no view of shape 0x9`. The volume is now copied into a layered image the shader can read, at its first use in a frame and after each GPU write (`DM_VK_VOL2D=0`: the old behavior). This may fix glowing foliage in the Graveyard.
+- Bundled driver p5: a new switch, `TU_OQ_WFI`, picks where the driver waits after each visibility test: `0` after every one (stock), `1` once per render pass (the default, as before), `2` never. Nothing changes unless it is set. It is there to test GPU culling (`DM_VK_RC_GPU=1`), which still freezes on the bundled driver's default.
+
+## 2.0.590
+- Eliminated per-frame transient target remakes & view-memo cache wipes (`DM_VK_IMG_STORAGE_LEARN=1`): learns `(VkFormat, width, height)` storage-image intent after the first `img_storage_upgrade` so transient targets bound as shader images (e.g. the game's per-frame `240x135` and `960x540` targets) are created with `VK_IMAGE_USAGE_STORAGE_BIT` and learned view formats upfront, removing 2×/frame `vkCreateImage` + `vkCmdCopyImage` (`~0.41 ms/f` GPU) + 2 full barriers + 2×/frame `g_tgen` 8,192-entry view-memo invalidations.
+- Cut streaming texture write-fault & band over-upload storms (`DM_VK_BANDS_HASH=1`, `DM_DIRTY_FAULT_RUN_KB=128` on the game): hashes each dirty band in `upload_bands_tracked` against its last uploaded hash so unchanged bands inside a fault run are skipped without CPU deswizzling or GPU staging copies, and tightens the game's fault release run from `1,024 KiB` to `128 KiB` (eliminating `~1.4 MiB`-per-tile over-uploads across `3M+` faulted pages).
+- Even fewer full GPU barriers: narrowed `ndsr_sgsr`/`ndsr_fsr` upscaler barriers under `DM_VK_RP_BAR_NARROW=1` (`ALL_COMMANDS -> COMPUTE`, `COMPUTE -> COMPUTE`, `COMPUTE -> ALL_COMMANDS`), and allowed read-only direct texture/sampler bindings in `vka_memu_private_output` (clearing `MB.private_output` if a first-use texture upload occurs inside the batch) so steady-state texture-sampling mesh batches use narrow 3-buffer output barriers instead of global memory barriers.
+
+## 2.0.589
+- Fixed image-cache limit collapse & warped ground clipmap tiles under load on `>12 GiB`: restored `DM_MEM_FILEBACK_TEXTURE=1` (keeping `MemAvailable` at 3.5-4.6 GiB, swap ~400 MiB, and avoiding Android `RUNNING_LOW` purges) while setting `DM_VK_IMG_FB_AVAIL=0` on `>12 GiB` (`1` on `<=12 GiB`) so `3,015 MiB` of mostly-sparse virtual file-backed pools are no longer subtracted from `MemAvailable` (locking the image cache at `1,920 MiB` instead of collapsing to `1,090-1,191 MiB`).
+- Stronger ground-tile protection: lowered `DM_VK_IMG_GPU_AVAIL_MB` (`3072 -> 2048` MiB on `>12 GiB`) so redrawn GPU-written terrain clipmap tiles stay protected above 2 GiB free RAM while stale overwritten targets still reap automatically.
+
+## 2.0.588
+- Eliminated gameplay major page-fault hitches & late-session image-cache collapse on `>12 GiB`: removed the forced `DM_MEM_FILEBACK_TEXTURE=1` override on `>12 GiB` devices so the game's native profile (`ram_saver_fileback_texture=0`, keeping `~15 MiB` shader pools file-backed while `<=12 GiB` devices still file-back texture pools automatically) applies. Stops `204-23,949` major page faults/frame during gameplay pans, removes `6+ GiB` of flash writes, and stops `3,015 MiB` of sparse virtual ranges from collapsing the image cache limit from `1,920 -> 1,191 MiB` (eliminating `600-1,017` texture eviction/re-upload storms per 5 s).
+
+## 2.0.587
+- Full-wave pairing for barrier-containing foliage mesh shaders (`3fa631a86435d3e8` + `edeefae4c37b0257`): extended `DM_VK_MESH_PAIR_SKIP_DUP=1` (`vka_memu_spv.c` pair bit 4) so 32-invocation modules with both `OpControlBarrier` and result-used identity `StorageBuffer` atomics (`OpAtomicIAdd`..`OpAtomicXor`) now pair cleanly at full 64-lane waves — passing the atomic identity in `dupv != 0` and wrapping each `StorageBuffer` `OpStore` in `if (dupv == 0)` (with `OpPhi` predecessor patching) while all 64 lanes still hit every barrier together.
+- Restored `1,920 MiB` image cache headroom on `>12 GiB`: removed `DM_MEM_FILEBACK_KEEP_CACHE=1` after build 586 showed page-cache retention lowered `MemAvailable` by ~900 MiB and double-counted against `DM_VK_IMG_FB_AVAIL=1` (pulling the cache limit down to 1,667-1,796 MiB and causing texture eviction churn), while keeping `DM_VK_IMGMEM_SAMPLED_MAX_KB=2048` / `8 MiB` sampled blocks, `DM_VK_POOL_FB_SAMPLE=8`, and `DM_VK_MESH_ARENA_IDLE_MS=10000`.
+
+## 2.0.586
+- Faster outdoor foliage mesh compute (full-wave pairing): added `DM_VK_MESH_PAIR_SKIP_DUP=1` (`vka_memu_spv.c` pair bit 4) to pair barrier-free 32-invocation mesh/task shaders whose buffer-appending atomics (`OpAtomicIAdd` with used result) previously forced them onto half-wave (32 of 64 Adreno lanes idle) execution, guarding the trailing odd half with `if (dupv == 0)` instead of repeating the last workgroup. Targets the game's #1 and #3 heaviest compute/mesh shaders (`3fa631a86435d3e8` and `edeefae4c37b0257`, `3.52 ms/f` avg / `5.01 ms` peak combined) without invalidating any existing paired pipelines.
+
+## 2.0.585
+- Eliminated camera-pan texture allocation hitches: split `vka_imgmem.c` sub-allocator sizing by pool (`DM_VK_IMGMEM_SAMPLED_BLOCK_MB=8`, `DM_VK_IMGMEM_SAMPLED_MAX_KB=2048`) so streamed sampled textures up to 2 MiB sub-allocate inside 8 MiB blocks instead of hitting synchronous per-image `vkAllocateMemory` KGSL ioctls (was 32-109 ms stalls across 525 dedicated textures), while render targets keep 4 MiB blocks / 512 KiB max so stale targets still return 100% immediately to KGSL.
+- Eliminated file-backed texture flash stalls & major page faults on >12 GiB: enabled `DM_MEM_FILEBACK_KEEP_CACHE=1` (safe alongside `DM_VK_IMG_SWAP_AVAIL_MB=2048` and `vka_mem_trim_active()`), removing ~456 ms synchronous `vkfb_drop` flash flushes and 94-697 camera-pan major page faults on `vk-replay` while keeping clean pages instantly reclaimable under memory pressure.
+- Smoother camera turns & more early-Z/LRZ on >12 GiB: raised `DM_VK_MESH_ARENA_IDLE_MS` (`2000 -> 10000` ms) to prevent 2-second mesh-arena shrink/grow churn (6,000+ minor page faults on camera turns), and raised `DM_VK_POOL_FB_SAMPLE` (`4 -> 8`) to keep Adreno early-Z/LRZ active on 87.5% of frames (up from 75%) for lower overdraw in main 3D render passes.
+
+## 2.0.584
+- Fixed assets/shaders staying white after shader loads: raised `DM_VK_PSO_KEPT_WAIT_MS` (`100 -> 2000` ms) and `DM_VK_PSO_KEPT_MS` (`24 -> 200` ms on >12 GiB) so one-shot kept-target draws (baked lightmaps, cubemaps, and material textures) never time out and stay blank/white during cold Turnip compiles, and raised `DM_VK_PSO_SLOTS` (`2 -> 3` on >12 GiB) to clear background shader queues faster.
+- Big replay CPU & long-session FPS boost: expanded `vka_draw.c:resolve()`'s program cache from 64 to 1,024 slots with multiplicative hashing under `DM_VK_REPLAY_HOT` (eliminating up to ~9 ms/frame of mutex-heavy shader table misses), fixed `vka_tex.c:unref_locked()` so temporary image unrefs no longer wipe the 8,192-entry view memo, and added `DM_VK_IMG_SWAP_AVAIL_MB=2048` on >12 GiB so lazy Android ZRAM paging (>50% swap while 4-5 GiB RAM is free) no longer collapses the image cache limit to ~1,041 MiB or triggers view-memo thrash.
+- Even fewer full GPU barriers: narrowed pending compute-dispatch settle (`vka_disp_settle`) to `COMPUTE -> ALL_COMMANDS` and transfer `clear_tex`/`copy_bt`/`copy_t2t` barriers to `TRANSFER -> ALL_COMMANDS` (with `vka_gbar_note_clean`), removing ~15-25 more full CCU-flushing barriers per frame.
+
+## 2.0.583
+- Fixed black asset popping & shader catchup on >12 GiB devices: raised `DM_VK_IMG_TARGET_MAX_MB` (`1,536 -> 1,920` MiB) and `DM_VK_IMG_KEEP_FRAMES` (`60 -> 180`) so `foliage=50` scenes no longer prune-thrash live textures into black pop-in, and raised `DM_VK_PREWARM_RECENT` (`1,024 -> 3,072`) so active graphics pipelines prewarm at boot instead of compiling on the frame path, while keeping `DM_VK_POOL_FB_SAMPLE=4` (preserving 75% early-Z/LRZ).
+- Fewer full GPU barriers for higher FPS: narrowed render-pass end barriers (`DM_VK_RP_BAR_NARROW=1`) to each pass's actual color, depth/stencil, and shader writes (avoiding unnecessary Adreno CCU/UCHE flushes across ~91-95 passes/frame), narrowed compute-mesh setup barriers (`MEMU_SETUP`), skipped redundant submission-start barriers when `vka_tex_prepare()` records no uploads, narrowed `OP_CLEAR_BUF`/`OP_COPY_B2B`/`vka_tex_prepare` transfer barriers, and preserved `vka_gbar` clean state so subsequent game barriers merge or narrow instead of falling back to full barriers.
+- Fewer mid-pass render-pass splits & smoother mesh arenas: raised compute-mesh counter look-ahead capacity (`VKA_MRC_MAX_REP=4096`), hoisted non-target direct-texture task/mesh shaders past game barriers (`DM_VK_MESH_EMU_HOIST_TEX=1`), and added 4 MiB headroom / 10 s window to active mesh arena shrinking to stop camera-pan re-allocation jitter.
+
+## 2.0.582
+- Unresponsive controls fix (Issue #4): offloaded `onTrimMemory()` (`Native.memTrim` / `mallopt(M_PURGE, 0)`, throttled to 5 s) and `MemTrail.event()` `/proc` sampling off the Android UI thread so memory warnings under heavy swap/shader compilation can never stall controller or touchscreen input.
+- Dual-screen focus trap fix (`CoverActivity`): marked the bottom-screen anti-lmkd cover `FLAG_NOT_FOCUSABLE` and forwarded `dispatchKeyEvent` / `dispatchGenericMotionEvent` / `onWindowFocusChanged` directly back to `GameActivity`, preserving `oom_score_adj = 0` without ever trapping gamepad focus on the second display.
+- Better 12 GB & 8 GB RAM stability: scaled `RAM Saver = Strong` `DM_VK_IMG_RESERVE_MB` by total device RAM (`2,048` / `1,536` / `1,024` MiB instead of hardcoded `4,096` MiB) so 12 GB devices no longer collapse their image cache to 512 MiB, and set `DM_VK_SCRATCH_IDLE_MB=32` / `DM_VK_IMG_TARGET_MAX_MB=1024` on <=12 GiB devices.
+- Better vegetation draw distance: raised the game's default `DM_OOT_FOLIAGE_DISTANCE` from `25` to `50` (doubles the bush/undergrowth/small-tree radius around the player for ~0.5-1.0 ms outdoors and ~0 ms indoors/the town; still adjustable live in the in-game panel).
+
+## 2.0.581
+- Eliminated image-allocator fragmentation waste: added `DM_VK_IMGMEM_MAX_KB` (set to `512` with `DM_VK_IMGMEM_BLOCK_MB=4`) so images of 512 KiB or larger take dedicated `VkDeviceMemory` allocations and return 100% of their VRAM immediately to KGSL when evicted or stale-reaped, instead of leaving ~315 MiB of holes inside shared 8 MiB target blocks.
+- Fixed idle staging buffer trimming: added throttled `sblk_trim()` on regular submission retire (`vka_dev.c`) so `DM_VK_SCRATCH_IDLE_MB=48` actually reclaims ~120-145 MiB of idle upload-burst staging blocks once their 2-second grace expires (down from 192-208 MiB pinned all session).
+- Active mesh arena shrinking: oversized mesh-emulation arenas now shrink back down in 8 MiB steps after a transient spike once peak demand stays <= half for 5 seconds (`DM_VK_MESH_ARENA_SHRINK_MS=5000`), and idle-freed arenas restart at 16 MiB instead of memorizing their high-water size.
+- Tighter prewarm & smoother image ceiling: lowered `DM_VK_PREWARM_RECENT` to `1,024` (older pipelines hit the kept pipeline cache in ~0.02 ms) and raised `DM_VK_IMG_TARGET_MAX_MB` to `1,536` on >12 GiB devices to eliminate 2-frame live-texture prunes while reducing overall RAM footprint.
+
+## 2.0.580
+- Lower RAM, KGSL, and swap usage: lowered `DM_VK_PREWARM_RECENT` to `2,048` on >12 GiB devices (`1,536` on <=12 GiB) so Turnip no longer keeps thousands of unused prewarmed `VkPipeline` objects pinned in `malloc` and KGSL (older keys still hit the kept pipeline cache in ~0.1 ms), and purged freed compiler heap pages via `mallopt(M_PURGE, 0)` when boot prewarm finishes (`DM_VK_PREWARM_PURGE=1`).
+- Proactive dead-VRAM cleanup: continuously reaps already-overwritten stale GPU-written images (`DM_VK_IMG_STALE_REAP=1`) under a 0.5 ms/frame budget even while below the cache limit, reclaiming up to ~150-265 MiB of dead VRAM without re-uploads or eviction stalls.
+- Less image-allocator fragmentation: split `vka_imgmem` sub-allocator blocks into separate sampled vs render-target/storage pools (`DM_VK_IMGMEM_SPLIT=1`) with 8 MiB blocks (`DM_VK_IMGMEM_BLOCK_MB=8`) so transient area texture blocks empty cleanly back to Vulkan/KGSL, and logged block stats alongside `DM_VK_IMG_DIAG`.
+- Tighter staging and cache ceilings: capped idle staging blocks at 48 MiB (`DM_VK_SCRATCH_IDLE_MB=48`, down from 160-192 MiB peak retention) and set `DM_VK_IMG_TARGET_MAX_MB=1408` on >12 GiB devices.
+
+## 2.0.579
+- Fewer full GPU barriers: coalesced consecutive non-overlapping `OP_UPDATE_UB` copies outside render passes under narrow `TRANSFER` barriers (`DM_VK_UB_BAR_COALESCE=1`), narrowed `ub_flush()`'s exit barrier after `vka_rp_end()`, and narrowed indirect-dispatch `c0` copy barriers (`TRANSFER_WRITE -> COMPUTE_SHADER`)—eliminating ~80-100 full CCU-flushing `ALL_COMMANDS` stalls per frame.
+- Eliminated remaining mid-pass mesh-compute render-pass splits: let `memu_walk` cross `OP_SIGNAL_EVENT` and already-satisfied `OP_WAIT_EVENT` / `OP_WAIT_SYNC` records via a read-only `vka_wait_ready()` check (`DM_VK_MESH_EMU_SYNC_OPS=1`).
+- Faster per-draw CPU descriptor lookups: cached per-submission `frame`/`fence`/`DM_VK_TEX_MEMO` in `vka_tex_prepare()`, relaxed scalar memo-hit version checks, and guarded redundant `last_frame`/`last_fence` writes on repeated draws.
+- Warmer pipeline cache across sessions: relaxed `DM_VK_PCACHE_KEEP_RUNS` (`4 -> 12`) and `DM_VK_PCACHE_KEEP_DAYS` (`2 -> 7`) now that the cache is compact (~364 MiB).
+
+## 2.0.578
+- The town double-image overlay fix: removed `DM_VK_DISPATCH_EVERY=66c383579c983d46/2,5473fbd870e70a60/2` from the game's Alpine defaults (`66c383579c983d46` and `5473fbd870e70a60` are half-res screen-space `agl` post-process compute passes whose half-rate cadence left a 1-frame-stale ghost overlay of buildings while moving).
+
+## 2.0.577
+- Missing banner/object shader fix: removed `DM_VK_SKIP_FS=47eb514f6d5e9faf` from the game's Alpine defaults (`47eb514f6d5e9faf` is a lit `Model.Product.110` material whose skip left banners and objects unshaded).
+- Smoother initial asset loading: raised `DM_VK_IMG_TARGET_MAX_MB` from `1,280` to `1,792` MiB and disabled `DM_VK_ROOM_MB` (`0`) on >12 GiB devices so the 299 MiB static sun shadow map no longer slashes the image cache limit to 981 MiB for 120 frames or causes 4,000+ initial texture evictions; raised `DM_VK_PREWARM_RECENT` to `6,144` on >12 GiB devices to move initial world-entry pipelines into the 5-thread boot prewarm.
+- Faster memory pool placement: replaced `sscanf()` in `/proc/self/maps` snapshot reads (`vka_mem.c`) with an inline hex parser + 32 KiB stdio buffer and relaxed post-learning spot-checks from every 64th hit to every 1,024th hit, cutting multi-second initial `/proc/self/maps` placement overhead.
+
+## 2.0.576
+- Less black-asset & shader-load pop-in: lowered `DM_VK_POOL_FB_SAMPLE` from `16` to Turnip's default `4` (4x faster bindless texture discovery, cutting newly visible black-asset pop-in from up to ~530 ms down to ~65-130 ms) and raised `DM_VK_PSO_SLOTS` from `1` to `2` on >12 GiB devices so both async pipeline compiler threads run in parallel at area loads.
+- Heavy compute & render-pass polish: raised mesh-compute look-ahead counter tracking (`VKA_MRC_MAX_REP`) from `64` to `1,024` with an O(1) lookup table to stop mid-pass render-pass splits (was 2.1-3.7 splits/frame on the game), skipped all GPU barrier/helper setup for all-skipped mesh batches (`DM_VK_MESH_UNSEEN=1`), short-circuited `DM_VK_PASS_EVERY`-skipped passes before mesh-compute look-ahead, and disabled per-draw GPU mesh-stats buffer copies (`DM_VK_MESH_STATS=0`).
+- Eliminated queue-idle coalescing & part-join hitches: raised `DM_VK_COALESCE_PCT` to `65`, `DM_VK_COALESCE_GAP_MS` to `500`, and `DM_VK_PLACE_PART_MB` to `512` on >12 GiB devices so normal 38-42% memory-map usage no longer triggers 4.7-14.6 ms/frame `vkQueueWaitIdle` storms.
+
+## 2.0.575
+- 30 fps GPU cuts: enabled `DM_VK_MESH_UNSEEN=1` (skips two unseen Foliage task/mesh passes costing ~4.6-5.1 ms/frame of GPU compute), enabled safe covered sky skip (`DM_VK_SKIP_FS=47eb514f6d5e9faf`), ran the game's heavy 1,400-3,680 workgroup compute effect pair at half rate (`DM_VK_DISPATCH_EVERY=66c383579c983d46/2,5473fbd870e70a60/2`, ~1-1.5 ms/frame), and tightened default shadow/foliage cull ranges (`DM_OOT_SHADOW_RANGE=35`, `DM_OOT_FOLIAGE_DISTANCE=25`).
+- Tip: also make sure **Game settings › Fast FP16 shader math** is enabled on Turnip (builds a fresh `-fp1` shader cache once) and clear any old `DM_VK_COALESCE_GAP_MS=1000` line from Extra environment.
+
+## 2.0.574
+- Shadow fix: removed `1000x1000/2` from `DM_VK_PASS_EVERY` (keeping `DM_VK_PASS_EVERY=128x128/4` for the ambient reflection cubemap) so the game's per-frame shadow frustum renders cleanly every frame again without shadow flicker or offset.
+- Smoother background pool releases: lowered the `vk-give` worker thread priority (`nice +10`) so it stays below the game's main thread and `vk-replay`, and coalesced up to 64 consecutive same-fence pool releases into a single flat-window sparse unbind flush—cutting `vk-give` CPU and queue-lock stalls during busy area streaming.
+
+## 2.0.573
+- 30 fps GPU boost: enabled `DM_VK_PASS_EVERY=128x128/4,1000x1000/2` so the 128x128 ambient reflection cubemap updates every 4th frame and the 1000x1000 shadow map updates every 2nd frame—saving ~4-8 ms/frame of GPU work and ~300-450 draws/frame in busy areas. (If you ever see shadow stepping while running, set `DM_VK_PASS_EVERY=128x128/4` or `0` in Extra environment.)
+- False-trim wipeout fix: raised `DM_VK_MEM_TRIM_AVAIL_MB`'s system-swap threshold from 50 % to 75 % (while still requiring >=2 GiB `MemAvailable` and PSI < 5 %) and clamped trim-time image cache limits to a 512 MiB floor (`vktl_trim_floor`), preventing menu/transition trims from wiping the cache to 208 MiB and causing 200-450 ms texture-reupload hitches.
+- Async pool give-back headroom: raised `vk-give` ring capacity from 256 to 1,024 batches so large bursts of tiny finalized pools never fall back to synchronous give-back.
+- Faster pipeline cache shrinking: tightened `DM_VK_PCACHE_KEEP_RUNS=4` / `DM_VK_PCACHE_KEEP_DAYS=2` so old pre-flat-window entries prune down toward the ~220 MiB active cache.
+
+## 2.0.572
+- RAM, swap, and image cache fix: reverted `DM_MEM_FILEBACK_KEEP_CACHE=1` to `0` (while keeping `MADV_WILLNEED` placement prefetch and `DM_VK_MEM_TRIM_AVAIL_MB=2048`) so untouched file-backed texture pools leave RAM instead of forcing active guest memory into ZRAM/swap and collapsing the texture cache limit from 1,280 MiB down to 512-853 MiB.
+- Pipeline cache compaction & persistence: raised `DM_VK_PCACHE_DEFER_MB` from `128` to `512` MiB and extended `DM_VK_PCACHE_COMPACT_PAUSE_MB=256` to run once on the first quiet timed save (or suspend) so bloated >700 MiB pipeline caches compact automatically and new flat-window pipelines persist between runs instead of recompiling every session.
+- Pool give-back hitch fix: raised the async `vk-give` queue capacity from 64 batches / 256 MiB to 256 batches / 512 MiB (with fallback diagnostics) to prevent 500+ ms synchronous pool release stalls on large area unloads.
+- Tip: for the steadiest 30 fps lock on Thor Max, use Resolution > 720p Fast.
+
+## 2.0.571
+- Major-fault hitch fix: large file-backed texture pools now stay warm in Linux's reclaimable page cache (`DM_MEM_FILEBACK_KEEP_CACHE=1`) instead of being forcibly evicted with `POSIX_FADV_DONTNEED`, and pool placements prefetch with `MADV_WILLNEED`—eliminating 60-126 ms placement stalls and 1,000-5,300 major-page-fault spikes while keeping the 2.5 GiB ZRAM swap reduction.
+- False-trim hitch fix: added `DM_VK_MEM_TRIM_AVAIL_MB=2048` so false-positive Android `onTrimMemory(10/15)` callbacks while >=2 GiB RAM is free (and swap < 50 %, PSI < 5 %) no longer wipe staging block reserves or trigger texture eviction-reupload storms.
+- Smoother shader optimization & pause cache save: lowered `DM_VK_OPT_HOT_C=78` so background pipeline optimization backs off before 94 C thermal throttling, and wired `onPause` to trigger async pause compaction (`vka_pso_save_pause_async`) so new flat-window pipelines and bloated >256 MiB pipeline caches save and compact reliably.
+
+## 2.0.570
+- GPU speed: re-enabled the flat sparse GPU window (`DM_VK_GMEM_FLAT=1`, `DM_VK_GMEM_FLAT_BIG=1`) after fixing sparse unbind timeouts with batched `vka_hang_ns()` waits on `vk-give`—recovering ~6-8 ms/frame of vertex and field GPU time. For the smoothest 30 fps lock on Thor Max, pair this with Resolution > 720p Fast.
+- RAM & swap relief: enabled adaptive file-backing for large (>=64 MiB) unplaced texture pools (`DM_MEM_FILEBACK_TEXTURE=1`) to shift ~1.5-2.5 GiB out of anonymous RAM/ZRAM swap and prevent swap-exhaustion major page faults and OOM kills.
+- Hitch reduction: removed the 4,096 MiB reserve override that disabled `DM_VK_IMG_FB_AVAIL=1` and 300-frame retention, raised the cache ceiling to 1,280 MiB, and added a 60-frame live-texture anti-thrash floor (`DM_VK_IMG_KEEP_FRAMES=60`) so sampled textures stop churning 3,000-5,000 images every 5 seconds.
+- Pipeline cache compaction: added `DM_VK_PCACHE_COMPACT_PAUSE_MB=256` (12 runs / 14 days) so bloated >256 MiB pipeline caches compact once on suspend instead of staying ~700 MiB in RAM every launch.
+
+## 2.0.569
+- Texture cache: already-overwritten stale GPU-written images (`DM_VK_IMG_GPU_STALE=1`) are no longer counted in the working set or held through memory-trim windows, and are evicted first as soon as their GPU fence finishes. This reclaims ~100-230 MiB of dead image memory in the game so the cache stays closer to its 1,024 MiB target and relieves swap pressure.
+- If you still have `DM_VK_OCCLUSION=1` in Extra environment, remove it so build 2.0.568's `DM_VK_OCCLUSION=0` speedup takes effect.
+
+## 2.0.568
+- The game: occlusion counts are now off by default (`DM_VK_OCCLUSION=0`), removing ~530 Vulkan occlusion queries per frame for higher frame rates and lower replay CPU overhead.
+- The game: finalized memory pools now release asynchronously on a background worker (`DM_VK_UNPLACE_ASYNC=1`), and graphics recording uses larger descriptor memos and a framebuffer bitset (`DM_VK_REPLAY_HOT=1`) to reduce area-streaming hitches.
+- The game: baked lighting atlases (`DM_VK_LIGHT_ATLAS_EAGER=1`) are prefetched once per registration instead of re-uploading after cache eviction, and idle redrawn render targets can now be reclaimed under low available memory (`DM_VK_IMG_GPU_AVAIL_MB`) while keeping one-shot GPU maps protected.
+
+## 2.0.552
+- On lower-RAM devices, the game keeps fewer spare texture-upload buffers and limits background pipeline builds to one at a time. The same cap applies during startup preparation. First-time shader preparation may take longer.
+
+## 2.0.551
+- On Android devices with 12 GiB or less of kernel-accessible RAM, the game uses the adaptive texture-cache policy and the low-memory profile's finer pool placement by default. Explicit memory settings still take precedence.
+
+## 2.0.550
+- The occlusion culling from 2.0.548-549 is off again: the game's visibility records move between objects from frame to frame, so finished counts can't decide them on the CPU.
+- A test driver without the occlusion-query patch comes beside this build, to find out why GPU culling stops the Thor Max's GPU.
+
+## 2.0.549
+- The game's occlusion culling from 2.0.548 skipped nothing: it only looked at one of the two records each condition compares. It now checks both, and the log samples what the conditions see (`rc stale:` lines).
+
+## 2.0.548
+- The game's occlusion culling now takes effect: objects whose last visibility tests found them hidden are skipped. Before, every one of them was drawn. An object coming into view can show a few frames late; set `DM_VK_RC_STALE=0` to turn it off live.
+- The test from 2.0.547 that stopped counting visibility tests is off again (a bar flashed on screen).
+
+## 2.0.547
+- The game no longer counts the visibility tests that only its occlusion culling reads, and skips their invisible test draws. The lighting's own tests still count. This removes about 450 GPU queries a frame in busy areas.
+- Draws that write nothing (no colour, depth, stencil or memory) are skipped when no occlusion query is counting them.
+
+## 2.0.546
+- Texture slots discard descriptor writes prepared before the slot was re-registered, so an older texture view cannot replace its current registration.
+
+## 2.0.545
+- Area changes spread texture-cache cleanup across frames after allocating a large render target. Alpine can reclaim immediately on the allocation frame or under a critical Android memory warning.
+
+## 2.0.544
+- Pausing or briefly leaving the game saves its prewarm keys while deferring writes of large Vulkan pipeline caches. The full cache can be saved when the game is explicitly stopped.
+
+## 2.0.543
+- Texture upload staging returns excess idle buffers to Android when it receives a low-memory warning. The helper pauses preparing spare buffers until the warning clears, leaving more memory for the game and its active uploads.
+
+## 2.0.542
+- Rebased this performance test on build 540 to isolate the texture-cache change.
+- The texture cache keeps images used in the last eight frames eligible for reuse during normal play, including with a fixed cache target. Older images remain eligible for eviction.
+- After the cache exhausts eligible evictions, texture misses in the same frame skip repeat working-set scans.
+
+## 2.0.541
+- The game: adapted Asterwake's queue scheduler fix for a pause-menu hitch. A finished GPU signal is recognized even when it lands before the replay checks the waiting queue.
+- Evicting a texture with one serial can remove its cache entry directly. Images shared by aliases still have all their entries removed.
+
+## 2.0.540
+- The game: the renderer reuses texture upload buffers, prepares spare buffers off the render thread, reads texture data ahead, and converts its layout in fewer scattered memory accesses.
+- Texture-cache eviction marks affected texture slots in one pass and protects maps the game draws once and reads later. Large shader-cache writes are deferred during play while prewarm keys are still saved.
+- This test build uses the recoverable Alpine source from the 529 development line. The texture upload and render-target changes are adapted from Asterwake.
+
+## 2.0.532
+- Test build for the stable-30 work: new switches to draw the game's reflection capture and shadow map less often, to leave characters out of them, and to run some of the game's GPU effects at a lower rate. All are off until tested. The replay also compares each draw's descriptors in one pass instead of three.
+
+## 2.0.531
+- The game: the ground mist no longer turns into a white haze where it is thin. Two of its shaders could write an invalid colour that later passes spread over the picture; it is now written as black, as Asterwake does.
+
+## 2.0.530
+- The game: the first of Asterwake's streaming improvements. The lighting maps of a new area are prepared as soon as the game registers them, so cliffs and walls no longer flash dark for the first frames (the open field). The replay also takes one lock less at every submission. More of this work follows.
+
+## 2.0.529
+- Fix: high memory use on phones with 12 GB of RAM or less when RAM saver is on (since 2.0.514). The game's textures kept in memory to stop storage writes on big phones were also kept in memory on smaller ones, which needed RAM saver for exactly that. Phones with 12 GB or less keep them on storage again; bigger phones like the Thor Max are unchanged.
+
+## 2.0.528
+- Fixed the 2.0.526 note about the test GPU driver: stay on the bundled driver.
+
+## 2.0.527
+- A new app icon: a clean snowcapped mountain under the night sky with ALPINE beneath it. Home's badge shows the same peaks.
+
+## 2.0.526
+- A new look, Alpine night. The launcher is now always dark: a clear mountain night with moonlit snow on the peaks, pines, twinkling stars, a slow aurora and gentle snowfall behind see-through glass cards. Buttons and the focus ring are aurora mint, switches and links glacier blue, and Home has an ALPINE wordmark. The in-game menu and the Compiling shaders screen match it.
+- When a game crashes because its file is damaged (parts of the .nup or dump are only zeros, usually from a copy that did not finish), the crash notice now says so and tells you to copy the game file again, instead of naming a generic memory error.
+- Use the bundled GPU driver. The Mesa 944ddb8 test driver rebuilds part of its shaders at every start (long waits before play and stutter on the move, for example on horseback), and it is no faster.
+
+## 2.0.525
+- The game: faster busy areas, keeping the lighting right. The game asks the GPU about 1,500 times a frame whether objects are hidden. Most of those answers only decide whether to draw the object next frame, and Alpine draws it either way, so those checks are now skipped and the draws around them can be batched together. The checks the game uses for its lighting stay, so indoor rooms like the town shooting gallery keep their normal brightness. Skipping every check measured about 8 % faster; this skips only part of them, so expect less than that.
+- If DM_VK_OCCLUSION=0 is still in Extra environment, remove it: it is what washed out the shooting gallery. DM_VK_OQ_COND_SKIP=0 turns the new skipping off.
+
+## 2.0.523
+- The game: smoother movement in busy areas. The game's main threads wait on each other many thousands of times a second; on Android such a wait could leave a thread idle for tens of milliseconds, which showed as small hitches while walking. They now wait in short, precise sleeps instead.
+
+## 2.0.522
+- Fix: 2.0.521's GPU culling made the game close (the GPU stopped responding) seconds after entering play. It is off again while it is investigated.
+- The game: smoother busy areas. The game's own threads now run ahead of its loading threads, and recording each frame takes less CPU time. In the busy town square this went from about 19 to 21 fps, with fewer and shorter hitches.
+- Unlocked frame rate stays recommended on Turnip (from 2.0.521): movement no longer speeds up and slows down from frame to frame in busy areas.
+
+## 2.0.521
+- The game: the game's own culling of hidden objects now works. The game checks which objects were visible in the last frame and skips the hidden ones, but Alpine got the answer too late and drew everything. The GPU now makes that decision itself, so busy places like the busy town square draw far fewer objects. The picture is the same.
+- The game: Unlocked frame rate is now recommended on Turnip. When the frame rate changes, movement no longer speeds up and slows down from frame to frame, which should remove the brief pauses when walking around in busy areas. You can still turn it off in Game settings.
+- If you added DM_VK_OCCLUSION=0 in Extra environment, remove it: the new culling needs it on.
+
+## 2.0.520
+- The game: character shaders wait less for memory. Every value a character shader read was followed by a check that kept it waiting for that read before going on; reads now go where the check is not needed, so the GPU can keep several in flight. In tests this cuts the waits in a character shader by about 40 %, which should help most where many characters are on screen, like the busy town square. The picture is the same.
+- One-time update: a shader update on the first start rebuilds the character shaders (a few minutes), and the first visits to busy areas prepare those characters again.
+
+## 2.0.519
+- The game: the game's memory is now given to the GPU as one continuous block (the 2.0.518 test switch, now on by default). Character shaders no longer look up where their data lives, which makes them less than half their previous size and character-heavy scenes a little lighter on the GPU. The picture is the same. If you used DM_VK_GMEM_FLAT_BIG=1 in Extra environment, you can remove it.
+- One-time: the first start after updating prepares the character shaders again (a minute or two longer), unless you already ran 2.0.518 with the switch on.
+
+## 2.0.518
+- Test build: an experimental way for the GPU to see the game's memory as one continuous block, which would let character shaders skip their memory lookups entirely. It is off unless you turn it on, so this build plays exactly like 2.0.517.
+
+## 2.0.517
+- The game: characters (townspeople, enemies, bosses) should cost the GPU less per draw. Before drawing each character, the GPU looked up where its data lives in memory with a slow 13-step search, even when a quick shortcut had already found it. It now skips the search when the shortcut works. The picture is the same.
+- One-time update: a shader update on the first start rebuilds the character shaders (a few minutes), and the first visits to busy areas prepare those characters again.
+
+## 2.0.516
+- Graphics driver: the game asks the GPU about a thousand times a frame whether objects are hidden, and after each of those answers the driver made the GPU stop and wait until all of its work was done before drawing the next thing. It now waits once per render pass instead, so the GPU can keep drawing. This should help busy areas the most (the open field, the town, the village). Your prepared shaders are kept.
+- The 2.0.515 fix that prepares older shaders in the background while you play didn't actually start in most cases. It does now.
+
+## 2.0.515
+- After the shader cache starts over (a driver change), shaders you haven't used recently, such as some menu screens, are now also prepared in the background while you play, when memory allows, instead of only when the game first needs them. That first use was what caused skipping and black bars on menu screens after 2.0.513.
+
+## 2.0.514
+- The game: RAM saver now keeps the game's texture pools in memory instead of a file. The game rewrites them at every area load, so the file version wrote gigabytes to storage and caused stalls without really saving memory. In testing: big hitches dropped from about 6 a minute to under 2, storage writes from 7 GB in 3½ minutes to 3 GB in 21 minutes, and Android's low-memory warnings came a third as often. Other games are unchanged.
+
+Since 2.0.494, in short:
+- Shader preparing after a driver update, a fresh install or an empty cache is several times faster. The startup wait now prepares every recently used shader (about 7 minutes on the Thor Max, once), using all five fast cores with nothing holding them back. Afterwards starts take seconds.
+- The graphics driver builds this game's shaders about a fifth faster, also helping shaders made while playing. This build's driver prepares the shader cache once more from the start on its first launch.
+- Driver updates no longer throw away your prepared shaders, and the shader cache stays a sensible size instead of growing forever.
+- New shaders are saved during play and when you stop the game, so progress isn't lost.
+- Fewer hitches while shaders are prepared in the background, and the graphics driver gives back memory after big scenes.
+
+## 2.0.513
+- Faster shader preparing: the graphics driver no longer builds a part of each shader that this game's rendering mode never uses, so shaders prepare about a quarter faster, at the start and while playing.
+- Because the driver now builds shaders differently, the game prepares its shaders once more from the start on the first launch (a wait of several minutes), then keeps them as before.
+
+## 2.0.512
+- Faster shader preparing, continued: preparing now uses all five of the phone's fast cores instead of four, and no longer waits for one shader to finish when the next would be prepared from scratch anyway.
+
+## 2.0.511
+- Faster shader preparing, continued: shaders are counted as "slow" only when they take 2.5 seconds of work (was 1 second), and while the game waits for preparing to finish, slow ones now run alongside the others when memory allows. The short list of slow shaders starts over once more.
+
+## 2.0.510
+- Faster shader preparing, continued: the list of "slow" shaders that are prepared one at a time was filled with shaders that only looked slow while every preparing thread shared one core. It now judges each shader by the work it really takes, and starts the list over, so most shaders prepare four at a time.
+
+## 2.0.509
+- Much faster shader preparing: the threads that prepare shaders were all stuck on the same single CPU core as the game's renderer, so four of them went no faster than one, and during play they took time from the renderer. They now use the phone's other cores (and every core during the startup wait).
+- This can also mean fewer hitches while shaders are prepared during play, since they no longer compete with the renderer.
+
+## 2.0.508
+- For testing: the log now shows, every 10 seconds of the shader wait, how fast shaders are being prepared and what slows it down (CPU, memory, waiting). No change to play.
+- For testing: three experimental settings for faster shader preparing (`DM_MALLOC_CACHE`, `DM_MALLOC_TSDS`, `DM_VK_PREWARM_CPUS`), off unless set.
+
+## 2.0.507
+- When the shader cache is empty, the startup wait now runs until every recent shader is prepared instead of stopping after 90 seconds. On the Thor that takes a few minutes, once; afterwards starts take seconds again. Skip still starts the game right away, and the rest is then prepared in the background.
+- That wait also starts at full speed straight away, and the shader preparing gets the CPU's full attention while the game waits for it.
+
+## 2.0.506
+- Faster shader building when the cache is empty (after a shader update, or a fresh cache on a device that has played before): the startup wait now prepares up to four shaders at once instead of two, so far more of the game is ready when it starts.
+- For testing: Extra environment `DM_VK_PCACHE_COLD=1` starts one session as if the shader cache were empty, without touching your saved cache. Remove it afterwards.
+
+## 2.0.505
+- Driver updates no longer throw away your prepared shaders. This build's graphics driver keeps the same shader cache as the last one, so your next start is as warm as your last session left it, with no long rebuild.
+- The graphics driver now gives back memory it was holding onto after a big scene, such as an area load, once the game no longer needs it.
+
+## 2.0.504
+- Stopping the game from its panel (or closing it from Recents) now saves the shaders prepared in that session before the game closes. Before, Stop closed the game too quickly for that save, so the next start prepared the same shaders again.
+
+## 2.0.503
+- Shader progress is now saved every few minutes during play and as soon as background preparing finishes. Before, a session's new shaders could wait for the game to be closed normally, and were lost if it wasn't, so the same shaders were prepared again next time.
+
+## 2.0.502
+- Fewer hitches while shaders are prepared in the background: when the game needs an effect the background thread is still preparing, it waits at most a tenth of a second instead of until it is done.
+
+## 2.0.501
+- Background shader preparing after the startup wait now actually runs: it was checking the whole device's swap memory, which other apps fill, and waited forever. It now checks only the game's own memory.
+
+## 2.0.500
+- Shader rebuilding goes back to preparing whole effects at startup: measured on the Thor, preparing shaders piece by piece cost as much as preparing whole effects, and this game reuses few shaders between effects.
+- The extra startup thread and background preparing now switch on reliably while shaders are still missing. In-game, background preparing steps aside whenever the game itself is waiting on a shader, and rests when the device runs hot.
+
+## 2.0.499
+- Shader rebuilding now works in smaller pieces: when shaders are missing, each one is prepared once and reused by every effect that needs it, instead of being prepared again for every combination. Far more of the game is ready after the startup wait.
+- The fully optimized versions are made later in the background at the lowest priority, pausing when the game is busy or the device is hot, and the game always keeps a compile slot of its own, so background work no longer delays a shader the game needs right now.
+
+## 2.0.498
+- Fixes 497's faster shader rebuilding not switching on: it judged the cache by the first few shaders, which were already prepared. It now notices missing shaders at any point during the startup wait, then adds the extra thread and keeps preparing in the background as intended.
+
+## 2.0.497
+- Faster shader rebuilding after a driver update or a fresh install. When most shaders aren't ready yet, Alpine uses an extra thread during the startup wait, then keeps preparing the rest quietly in the background while you play, pausing whenever the device is short on memory. Fewer hiccups the first time you reach each area.
+- New shaders are now saved during play, not only when you close the game, so progress isn't lost if the app is closed unexpectedly.
+- Once your shader cache is complete, everything works exactly as before.
+
+## 2.0.496
+- The shader cache file now works like a normal "recently used" cache. Each save keeps what the game is using plus everything used in your last 30 starts or 30 days, and drops leftovers from older versions once they've gone unused that long. The file no longer grows forever, and nothing you play regularly is ever dropped. If you return to an area you haven't visited in over 30 starts and 30 days, its effects are prepared again the first time, like a first visit.
+- No driver change in this build: your shader cache carries over as is.
+
+## 2.0.495
+- The shader cache file no longer grows forever. After a start where every known pipeline was prepared, it is rewritten with only the shaders the game still uses, dropping leftovers from older versions. A smaller file loads faster and uses less memory.
+- This build comes with an updated GPU driver, so the shader cache starts over once: the first start takes longer while shaders are prepared again, and the first session or two may hitch more in new areas. After that it's back to normal.
+
+## 2.0.494
+- The game now starts with the performance setup used for testing: Fast FP16 shader math and Keep GPU clock up are on by default (RAM saver already was). If you changed either setting yourself, your choice is kept. Turn Fast FP16 off if you see odd colours or flickering lighting.
+
+## 2.0.493
+- Fixes patches of ground drawn as a big grid or checkerboard with streaks of grass (the open field and similar), cut off at a straight edge: the ground's texture lost part of its content when a newer piece was drawn over part of it.
+
+## 2.0.492
+- Much shorter freezes when entering new areas with a fresh shader cache (a new device, a new driver, or a first visit): a pipeline that has to be compiled no longer holds the game for its whole compile (up to a few seconds). The game waits a tenth of a second at most, and the effect it draws appears a moment later instead.
+
+## 2.0.491
+- Fewer half-second to one-second hitches when the game switches scenes or draws into a screen it hasn't used for a bit: those pipelines are already in the shader cache, but they were waiting behind a background compile before being taken from it. They're now taken from the cache straight away.
+
+## 2.0.490
+- Fixes slower loading and hitches when entering new areas in 2.0.489: the pipeline cache is kept for the whole session again instead of being released at Android's first memory warning. The prewarm still stops once the game starts.
+
+## 2.0.489
+- Fewer freezes when memory runs low: pipeline prewarming stops once the game starts instead of compiling in the background while you play, and the large pipeline cache is released when Android warns about low memory. The cache file is also no longer rewritten in full mid-game. No shader update.
+
+## 2.0.488
+- The game: the character shader's memory reads take fewer steps each (most of its 74 reads), for more GPU headroom in big boss fights. The shader update rebuilds only those shaders, a few minutes.
+
+## 2.0.487
+- Shader updates now rebuild only the shaders a change can affect, instead of all of them. For the game this update rebuilds a few thousand vertex shaders, a few minutes instead of about an hour. A sample of the kept shaders is rebuilt too and checked, and if any differs, the update starts over in full.
+
+## 2.0.486
+- Fixes the real cause of the 734 shaders that failed to build in 2.0.484, so every character shader now gets the faster form. This build updates the game's shaders once more.
+
+## 2.0.485
+- Fixes the shader update stopping with "734 shaders did not build" in 2.0.484: a shader the new faster form fails on is now built the old way instead.
+
+## 2.0.484
+- The game: characters and creatures should cost much less GPU time, most of all in big boss fights. Their shaders now look up the game's memory once per draw instead of once per vertex wherever they can.
+- This build updates the game's shaders once, so the first start takes longer and the first minutes may stutter.
+
+## 2.0.483
+- For testing: the log shows which game threads wait by spinning, to find wasted CPU (heat). No change to play.
+
+## 2.0.482
+- Less storage writing: the 1.5 GB shader cache file was being rewritten every couple of minutes while playing (about 30 GB in a 45-minute session). It's now written when enough is new, and when you leave or pause the game.
+- For testing: the log shows which threads use the CPU.
+
+## 2.0.481
+- For testing: the log now records temperatures, the CPU's lowest allowed clocks, the game's own CPU use and the GPU's busy share every few seconds, to find what makes the device run hot. No change to play.
+
+## 2.0.480
+- Faster startup: pipelines built during the start-up prepare were never saved, so every launch rebuilt the same ones (and hit the 90-second limit). They are saved now; the first launch writes the cache once, later launches should prepare much faster.
+
+## 2.0.479
+- For testing: a GPU counter set (`DM_VK_KGSL_PERF=draws`) that shows where each draw's GPU time goes. No change to play.
+
+## 2.0.478
+- Faster start and less memory: the app now prebuilds only the graphics pipelines you've used recently, not every one from every earlier session. The rest load from the saved shader cache when the game first needs them. This should shorten the "Preparing" wait and keep the game out of swap, which caused the hitches when entering areas.
+- The first session on this build still uses the old order. From the second session on, it prebuilds what you actually played.
+
+## 2.0.477
+- The game: back to the character shader method from 2.0.474. The new one from 2.0.476 measured slower in busy areas.
+- No shader update this time.
+
+## 2.0.476
+- The game: the character shader change from 2.0.475 now actually turns on. The phone's graphics driver refused the memory layout 475 asked for, so 476 works with the layout the driver gives.
+- Updates the game's shaders once more, so the first start takes longer and the first minutes may stutter.
+
+## 2.0.475
+- The game: characters and townspeople cost less GPU time. Their shaders no longer check every read of the game's memory, which should help most in towns and busy areas.
+- This build updates the game's shaders once, so the first start takes longer, and the first minutes of play rebuild some pipelines: expect stutter at first.
+
+## 2.0.474
+- The game: Full vegetation is now on unless you turned it off yourself. Turning it off hid the long grass in the fields. If you turned it off, turn it back on in Game settings to see the long grass.
+
+## 2.0.473
+- Grass, plants and other mesh-drawn objects use the GPU more fully: most of them now run two batches at once where they used to leave half of the GPU's lanes idle. This includes the field foliage's heaviest shader, which took about 2.4 ms of a busy frame.
+
+## 2.0.472
+- The game: Resolution is now the first setting on the Performance tab, with four choices named by size: 1080p, In between (1080p with a 720p 3D picture), 720p, and 720p Fast. 720p Fast is the new default on phones where you haven't picked one; it's the setup that holds 30 fps in most areas on the Thor Max. A choice you already made stays.
+
+## 2.0.471
+- Settings › About has a Support development link to Alpine's Ko-fi page. It's optional and unlocks nothing: every build stays free.
+
+## 2.0.470
+- Saving the shader cache no longer copies the whole cache into memory, and it skips the save when nothing changed. Long sessions keep more free memory.
+- When the phone's swap gets more than half full, the texture cache gives some memory back, so Android is less likely to close the game.
+
+## 2.0.469
+- The game: grass and plants cost less GPU time. Their shaders spent about 1 ms a batch on one slow operation, now a quick one, which should help the fishing pond and the open field.
+
+## 2.0.468
+- The game: the GPU now reads the game's memory directly, which is faster in busy scenes like the fishing pond and the open field.
+
+## 2.0.467
+- Fixed some draws reading empty memory after the game reused a memory area (seen at the fishing pond with the developer memory switches on).
+
+## 2.0.466
+- For developers: with DM_VK_GMEM_FLAT=1, returning memory to the game waits once instead of twice, and the log explains any draw that can't find its memory.
+
+## 2.0.465
+- For developers: fixes the crash with DM_VK_GMEM_FLAT=1 when the game combines neighbouring pieces of memory.
+
+## 2.0.464
+- For developers: DM_VK_GMEM_FLAT=1 lets shaders find game memory in five large windows instead of thousands of small pieces. It should speed up grass, plants and characters. It's off by default.
+
+## 2.0.463
+- For developers: the address probe (DM_VK_ADDR_PROBE=1) also tests a sparse "flat window" over the game's memory, which would let shaders read game memory without a lookup table. Nothing changes in normal play.
+
+## 2.0.462
+- For developers: DM_VK_PLACE_OWN=1 now works with the Thor Max's driver. In 2.0.461 it turned itself off.
+
+## 2.0.461
+- For developers: DM_VK_PLACE_OWN=1 (with DM_GUEST_BASE=3000000000) places the game's memory so the GPU uses the game's own addresses. This is the second step towards faster grass, plants and characters. It's off by default, so nothing changes in normal play.
+
+## 2.0.460
+- For developers: the address probe (DM_VK_ADDR_PROBE=1) now finds the range of addresses where the GPU can use the same memory addresses as the game, and tests one inside the game's own memory. This is the first step towards faster grass, plants and characters. Nothing changes in normal play.
+
+## 2.0.459
+- Frame generation (adaptive) runs far more of the time. It used to pause after any single slow frame and wait a full second before starting again, so in busy areas it was off almost all the time. It now carries on through occasional slow frames and stops only when most frames are slow, during loads and stalls, or when the GPU is nearly full.
+
+## 2.0.458
+- Choose my Lossless.dll is now also on each game's Frame generation screen (Game settings › Frame generation), not only under Settings › Defaults for all games › Frame generation. The file is shared by every game.
+
+## 2.0.457
+- Choose my Lossless.dll now accepts files from apps and folders that don't report a file's date, instead of saying the file can't be read. Cancelling the picker returns you to the Frame generation screen.
+- Settings › Appearance › Background › My picture works again: the picture you choose is now actually used.
+
+## 2.0.456
+- Snow now falls over the Alpine range. Turn it off under Settings › Appearance › Snowfall.
+- Alpine range is now everyone's background (a picture you chose yourself stays). You can still change it under Settings › Appearance › Background.
+- A new icon: a snowcapped peak under a night sky, with pines and falling snow. It also appears in the header.
+- Main buttons have snow along their top edge, and the other buttons have an icy outline.
+
+## 2.0.455
+- New look: the Alpine range background (the default; Settings › Appearance › Background), with snowcapped ridges, pines, drifting clouds and stars at night, and snow-and-glacier colours across the app.
+- Frame generation: choose your own Lossless.dll wherever it is. The app remembers your file, takes a newer copy of it at the next start, and shows which file is in use.
+- What's new: these notes, in Settings › About.
+- Alpine's own version number: 2.0.<build>, the same as the tester releases.
+- For developers: DM_VK_ADDR_PROBE=1 checks whether the GPU could read game memory at the game's own addresses (off by default, touches no game memory).
+
+## 2.0.452
+- Trees no longer break up and vanish at middle distance in the game.
+- New option: Skip turf (the frozen area). The frozen area goes from about 9-11 fps to about 17. It turns grassy ground plain brown, so switch it on in the frozen area and off when you leave.
+- Faster grass and plants in heavy areas.
+- Fewer freezes: no long stall when memory first fills up, and Android's low-memory warnings no longer hold back drawing or make textures reload over and over.
+- Experimental: Skip hidden plant passes (off by default).

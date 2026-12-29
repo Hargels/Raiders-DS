@@ -1,0 +1,5 @@
+# What this game needs of an Android phone, for the launcher's readiness check (android/README.md "Readiness check"; the format in dm/games/README.md "Readiness rows").
+# A status row also marks the game as supported on Android: gradle.properties' nxGames builds every such profile into the APK (dm/tools/tests/test_android_games.py).
+
+# Bring-up on Android from upstream's Mac profile (the note): 5.6 GB resident there with about 3 GB of Metal allocations in the first habitat; no memory row until a phone run measures it
+status	bring-up

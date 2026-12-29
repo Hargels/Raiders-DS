@@ -1,0 +1,10 @@
+# Build 2.0.692's driver (p5), whose pipeline cache key this driver keeps: 0010 and 0011 change no compiled shader (../build_turnip_thor.sh)
+commit a9441627c9a2e98470315328e392680e56043a9a
+build-id 2434c3ed107a0704a147a567d3ba2617edd021f5
+compiles 0001-vk-pipeline-cache-used-only.patch 52be080807a18bc9da42da4837da1752d9f47095cce78d8ffcc6aed13c6d1ec3
+compiles 0002-tu-release-oversized-cs-bo-on-reset.patch 9ce1599067c9dcba83f9bd849d24a574492410a8687b5ff67114258c3ba35a0f
+compiles 0003-tu-skip-binning-vs-with-sysmem.patch 2dd0b6323f0b3f65d5c3ae139d0e3f7d611f6bf18495ca07c9c3fec6202029c9
+compiles 0006-tu-one-copy-of-each-shader-binary.patch 13ff7dc2301b5fcc284dc05802b2a8d1bed426c1a8652fc86e83d3b87a34b818
+compiles 0008-ir3-spill-tables-for-live-values-only.patch 68df60f674235bdffd3c0e5072831d782f7e9fb978b23ffca5d02dca42bdee6a
+runtime-only 0010-tu-kgsl-present-without-a-submission.patch bbce36863a55a5a220a298e02d2b5cbf3efac5e6778019ff5bcbe5651c1545e1
+runtime-only 0011-tu-rb-static-registers-from-br-only.patch a7455a30c978dc4195e2cc5c60471a35fbed0ad547e45c700bfd1538b25b8786

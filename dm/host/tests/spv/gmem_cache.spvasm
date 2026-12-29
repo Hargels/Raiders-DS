@@ -1,0 +1,87 @@
+; The shape of the translator's raw global-memory helper: a Private index into a read-only pool table (8 words an entry), the entry's bounds tested at the index, a miss
+; storing a new index into a Function variable and the index, the delta loaded at the Function variable's value
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main"
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %rta ArrayStride 4
+               OpMemberDecorate %blk 0 Offset 0
+               OpDecorate %blk BufferBlock
+               OpDecorate %tab DescriptorSet 0
+               OpDecorate %tab Binding 3
+               OpDecorate %res DescriptorSet 0
+               OpDecorate %res Binding 0
+       %void = OpTypeVoid
+       %bool = OpTypeBool
+       %uint = OpTypeInt 32 0
+        %int = OpTypeInt 32 1
+      %float = OpTypeFloat 32
+        %rta = OpTypeRuntimeArray %uint
+        %blk = OpTypeStruct %rta
+      %p_blk = OpTypePointer Uniform %blk
+      %p_u32 = OpTypePointer Uniform %uint
+     %pp_u32 = OpTypePointer Private %uint
+     %pf_int = OpTypePointer Function %int
+       %fvoid = OpTypeFunction %void
+      %fhelp = OpTypeFunction %uint %uint
+      %i0 = OpConstant %int 0
+      %i2 = OpConstant %int 2
+      %i4 = OpConstant %int 4
+      %i6 = OpConstant %int 6
+      %i8 = OpConstant %int 8
+      %u0 = OpConstant %uint 0
+      %u1 = OpConstant %uint 1
+      %u5 = OpConstant %uint 5
+      %unull = OpConstantNull %uint
+        %tab = OpVariable %p_blk Uniform
+        %res = OpVariable %p_blk Uniform
+          %P = OpVariable %pp_u32 Private %unull
+       %main = OpFunction %void None %fvoid
+         %m0 = OpLabel
+         %r1 = OpFunctionCall %uint %helper %u1
+         %r2 = OpFunctionCall %uint %helper %u5
+         %o1 = OpAccessChain %p_u32 %res %i0 %i0
+               OpStore %o1 %r1
+         %o2 = OpAccessChain %p_u32 %res %i0 %i2
+               OpStore %o2 %r2
+               OpReturn
+               OpFunctionEnd
+     %helper = OpFunction %uint None %fhelp
+       %addr = OpFunctionParameter %uint
+         %h0 = OpLabel
+          %V = OpVariable %pf_int Function
+        %ixu = OpLoad %uint %P
+        %ixf = OpBitcast %float %ixu
+        %ixi = OpBitcast %int %ixf
+         %m8 = OpIMul %int %ixi %i8
+         %a0 = OpIAdd %int %m8 %i0
+         %c0 = OpAccessChain %p_u32 %tab %i0 %a0
+         %st = OpLoad %uint %c0
+         %a2 = OpIAdd %int %m8 %i2
+         %c2 = OpAccessChain %p_u32 %tab %i0 %a2
+         %en = OpLoad %uint %c2 Aligned 4
+        %ge = OpULessThanEqual %bool %st %addr
+        %lt = OpULessThan %bool %addr %en
+        %hit = OpLogicalAnd %bool %ge %lt
+        %ixi2 = OpBitcast %int %ixf
+               OpStore %V %ixi2
+               OpSelectionMerge %h2 None
+               OpBranchConditional %hit %h2 %h1
+         %h1 = OpLabel
+         %ch = OpAccessChain %p_u32 %tab %i0 %i6
+         %hn = OpLoad %uint %ch
+         %hi = OpBitcast %int %hn
+               OpStore %V %hi
+         %lv = OpLoad %int %V
+         %lu = OpBitcast %uint %lv
+               OpStore %P %lu
+               OpBranch %h2
+         %h2 = OpLabel
+         %vi = OpLoad %int %V
+         %v8 = OpIMul %int %i8 %vi
+         %a4 = OpIAdd %int %v8 %i4
+         %c4 = OpAccessChain %p_u32 %tab %i0 %a4
+         %dl = OpLoad %uint %c4
+         %rv = OpIAdd %uint %addr %dl
+               OpReturnValue %rv
+               OpFunctionEnd

@@ -1,0 +1,25 @@
+# How often the tester releases were downloaded: Actions > tester-downloads > Run workflow, then open the run's summary.
+# GitHub counts each download of a release file, with no names; each tester's app takes the APK once per update.
+name: tester-downloads
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  TESTER_REPO: ${{ vars.TESTER_REPO || 'AlpineBuilds/alpine-releases' }}
+
+jobs:
+  count:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ci/alpine }
+      - name: Downloads so far
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # (in the run's Summary page, and in this step's log: the GitHub app shows logs but not always the summary)
+          { echo "## Downloads of $TESTER_REPO"; echo; ci/alpine/tester_downloads.sh "$TESTER_REPO"; } | tee -a "$GITHUB_STEP_SUMMARY"

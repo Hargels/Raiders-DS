@@ -1,0 +1,76 @@
+turnip/kgsl: an image is handed to Android without a queue submission
+
+From Evenwake (Royal-Leiru/evenwake, android/tools/thor-turnip/evenwake/present-copy.py; MIT, as Mesa). vkQueuePresentKHR on Android asks the driver for a fence
+of the present's semaphore. Without vk_device::copy_sync_payloads Turnip made an empty submission for it, so the call needed the queue, and the image waited for
+whatever had been submitted since. The driver says so in its driverInfo ("[tu-sync-copy]"); Alpine then presents outside its queue lock (DM_VK_PRESENT_FREE).
+No compiled shader changes.
+
+diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
+index d735338ca9b..6c6105ca9f8 100644
+--- a/src/freedreno/vulkan/tu_device.cc
++++ b/src/freedreno/vulkan/tu_device.cc
+@@ -1029,7 +1029,9 @@ tu_get_physical_device_properties_1_2(struct tu_physical_device *pdevice,
+             "turnip Mesa driver");
+    memset(p->driverInfo, 0, sizeof(p->driverInfo));
+    snprintf(p->driverInfo, VK_MAX_DRIVER_INFO_SIZE,
+-            "Mesa " PACKAGE_VERSION MESA_GIT_SHA1);
++            "Mesa " PACKAGE_VERSION MESA_GIT_SHA1 "%s",
++            /* tu_knl_kgsl.cc kgsl_copy_sync_payloads: a present needs no submission */
++            is_kgsl(pdevice->instance) ? " [tu-sync-copy]" : "");
+    p->conformanceVersion = (VkConformanceVersion) {
+       .major = 1,
+       .minor = 4,
+diff --git a/src/freedreno/vulkan/tu_knl_kgsl.cc b/src/freedreno/vulkan/tu_knl_kgsl.cc
+index dcd675a8d90..8029199b92e 100644
+--- a/src/freedreno/vulkan/tu_knl_kgsl.cc
++++ b/src/freedreno/vulkan/tu_knl_kgsl.cc
+@@ -1923,10 +1923,49 @@ kgsl_device_get_calibrated_timestamps(struct tu_device *dev,
+    return VK_SUCCESS;
+ }
+ 
++/* vk_device::copy_sync_payloads: the signals take the union of the waits' payloads, without the queue. An
++ * empty kgsl submission does the same but adds the queue's last timestamp, so an image handed to Android
++ * (vk_common_QueueSignalReleaseImageANDROID) after later work was submitted waited for that work as well,
++ * and the hand-over needed the queue's lock. All waits are pending or done here (the caller waits for that).
++ */
++static VkResult
++kgsl_copy_sync_payloads(struct vk_device *vk_device,
++                        uint32_t wait_count, const struct vk_sync_wait *waits,
++                        uint32_t signal_count, const struct vk_sync_signal *signals)
++{
++   struct tu_device *device = container_of(vk_device, struct tu_device, vk);
++   const struct kgsl_syncobj *in[wait_count + 1];
++   for (uint32_t i = 0; i < wait_count; i++)
++      in[i] = &container_of(waits[i].sync, struct vk_kgsl_syncobj, vk)->syncobj;
++
++   struct kgsl_syncobj merged;
++   VkResult result = kgsl_syncobj_merge(device, in, wait_count, &merged);
++   if (result != VK_SUCCESS)
++      return result;
++   if (merged.state == KGSL_SYNCOBJ_STATE_UNSIGNALED) {
++      kgsl_syncobj_destroy(&merged);
++      return vk_errorf(device, VK_ERROR_UNKNOWN, "a payload to copy was not submitted");
++   }
++
++   for (uint32_t i = 0; i < signal_count && result == VK_SUCCESS; i++) {
++      struct kgsl_syncobj copy;
++      result = kgsl_syncobj_dup(device, &merged, &copy);
++      if (result != VK_SUCCESS)
++         break;
++      struct kgsl_syncobj *out =
++         &container_of(signals[i].sync, struct vk_kgsl_syncobj, vk)->syncobj;
++      kgsl_syncobj_reset(out);
++      *out = copy;
++   }
++   kgsl_syncobj_destroy(&merged);
++   return result;
++}
++
+ static VkResult
+ kgsl_device_init(struct tu_device *dev)
+ {
+    dev->fd = dev->physical_device->local_fd;
++   dev->vk.copy_sync_payloads = kgsl_copy_sync_payloads;
+    return VK_SUCCESS;
+ }
+ 

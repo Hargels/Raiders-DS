@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_banana_native">Alpine</string>
+    <string name="settings_to_install_the_update_allow">Güncellemeyi kurmak için Alpine\'in uygulama kurmasına izin verin (\"Bilinmeyen uygulamaları yükle\"), sonra geri dönün.</string>
+    <string name="settings_adb_control_warning">Açıkken adb ve bu telefondaki diğer tüm uygulamalar, Alpine\'in başlatıcısı üzerinden size sormadan oyun ekleyebilir, Hazırla\'yı başlatabilir, GPU sürücüsü kurabilir veya seçebilir. GPU sürücüsü, oyunun içinde çalışan koddur. Yalnızca adb kullanırken açın, sonra yeniden kapatın.</string>
+    <string name="settings_banana_native_version">Alpine %1$s</string>
+    <string name="prepare_open_and_tap_play">Alpine\'i açın ve Oyna\'ya dokunun.</string>
+    <string name="game_hold60_text">Kapalı: oyun 60\'ı tutamadığında konsoldaki gibi 30 fps\'e düşer. Açık: oyun her zaman 60 fps modunda çalışır ve Alpine kare tutmaz, bu yüzden hiç 30\'a düşmez; kare hızı daha az düzgün olur ve oyun 60\'ın altındayken biraz yavaş çalışır. Yalnızca 60 fps sınırıyla</string>
+    <string name="settings_only_the_release_app_dev">Yalnızca sürüm uygulaması güncellemeleri denetler. Bir test uygulaması, dosyalar klasöründeki update.txt repo= veya url= belirttiğinde denetler.</string>
+    <string-array name="arr_background">
+        <item>Dağlar</item>
+        <item>Düz</item>
+        <item>Benim resmim</item>
+        <item>Okarinalar</item>
+        <item>Dağ silsilesi</item>
+        <item>Eş yükselti eğrileri</item>
+    </string-array>
+    <string-array name="arr_home_layout">
+        <item>Seçili oyun büyük</item>
+        <item>İsimli ızgara</item>
+        <item>Liste</item>
+    </string-array>
+</resources>

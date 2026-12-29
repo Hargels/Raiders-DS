@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_banana_native">Alpine</string>
+    <string name="settings_to_install_the_update_allow">To install the update, allow Alpine to install apps (\"Install unknown apps\"), then come back.</string>
+    <string name="settings_adb_control_warning">While it is on, adb, and any other app on this phone, can add games, start Prepare and install or pick a GPU driver through Alpine\'s launcher, without asking you. A GPU driver is code that runs inside the game. Turn it on only while you use adb, then off again.</string>
+    <string name="settings_banana_native_version">Alpine %1$s</string>
+    <string name="settings_player_wiki">Games and help</string>
+    <string name="settings_guides_what_every_setting_does">Which games run well and how to get started (opens the browser)</string>
+    <string name="prepare_open_and_tap_play">Open Alpine and tap Play.</string>
+    <string name="game_hold60_text">Off: the game drops to 30 fps when it cannot keep 60, as on the console. On: the game always runs its 60 fps mode and Alpine does not hold frames, so it never drops to 30; the frame rate is less even and the game runs a little slower while under 60. Only with the 60 fps cap</string>
+    <string name="settings_only_the_release_app_dev">Only the release app checks for updates. A test app checks when update.txt in its files folder names repo= or url=.</string>
+    <string-array name="arr_background">
+        <item>Mountains</item>
+        <item>Plain</item>
+        <item>My picture</item>
+        <item>Ocarinas</item>
+        <item>Alpine night</item>
+        <item>Contour map</item>
+    </string-array>
+    <string-array name="arr_home_layout">
+        <item>Selected game large</item>
+        <item>Grid with names</item>
+        <item>List</item>
+    </string-array>
+    <!-- Plainer words for rows the upstream project explains at length -->
+    <string name="settings_building_shaders_label">Shader counter</string>
+    <string name="settings_building_shaders_label_note">A small number at the top while a game builds shaders. Hiding it doesn\'t stop the building.</string>
+    <string name="settings_startup_log_note">Text over the black screen until the game appears. Logs are kept either way.</string>
+    <string name="settings_tester_settings">Extra settings for testing</string>
+    <string name="settings_showing_the_rows_made_for">On. Games show every resolution, upscaler and advanced setting</string>
+    <string name="settings_hidden_a_game_with_resolution">Off. Games show the settings most people need</string>
+    <string name="settings_controller_in_game_panel">Open with a controller</string>
+    <string name="settings_panel_look">Size and text</string>
+    <string name="settings_xbox_button_label_swap">Xbox button labels</string>
+    <string name="settings_backup_before_update_note">Copies changed saves next to your games before an update installs</string>
+    <string name="settings_can_this_phone_run_your">Checks whether this device can run your games</string>
+    <string name="settings_needs_no_game">A quick test of the GPU driver, no game needed</string>
+    <string name="home_delete_game_hint">Deletes what the app made for it. Your own game file and your saves stay</string>
+</resources>

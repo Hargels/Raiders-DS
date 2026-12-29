@@ -1,0 +1,75 @@
+; A raw lookup's fine hint read in the library's shape (vk_android_spv.py cache_raw_loads / replay_raw_loads / fine_hint_helpers): the address (lo, hi), its 128 KiB
+; chunk fch = (hi << 15) | (lo >> 17), the word table[(fch & 8191) * 8 + 7] (an int index, as the translator's table chains are), its first way checked against its
+; entry's start (words 0, 1 as lo, hi: hi above, or equal and lo at or above) and the entry returned, else 0. For vka_spv_gmem_direct (t_android_spvpatch)
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main"
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %rta ArrayStride 4
+               OpMemberDecorate %blk 0 Offset 0
+               OpDecorate %blk BufferBlock
+               OpDecorate %tab DescriptorSet 0
+               OpDecorate %tab Binding 3
+               OpDecorate %res DescriptorSet 0
+               OpDecorate %res Binding 0
+       %void = OpTypeVoid
+       %bool = OpTypeBool
+       %uint = OpTypeInt 32 0
+        %int = OpTypeInt 32 1
+        %rta = OpTypeRuntimeArray %uint
+        %blk = OpTypeStruct %rta
+      %p_blk = OpTypePointer Uniform %blk
+      %p_u32 = OpTypePointer Uniform %uint
+      %fvoid = OpTypeFunction %void
+      %flook = OpTypeFunction %uint %uint %uint
+        %i0 = OpConstant %int 0
+        %i1 = OpConstant %int 1
+        %i7 = OpConstant %int 7
+        %i8 = OpConstant %int 8
+        %u0 = OpConstant %uint 0
+       %u15 = OpConstant %uint 15
+       %u17 = OpConstant %uint 17
+     %u8191 = OpConstant %uint 8191
+        %tab = OpVariable %p_blk Uniform
+        %res = OpVariable %p_blk Uniform
+       %main = OpFunction %void None %fvoid
+         %m0 = OpLabel
+        %ra = OpAccessChain %p_u32 %res %i0 %i0
+        %rl = OpLoad %uint %ra
+        %rb = OpAccessChain %p_u32 %res %i0 %i1
+        %rh = OpLoad %uint %rb
+         %e = OpFunctionCall %uint %look %rl %rh
+               OpStore %ra %e
+               OpReturn
+               OpFunctionEnd
+       %look = OpFunction %uint None %flook
+        %lo = OpFunctionParameter %uint
+        %hi = OpFunctionParameter %uint
+        %l0 = OpLabel
+        %sh = OpShiftLeftLogical %uint %hi %u15
+        %sl = OpShiftRightLogical %uint %lo %u17
+       %fch = OpBitwiseOr %uint %sh %sl
+        %fm = OpBitwiseAnd %uint %fch %u8191
+        %fi = OpBitcast %int %fm
+        %f8 = OpIMul %int %fi %i8
+        %f7 = OpIAdd %int %f8 %i7
+        %fc = OpAccessChain %p_u32 %tab %i0 %f7
+        %fw = OpLoad %uint %fc
+        %ea = OpBitwiseAnd %uint %fw %u8191
+        %ei = OpBitcast %int %ea
+        %e8 = OpIMul %int %ei %i8
+        %s0 = OpAccessChain %p_u32 %tab %i0 %e8
+       %slo = OpLoad %uint %s0
+        %e9 = OpIAdd %int %e8 %i1
+        %s1 = OpAccessChain %p_u32 %tab %i0 %e9
+       %shi = OpLoad %uint %s1
+       %hgt = OpUGreaterThan %bool %hi %shi
+       %heq = OpIEqual %bool %hi %shi
+       %lge = OpUGreaterThanEqual %bool %lo %slo
+       %eql = OpLogicalAnd %bool %heq %lge
+        %ok = OpLogicalOr %bool %hgt %eql
+        %nz = OpINotEqual %bool %ea %u0
+        %gd = OpLogicalAnd %bool %ok %nz
+         %r = OpSelect %uint %gd %ea %u0
+               OpReturnValue %r
+               OpFunctionEnd

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Alpine (build 719): always dark. Bottle green for the page and its cards, snow for the words and for the one thing to press on a page, frost for what is selected,
+         ice for switches and links. values and values-night hold the same set, so the system's light mode does not bring back a pale screen -->
+    <color name="ic_launcher_background">#FF0B3B2C</color>
+    <color name="bn_bg">#FF07261C</color>
+    <color name="bn_card">#FF0E3A2B</color>
+    <color name="bn_card_stroke">#2ED6F0E6</color>
+    <color name="bn_tint">#FF18503D</color>
+    <color name="bn_banana">#FFE6F4EE</color>
+    <color name="bn_banana_deep">#FFC4E6DA</color>
+    <color name="bn_on_banana">#FF063024</color>
+    <color name="bn_text">#FFF4FAF7</color>
+    <color name="bn_text_2">#FFA9CBBE</color>
+    <color name="bn_accent">#FF9FDDEA</color>
+    <color name="bn_leaf">#FF7FE3AE</color>
+    <color name="bn_on_leaf">#FF04281A</color>
+    <color name="bn_danger">#FFFF9AA2</color>
+    <color name="bn_danger_tint">#FF4A242A</color>
+    <color name="bn_warn_tint">#FF43401F</color>
+    <!-- Alpine only: dialogs and sheets (opaque: they sit over the page, not the sky) and the aurora's second color -->
+    <color name="al_sheet">#FF124534</color>
+    <color name="al_aurora">#FF8FD3E8</color>
+    <color name="al_winter_bg">#FF06231A</color>
+    <color name="al_forest_bg">#FF0A1D10</color>
+</resources>

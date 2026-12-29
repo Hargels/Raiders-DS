@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The icon's silhouette for themed (monochrome) icons: only the alpha counts -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.5" android:pathData="M67.00,31.00 L86.00,55.00 L50.00,55.00 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M50.00,22.00 L50.00,55.00 L27.00,55.00 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M50.00,22.00 L73.00,55.00 L50.00,55.00 Z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.75" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M31.15,73.0 L34.45,64.0 L37.75,73.0 M32.60,69.70 L36.30,69.70 M41.25,64.0 L41.25,73.0 L46.25,73.0 M49.75,73.0 L49.75,64.0 L52.75,64.0 C55.75,64.0 55.75,69.10 52.75,69.10 L49.75,69.10 M58.65,64.0 L58.65,73.0 M62.15,73.0 L62.15,64.0 L68.35,73.0 L68.35,64.0 M76.85,64.0 L71.85,64.0 L71.85,73.0 L76.85,73.0 M71.85,68.50 L75.95,68.50" />
+</vector>

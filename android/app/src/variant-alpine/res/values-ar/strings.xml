@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_banana_native">Alpine</string>
+    <string name="settings_to_install_the_update_allow">لتثبيت التحديث، اسمح لـ Alpine بتثبيت التطبيقات («تثبيت التطبيقات غير المعروفة») ثم عد.</string>
+    <string name="settings_adb_control_warning">أثناء تفعيله، يستطيع adb وأي تطبيق آخر على هذا الهاتف إضافة الألعاب وبدء التجهيز وتثبيت تعريف GPU أو اختياره عبر مشغّل Alpine دون سؤالك. تعريف GPU رمز يعمل داخل اللعبة. فعّله فقط أثناء استخدام adb، ثم أوقفه.</string>
+    <string name="settings_banana_native_version">Alpine %1$s</string>
+    <string name="prepare_open_and_tap_play">افتح Alpine واضغط «تشغيل».</string>
+    <string name="game_hold60_text">متوقف: تهبط اللعبة إلى 30 fps عندما لا تثبت على 60، كما على الجهاز الأصلي. مفعّل: تعمل اللعبة دائمًا بوضع 60 fps ولا يحجز Alpine الإطارات، فلا تهبط إلى 30؛ ويكون معدل الإطارات أقل انتظامًا وتعمل اللعبة أبطأ قليلًا تحت 60. فقط مع حد 60 fps</string>
+    <string name="settings_only_the_release_app_dev">تطبيق الإصدار فقط يتحقق من التحديثات. أما تطبيق الاختبار فيتحقق عندما يحدد update.txt في مجلد ملفاته repo= أو url=.</string>
+    <string-array name="arr_background">
+        <item>الجبال</item>
+        <item>سادة</item>
+        <item>صورتي</item>
+        <item>أوكارينا</item>
+        <item>سلسلة جبال</item>
+        <item>خطوط الكنتور</item>
+    </string-array>
+    <string-array name="arr_home_layout">
+        <item>اللعبة المحددة بحجم كبير</item>
+        <item>شبكة بالأسماء</item>
+        <item>قائمة</item>
+    </string-array>
+</resources>

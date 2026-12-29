@@ -1,0 +1,61 @@
+; A vertex shader of the translator's shape: two calls of a raw global-memory helper (it makes a physical pointer and writes a Private output) issued early, their results
+; and outputs used only at the end, between them a value from a uniform buffer; the stores to the outputs stay in their order
+               OpCapability Shader
+               OpCapability Int64
+               OpCapability PhysicalStorageBufferAddresses
+               OpExtension "SPV_KHR_physical_storage_buffer"
+               OpMemoryModel PhysicalStorageBuffer64 GLSL450
+               OpEntryPoint Vertex %main "main" %out0 %out1
+               OpDecorate %out0 Location 0
+               OpDecorate %out1 Location 1
+               OpDecorate %ub Block
+               OpMemberDecorate %ub 0 Offset 0
+               OpDecorate %ubv DescriptorSet 0
+               OpDecorate %ubv Binding 0
+       %void = OpTypeVoid
+       %uint = OpTypeInt 32 0
+      %ulong = OpTypeInt 64 0
+      %v2u = OpTypeVector %uint 2
+      %p_psb = OpTypePointer PhysicalStorageBuffer %uint
+      %p_priv = OpTypePointer Private %uint
+      %p_out = OpTypePointer Output %uint
+         %ub = OpTypeStruct %uint
+      %p_ub = OpTypePointer Uniform %ub
+      %p_ubu = OpTypePointer Uniform %uint
+      %fvoid = OpTypeFunction %void
+      %fhelp = OpTypeFunction %uint %uint
+        %u0 = OpConstant %uint 0
+        %u1 = OpConstant %uint 1
+       %u64 = OpConstant %uint 64
+      %u128 = OpConstant %uint 128
+       %ubv = OpVariable %p_ub Uniform
+       %side = OpVariable %p_priv Private
+       %out0 = OpVariable %p_out Output
+       %out1 = OpVariable %p_out Output
+       %main = OpFunction %void None %fvoid
+         %m0 = OpLabel
+         %r1 = OpFunctionCall %uint %helper %u64
+         %s1 = OpLoad %uint %side
+         %r2 = OpFunctionCall %uint %helper %u128
+         %s2 = OpLoad %uint %side
+         %uc = OpAccessChain %p_ubu %ubv %u0
+         %uv = OpLoad %uint %uc
+         %k1 = OpIAdd %uint %uv %u1
+               OpStore %out0 %k1
+         %a1 = OpIAdd %uint %r1 %s1
+         %a2 = OpIAdd %uint %r2 %s2
+         %a3 = OpIAdd %uint %a1 %a2
+               OpStore %out1 %a3
+               OpReturn
+               OpFunctionEnd
+     %helper = OpFunction %uint None %fhelp
+       %addr = OpFunctionParameter %uint
+         %h0 = OpLabel
+         %v2 = OpCompositeConstruct %v2u %addr %u0
+         %a64 = OpBitcast %ulong %v2
+          %p = OpConvertUToPtr %p_psb %a64
+          %x = OpLoad %uint %p Aligned 4
+         %x1 = OpIAdd %uint %x %u1
+               OpStore %side %x1
+               OpReturnValue %x
+               OpFunctionEnd

@@ -1,0 +1,20 @@
+# The build id Turnip makes its pipeline cache key from (pipelineCacheUUID), pinned with Mesa's
+# tu-build-id option (build_turnip_thor.sh). Without it every change to the driver's code empties the
+# game's shader cache. With it, a new build keeps the key of the build named here, and the cache stays.
+#
+# Only patches that change no compiled shader and nothing a cached shader object stores (tu_shader's
+# serialized fields: the ir3 variants, const_state, the per-stage fs/tes info) may share a pinned id:
+# list each as runtime-only with its SHA-256. A patch that changes compiled shaders is listed as
+# compiles, with its SHA-256, and comes with a new build-id: the cache key changes once, with it.
+# A patch not listed, or changed since it was listed, stops the build.
+#
+# commit     the Mesa commit the id belongs to (a new commit is a new cache: the build stops)
+# build-id   the id the pipeline cache key is made from. Builds 505-512: 10c9c979fba623b28e095cf9b5c7f81a39116667,
+#            the library build id of 01638af585 with 0001 (p1), the driver of builds 495-504. From build 513
+#            (0003 compiles other vertex shaders): the SHA-1 of patches 0001-0003 as they were listed then
+commit 01638af585
+build-id b5ea24a3d4fb0862c7152439cc431c948d76db2a
+runtime-only 0001-vk-pipeline-cache-used-only.patch 52be080807a18bc9da42da4837da1752d9f47095cce78d8ffcc6aed13c6d1ec3
+runtime-only 0002-tu-release-oversized-cs-bo-on-reset.patch 9ce1599067c9dcba83f9bd849d24a574492410a8687b5ff67114258c3ba35a0f
+compiles 0003-tu-skip-binning-vs-with-sysmem.patch 2dd0b6323f0b3f65d5c3ae139d0e3f7d611f6bf18495ca07c9c3fec6202029c9
+runtime-only 0004-tu-occlusion-query-end-one-wfi-per-sysmem-pass.patch e2e76755e58938c724d5ddcca9fb95308685111da2535380a4a0eb9f15a825ab
